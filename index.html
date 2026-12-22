@@ -3578,8 +3578,9 @@
     body.has-nav{padding-bottom:52px}
     /* Tela inicial sem barra lateral: os botões já estão no
        painel do topo, então o conteúdo usa a tela toda */
-    body[data-desk-route="inicio"]{padding-left:0}
-    body[data-desk-route="inicio"] .desk-rail{display:none}
+    body[data-desk-route="inicio"],body[data-desk-route="conta"]{padding-left:0}
+    body[data-desk-route="inicio"] .desk-rail,
+    body[data-desk-route="conta"] .desk-rail{display:none}
 
     /* Painel fixo do topo, compacto e em 100% da largura:
        logo + Casa dos Arcanjos menores, busca enxuta, ícones
@@ -3621,10 +3622,10 @@
     .desk-meeting small{font-size:.84rem;font-weight:700;color:#5c3f0a;
       white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .desk-meeting:hover{box-shadow:0 8px 20px rgba(110,74,14,.2)}
-    /* Ícone da conta no painel: abre o painel de login
-       (.conta-pop, no fim da folha de estilos); logado, ganha
+    /* Ícone da conta no painel: leva à tela da conta
+       (#/conta, estilos no fim da folha); logado, ganha
        o pontinho dourado */
-    .desk-login{position:relative;flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+    .desk-login{position:relative;flex:0 0 auto;width:38px;height:38px;border-radius:50%;text-decoration:none;
       border:1px solid var(--sky-200);background:var(--sky-100);
       color:var(--sky-800);display:grid;place-items:center;cursor:pointer}
     .desk-login svg{width:20px;height:20px}
@@ -3968,7 +3969,7 @@
      cada tela) o sino de Avisos fica menor — círculo de 44px,
      ícone de 22px, selo proporcional — e ao lado dele entra o
      ícone de usuário, no mesmo vidro fosco dourado e no mesmo
-     tamanho (tocar abre o painel da conta, como o ícone do
+     tamanho (tocar leva à tela da conta, como o ícone do
      painel desktop).
      Os dois vivem juntos em .top-actions: na tela inicial, no
      canto direito da faixa da marca; nas páginas internas, no
@@ -3976,7 +3977,7 @@
      nada muda: o sino vai para a barra superior e o usuário
      já mora no painel do desktop, então o par some. */
   .top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-  .user-btn{position:relative;flex:0 0 44px;width:44px;height:44px;border-radius:50%;
+  .user-btn{position:relative;flex:0 0 44px;text-decoration:none;width:44px;height:44px;border-radius:50%;
     display:grid;place-items:center;color:var(--sky-800);cursor:pointer;font:inherit;
     background:linear-gradient(145deg,rgba(255,250,236,.80),rgba(253,240,205,.50) 55%,rgba(243,227,189,.64));
     -webkit-backdrop-filter:blur(14px) saturate(1.4);
@@ -4041,79 +4042,172 @@
     background:linear-gradient(145deg,#c99a2e,#96690f);
     border:2px solid #fff;box-shadow:0 2px 6px rgba(110,74,14,.35)}
 
-  /* ---------- Painel da conta (login por e-mail) ----------
-     Um painel só, aberto pelo ícone de usuário do celular e
-     pelo ícone do painel desktop: entrar, criar conta,
-     recuperar a senha e, logado, ver o e-mail, o estado da
-     sincronização e sair. Céu de Luz, como o restante. */
-  .conta-pop{position:fixed;top:calc(max(env(safe-area-inset-top,0px),0px) + 84px);
-    right:16px;z-index:80;width:364px;max-width:calc(100vw - 32px);
-    max-height:calc(100dvh - 118px);overflow-y:auto;overscroll-behavior:contain;
+  /* ---------- Tela da conta (#/conta) ----------
+     Tocar no ícone de usuário (celular e painel desktop) entra
+     nesta tela própria, com espaço de sobra para as
+     informações: entrar e criar conta com Google, Apple ou
+     e-mail e senha, recuperar a senha e, logado, ver perfil,
+     sincronização e sair. Cartão grande no Céu de Luz; no
+     desktop largo, coluna da Casa à esquerda e formulário à
+     direita, sem a barra lateral das outras telas. */
+  #page-conta .wrap{max-width:680px}
+  @media(min-width:1100px){#page-conta .wrap{--content-w:1020px;max-width:1020px}}
+  .conta-card{margin:20px auto 10px;overflow:hidden;
     background:linear-gradient(165deg,#fff 0%,#f7fbfe 100%);
-    border:1px solid var(--sky-200);border-radius:var(--r-lg);
-    box-shadow:var(--shadow-strong);padding:22px 22px 20px;
-    animation:installIn .35s cubic-bezier(.22,.8,.3,1)}
-  .conta-pop[hidden]{display:none}
-  @media(prefers-reduced-motion:reduce){.conta-pop{animation:none}}
+    border:1px solid var(--sky-200);border-radius:32px;
+    box-shadow:var(--shadow-strong)}
+  /* Coluna da Casa: emblema e nome; no desktop ganha o céu
+     dourado de fundo, os benefícios da conta e a frase */
+  .conta-lado{text-align:center;padding:32px 26px 2px}
+  .conta-emblema{width:96px;height:auto;margin:0 auto}
+  .conta-casa{margin-top:8px;font-family:var(--serif);font-style:italic;
+    font-weight:700;font-size:1.3rem;line-height:1.1;color:var(--brand)}
+  .conta-beneficios,.conta-frase{display:none}
+  .conta-main{padding:10px 26px 34px}
+  .conta-main h2{font-size:clamp(2rem,7.5vw,2.5rem);text-align:center}
+  .conta-main h2:focus{outline:none}
+  .conta-intro{max-width:30rem;margin:10px auto 0;text-align:center;
+    font-size:1.02rem;line-height:1.55;color:var(--ink-soft)}
   @media(min-width:1100px){
-    .conta-pop{top:calc(var(--desk-top,56px) + 10px);
-      max-height:calc(100dvh - var(--desk-top,56px) - 28px)}}
-  .conta-fechar{position:absolute;top:10px;right:10px;width:38px;height:38px;
-    border:0;border-radius:50%;background:transparent;color:var(--ink-soft);
-    font:inherit;font-size:1.35rem;line-height:1;cursor:pointer;
-    display:grid;place-items:center}
-  .conta-fechar:hover{background:var(--sky-100);color:var(--sky-800)}
-  .conta-pop h2{font-family:var(--serif);font-size:1.62rem;font-weight:700;
-    line-height:1.12;color:#1d3d57;padding-right:34px}
-  .conta-intro{margin-top:7px;font-size:.97rem;line-height:1.52;color:var(--ink-soft)}
-  .conta-form{margin-top:16px;display:flex;flex-direction:column;gap:13px}
-  .conta-campo{display:flex;flex-direction:column;gap:5px}
-  .conta-campo label{font-size:.9rem;font-weight:600;color:var(--ink)}
+    .conta-card{display:grid;grid-template-columns:400px 1fr;align-items:stretch}
+    .conta-lado{display:flex;flex-direction:column;align-items:center;
+      justify-content:center;padding:52px 42px;text-align:center;
+      background:
+        linear-gradient(180deg,rgba(232,242,250,.86),rgba(255,248,230,.90)),
+        url(data:image/webp;base64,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) center/cover no-repeat;
+      border-right:1px solid var(--sky-200)}
+    .conta-emblema{width:150px}
+    .conta-casa{font-size:1.7rem}
+    .conta-beneficios{display:flex;flex-direction:column;gap:16px;
+      margin-top:34px;text-align:left;list-style:none}
+    .conta-beneficios li{display:flex;gap:12px;align-items:flex-start;
+      font-size:1rem;line-height:1.45;color:var(--ink-soft)}
+    .conta-beneficios b{color:var(--ink)}
+    .conta-beneficios svg{flex:0 0 auto;width:24px;height:24px;padding:4px;
+      border-radius:50%;color:#fff;background:linear-gradient(145deg,#a87c1c,#7a560e)}
+    .conta-frase{display:block;margin-top:38px;font-family:var(--serif);
+      font-style:italic;font-weight:600;font-size:1.25rem;color:var(--gold-deep)}
+    .conta-main{padding:52px 56px}
+    .conta-main h2,.conta-intro{text-align:left}
+    .conta-intro{margin-left:0}
+  }
+  /* Entrar/cadastrar fácil: Google (branco, como manda a marca)
+     e Apple (preto), grandes e de toque fácil */
+  .conta-sociais{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+  .conta-social{min-height:58px;padding:12px 20px;border-radius:999px;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    font:inherit;font-weight:600;font-size:1.06rem;cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease}
+  .conta-social svg{flex:0 0 auto}
+  .conta-social--google{background:#fff;color:#1f1f1f;
+    border:1.5px solid #d7dee6;box-shadow:0 6px 18px rgba(34,78,110,.10)}
+  .conta-social--google svg{width:23px;height:23px}
+  .conta-social--apple{background:#000;color:#fff;border:1.5px solid #000;
+    box-shadow:0 8px 20px rgba(0,0,0,.28)}
+  .conta-social--apple svg{width:20px;height:20px;fill:currentColor}
+  @media(hover:hover){
+    .conta-social--google:hover{box-shadow:0 10px 24px rgba(34,78,110,.16)}
+    .conta-social--apple:hover{background:#1a1a1a}}
+  .conta-social:active{transform:scale(.98)}
+  .conta-social[disabled]{opacity:.62;cursor:wait;transform:none}
+  /* Enquanto Google/Apple não estão ativados no Supabase, a
+     tela avisa com todas as letras (o script confere e o aviso
+     some sozinho quando forem ativados) */
+  .conta-sociais-nota{margin-top:12px;padding:11px 15px;border-radius:14px;
+    background:#fdf6e0;border:1px solid #ecd9a8;color:#6e4a0e;
+    font-size:.93rem;line-height:1.5;text-align:center}
+  @media(min-width:1100px){.conta-sociais-nota{text-align:left}}
+  .conta-divisor{display:flex;align-items:center;gap:14px;margin:26px 0 2px;
+    color:var(--ink-soft);font-size:.94rem;font-weight:600}
+  .conta-divisor::before,.conta-divisor::after{content:"";flex:1;height:1px;
+    background:var(--sky-200)}
+  .conta-form{margin-top:18px;display:flex;flex-direction:column;gap:15px}
+  .conta-campo{display:flex;flex-direction:column;gap:6px}
+  .conta-campo label{font-size:.95rem;font-weight:600;color:var(--ink)}
   .conta-senha-wrap{position:relative}
-  .conta-pop input[type="email"],.conta-pop input[type="password"],
-  .conta-pop input[type="text"]{
-    width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:1rem;
+  .conta-main input[type="email"],.conta-main input[type="password"],
+  .conta-main input[type="text"]{
+    width:100%;min-height:57px;padding:14px 16px;font:inherit;font-size:1.05rem;
     color:var(--ink);background:#fff;border:1.5px solid var(--sky-200);
-    border-radius:14px;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
-  .conta-senha-wrap input{padding-right:86px}
-  .conta-pop input:focus{border-color:var(--sky-300);
+    border-radius:16px;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
+  .conta-senha-wrap input{padding-right:92px}
+  .conta-main input:focus{border-color:var(--sky-300);
     box-shadow:0 0 0 3px rgba(95,143,180,.22)}
-  .conta-mostrar{position:absolute;right:6px;top:50%;transform:translateY(-50%);
-    border:0;background:transparent;font:inherit;font-size:.86rem;font-weight:600;
-    color:var(--sky-800);cursor:pointer;padding:8px 9px;border-radius:9px}
+  .conta-mostrar{position:absolute;right:7px;top:50%;transform:translateY(-50%);
+    border:0;background:transparent;font:inherit;font-size:.9rem;font-weight:600;
+    color:var(--sky-800);cursor:pointer;padding:9px 10px;border-radius:10px}
   .conta-mostrar:hover{background:var(--sky-100)}
-  .conta-dica{font-size:.86rem;line-height:1.45;color:var(--ink-soft)}
-  .conta-btn{min-height:52px;padding:12px 18px;border:0;border-radius:999px;
-    cursor:pointer;font:inherit;font-weight:700;font-size:1.02rem;color:#fff;
+  .conta-dica{font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+  .conta-btn{width:100%;min-height:57px;padding:13px 20px;border:0;border-radius:999px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    cursor:pointer;font:inherit;font-weight:700;font-size:1.06rem;color:#fff;
+    text-decoration:none;
     background:linear-gradient(120deg,#5c3c0a 0%,#7a560e 52%,#8a5f10 100%);
     box-shadow:0 8px 20px rgba(110,74,14,.30),inset 0 1px 0 rgba(255,240,200,.55)}
   .conta-btn:active{transform:scale(.98)}
   .conta-btn[disabled]{opacity:.62;cursor:wait;transform:none}
   .conta-btn--claro{background:var(--sky-100);color:var(--sky-800);
-    border:1px solid var(--sky-200);box-shadow:none}
-  .conta-links{margin-top:15px;display:flex;flex-wrap:wrap;gap:6px 18px;
+    border:1.5px solid var(--sky-200);box-shadow:none}
+  @media(hover:hover){.conta-btn--claro:hover{background:var(--sky-200)}}
+  .conta-links{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 20px;
     justify-content:center}
-  .conta-link{border:0;background:transparent;font:inherit;font-size:.95rem;
-    font-weight:600;color:var(--gold-deep);cursor:pointer;padding:6px 2px;
-    text-decoration:underline;text-underline-offset:3px}
+  .conta-link{font-size:.98rem;font-weight:600;color:var(--gold-deep);
+    padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
   .conta-link:hover{color:#5c3f0a}
-  .conta-aviso{margin-top:14px;padding:11px 14px;border-radius:14px;
-    font-size:.94rem;line-height:1.5}
+  /* Troca entrar <-> criar conta: botão grande, sem esconder o
+     cadastro num linkzinho */
+  .conta-trocar{margin-top:28px;padding-top:24px;text-align:center;
+    border-top:1px solid var(--sky-200)}
+  .conta-trocar p{font-size:1rem;color:var(--ink-soft)}
+  .conta-trocar .conta-btn{margin-top:13px}
+  .conta-aviso{margin-top:20px;padding:13px 16px;border-radius:16px;
+    font-size:.97rem;line-height:1.5}
   .conta-aviso[hidden]{display:none}
   .conta-aviso--erro{background:#fdeeee;color:#8c2b2b;border:1px solid #f3caca}
   .conta-aviso--ok{background:#eef7ee;color:#27632f;border:1px solid #c8e4c9}
-  .conta-email{margin-top:9px;font-size:1.02rem;font-weight:700;color:var(--ink);
+  .conta-aviso--info{background:#fdf6e0;color:#6e4a0e;border:1px solid #ecd9a8}
+  /* Logado: perfil com foto (Google/Apple) ou inicial, e-mail e
+     de onde veio a conta */
+  .conta-perfil{display:flex;flex-direction:column;align-items:center;
+    text-align:center;margin-top:4px}
+  .conta-avatar{width:88px;height:88px;border-radius:50%;overflow:hidden;
+    display:grid;place-items:center;color:#fff;
+    font-family:var(--serif);font-weight:700;font-size:2.3rem;line-height:1;
+    background:linear-gradient(145deg,#a87c1c,#6e4a0e);
+    border:3px solid #fff;box-shadow:0 10px 26px rgba(110,74,14,.32)}
+  .conta-avatar img{width:100%;height:100%;object-fit:cover}
+  .conta-perfil h2{margin-top:14px}
+  .conta-email{margin-top:5px;font-size:1.05rem;font-weight:600;color:var(--ink);
     overflow-wrap:anywhere}
-  .conta-sync{margin-top:12px;display:flex;align-items:flex-start;gap:9px;
-    padding:12px 14px;border-radius:14px;background:var(--sky-100);
-    border:1px solid var(--sky-200);font-size:.94rem;line-height:1.5;color:var(--ink-soft)}
+  .conta-provedor{margin-top:10px;padding:5px 14px;border-radius:999px;
+    background:var(--sky-100);border:1px solid var(--sky-200);
+    font-size:.88rem;font-weight:700;color:var(--sky-800)}
+  .conta-sync{margin-top:22px;display:flex;align-items:flex-start;gap:11px;
+    padding:15px 17px;border-radius:18px;background:var(--sky-100);
+    border:1px solid var(--sky-200);font-size:.98rem;line-height:1.55;color:var(--ink-soft)}
   .conta-sync b{color:var(--ink)}
-  .conta-sync-ico{flex:0 0 auto;width:21px;height:21px;margin-top:1px;
+  .conta-sync-ico{flex:0 0 auto;width:23px;height:23px;margin-top:1px;
     color:var(--gold-deep)}
-  .conta-acoes{margin-top:16px;display:flex;flex-direction:column;gap:10px}
-  /* Com o painel da conta aberto, o convite de instalação
-     espera — um cartão de cada vez no celular */
-  body.conta-aberta .install-card{display:none}
+  /* O que fica guardado na conta, linha a linha */
+  .conta-guardado{margin-top:16px;display:flex;flex-direction:column;gap:10px;
+    list-style:none}
+  .conta-guardado li{display:flex;align-items:center;gap:13px;
+    padding:13px 16px;border-radius:18px;background:#fff;
+    border:1px solid var(--sky-200);font-size:.98rem;line-height:1.45;
+    color:var(--ink-soft)}
+  .conta-guardado b{display:block;color:var(--ink);font-size:1.02rem}
+  .conta-guardado-ico{flex:0 0 auto;width:42px;height:42px;border-radius:50%;
+    display:grid;place-items:center;background:var(--sky-100);color:var(--gold-deep)}
+  .conta-guardado-ico svg{width:21px;height:21px}
+  .conta-acoes{margin-top:24px;display:flex;flex-direction:column;gap:11px}
+  /* Recado (confirmação de e-mail, link enviado): selo de certo */
+  .conta-selo{width:76px;height:76px;margin:6px auto 18px;border-radius:50%;
+    display:grid;place-items:center;color:#fff;
+    background:linear-gradient(145deg,#a87c1c,#6e4a0e);
+    box-shadow:0 10px 26px rgba(110,74,14,.32)}
+  .conta-selo svg{width:36px;height:36px}
+  /* Na tela da conta, o convite de instalação espera */
+  body[data-desk-route="conta"] .install-card{display:none}
 
   /* ---------- Convite para instalar o aplicativo (PWA) ----------
      Cartão flutuante no rodapé do celular, acima da barra
@@ -4181,9 +4275,9 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
     <span><b>Próximo encontro</b><small id="desk-meeting-date">3 de maio · 19h15</small></span>
   </a>
-  <button type="button" class="desk-login" id="desk-login" aria-label="Entrar" aria-expanded="false" aria-controls="conta-pop">
+  <a class="desk-login" id="desk-login" href="#/conta" aria-label="Entrar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
-  </button>
+  </a>
 </header>
 <aside class="desk-rail" id="desk-rail" aria-label="Seleções desta tela"></aside>
 
@@ -4198,7 +4292,7 @@
      ============================================================ -->
 <div class="page" id="page-inicio">
   <header class="wrap appbar">
-    <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><button type="button" class="user-btn" aria-label="Entrar" aria-expanded="false" aria-controls="conta-pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button></span>
+    <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
     <!-- Marca da Casa dos Arcanjos centrada na área livre à
          esquerda do sino de Avisos: é nela que o Encontro dos
          Arcanjos acontece -->
@@ -4367,7 +4461,7 @@
       <a class="top-brand" href="#/inicio" aria-label="Casa dos Arcanjos — voltar ao início"><img data-img="6623991963" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="875" height="771" /><span>Casa dos Arcanjos</span></a>
       <div class="page-head-top">
         <a class="back" href="#/inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Início</a>
-        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><button type="button" class="user-btn" aria-label="Entrar" aria-expanded="false" aria-controls="conta-pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button></span>
+        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
       </div>
       <h2 class="sr-only" tabindex="-1">Conhecendo os Arcanjos</h2>
     </div>
@@ -4573,7 +4667,7 @@
       <div class="page-head-top">
         <a class="back" href="#/inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Início</a>
         <h2 class="oracoes-title" tabindex="-1">Orações e Terços</h2>
-        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><button type="button" class="user-btn" aria-label="Entrar" aria-expanded="false" aria-controls="conta-pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button></span>
+        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
       </div>
     </div>
 
@@ -4973,7 +5067,7 @@
       <a class="top-brand" href="#/inicio" aria-label="Casa dos Arcanjos — voltar ao início"><img data-img="6623991963" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="875" height="771" /><span>Casa dos Arcanjos</span></a>
       <div class="page-head-top">
         <a class="back" href="#/oracoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Orações</a>
-        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><button type="button" class="user-btn" aria-label="Entrar" aria-expanded="false" aria-controls="conta-pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button></span>
+        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
       </div>
     </div>
     <section>
@@ -4998,7 +5092,7 @@
       <a class="top-brand" href="#/inicio" aria-label="Casa dos Arcanjos — voltar ao início"><img data-img="6623991963" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="875" height="771" /><span>Casa dos Arcanjos</span></a>
       <div class="page-head-top">
         <a class="back" href="#/oracoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Terços</a>
-        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><button type="button" class="user-btn" aria-label="Entrar" aria-expanded="false" aria-controls="conta-pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button></span>
+        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
       </div>
     </div>
     <section>
@@ -5033,7 +5127,7 @@
       <a class="top-brand" href="#/inicio" aria-label="Casa dos Arcanjos — voltar ao início"><img data-img="6623991963" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="875" height="771" /><span>Casa dos Arcanjos</span></a>
       <div class="page-head-top">
         <a class="back" href="#/inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Início</a>
-        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><button type="button" class="user-btn" aria-label="Entrar" aria-expanded="false" aria-controls="conta-pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button></span>
+        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
       </div>
       <div class="sec-head">
         <p class="sec-kicker">Ritual de luz</p>
@@ -5364,7 +5458,7 @@
       <a class="top-brand" href="#/inicio" aria-label="Casa dos Arcanjos — voltar ao início"><img data-img="6623991963" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="875" height="771" /><span>Casa dos Arcanjos</span></a>
       <div class="page-head-top">
         <a class="back" href="#/banhos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Voltar aos banhos</a>
-        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><button type="button" class="user-btn" aria-label="Entrar" aria-expanded="false" aria-controls="conta-pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button></span>
+        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
       </div>
     </div>
     <section>
@@ -5386,7 +5480,7 @@
       <a class="top-brand" href="#/inicio" aria-label="Casa dos Arcanjos — voltar ao início"><img data-img="6623991963" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="875" height="771" /><span>Casa dos Arcanjos</span></a>
       <div class="page-head-top">
         <a class="back" href="#/inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Início</a>
-        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><button type="button" class="user-btn" aria-label="Entrar" aria-expanded="false" aria-controls="conta-pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button></span>
+        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
       </div>
       <div class="sec-head">
         <p class="sec-kicker">Ciclo de vídeos</p>
@@ -5589,7 +5683,7 @@
       <a class="top-brand" href="#/inicio" aria-label="Casa dos Arcanjos — voltar ao início"><img data-img="6623991963" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="875" height="771" /><span>Casa dos Arcanjos</span></a>
       <div class="page-head-top">
         <a class="back" href="#/ciclos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Todos os ciclos</a>
-        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><button type="button" class="user-btn" aria-label="Entrar" aria-expanded="false" aria-controls="conta-pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button></span>
+        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
       </div>
       <div class="player-head" id="player-head">
         <div id="player-seal" aria-hidden="true"></div>
@@ -5688,7 +5782,7 @@
       <div class="page-head-top">
         <a class="back" href="#/inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Início</a>
         <h2 class="avisos-title" tabindex="-1">Painel de Avisos</h2>
-        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><button type="button" class="user-btn" aria-label="Entrar" aria-expanded="false" aria-controls="conta-pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button></span>
+        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
       </div>
     </div>
 
@@ -5760,7 +5854,7 @@
       <a class="top-brand" href="#/inicio" aria-label="Casa dos Arcanjos — voltar ao início"><img data-img="6623991963" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="875" height="771" /><span>Casa dos Arcanjos</span></a>
       <div class="page-head-top">
         <a class="back" href="#/inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Início</a>
-        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><button type="button" class="user-btn" aria-label="Entrar" aria-expanded="false" aria-controls="conta-pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button></span>
+        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
       </div>
       <div class="sec-head">
         <h2 tabindex="-1">Comandos</h2>
@@ -5803,7 +5897,7 @@
       <a class="top-brand" href="#/inicio" aria-label="Casa dos Arcanjos — voltar ao início"><img data-img="6623991963" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="875" height="771" /><span>Casa dos Arcanjos</span></a>
       <div class="page-head-top">
         <a class="back" href="#/comandos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Comandos</a>
-        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><button type="button" class="user-btn" aria-label="Entrar" aria-expanded="false" aria-controls="conta-pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button></span>
+        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
       </div>
     </div>
     <section>
@@ -5812,6 +5906,28 @@
         <a class="back" href="#/comandos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Voltar aos comandos</a>
       </div>
     </section>
+  </main>
+</div>
+
+<!-- ============================================================
+     PÁGINA: CONTA (#/conta, #/conta/criar, #/conta/recuperar)
+     Tela própria do login, aberta pelo ícone de usuário do
+     celular e do painel desktop: entrar e criar conta com
+     Google, Apple ou e-mail e senha, recuperar a senha e, já
+     logado, ver o perfil, a sincronização e sair. O cartão
+     (#conta-conteudo) é montado pelo script da conta, no fim
+     da página.
+     ============================================================ -->
+<div class="page" id="page-conta">
+  <main class="wrap">
+    <div class="page-head">
+      <a class="top-brand" href="#/inicio" aria-label="Casa dos Arcanjos — voltar ao início"><img data-img="6623991963" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="875" height="771" /><span>Casa dos Arcanjos</span></a>
+      <div class="page-head-top">
+        <a class="back" href="#/inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Início</a>
+        <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
+      </div>
+    </div>
+    <div class="conta-card" id="conta-conteudo"></div>
   </main>
 </div>
 
@@ -5851,11 +5967,11 @@
      Cada tela é um bloco .page. A barra inferior só aparece
      fora da tela inicial. Rotas: #/inicio, #/arcanjos,
      #/oracoes, #/banhos, #/banho/<nome>, #/ciclos, #/comandos,
-     #/avisos
+     #/avisos, #/conta (e #/conta/criar, #/conta/recuperar)
      (Avisos pelo sino do topo). #/arcanjos/<força> abre
      Conhecendo os Arcanjos já no card da força (vindo dos
      Banhos). */
-  var PAGES = ["inicio","arcanjos","oracoes","oracao","terco","banhos","banho","ciclos","ciclo","comandos","comando","avisos"];
+  var PAGES = ["inicio","arcanjos","oracoes","oracao","terco","banhos","banho","ciclos","ciclo","comandos","comando","avisos","conta"];
   var TITLES = {
     inicio: "Encontro dos Arcanjos",
     arcanjos: "Conhecendo os Arcanjos · Encontro dos Arcanjos",
@@ -5868,7 +5984,8 @@
     ciclo: "Ciclo Divino · Encontro dos Arcanjos",
     comandos: "Comandos · Encontro dos Arcanjos",
     comando: "Comando · Encontro dos Arcanjos",
-    avisos: "Avisos · Encontro dos Arcanjos"
+    avisos: "Avisos · Encontro dos Arcanjos",
+    conta: "Sua conta · Encontro dos Arcanjos"
   };
   var navLinks = document.querySelectorAll(".bottom-nav a");
   var current = null;      /* rota atual, ex.: "ciclos" ou "ciclo/arcanjo-miguel" */
@@ -5894,6 +6011,7 @@
     if (h.indexOf("terco/") === 0 && h.length > 6) return h;
     if (h.indexOf("comando/") === 0 && h.length > 8) return h;
     if (h.indexOf("banho/") === 0 && h.length > 6) return h;
+    if (h.indexOf("conta/") === 0 && h.length > 6) return h;
     return PAGES.indexOf(h) !== -1 ? h : "inicio";
   }
 
@@ -9341,16 +9459,10 @@
     });
   }
 
-  /* O ícone da conta (#desk-login) é cuidado pelo script da
-     conta, no fim da página — o mesmo painel do celular. */
+  /* O ícone da conta (#desk-login) leva à tela da conta
+     (#/conta), cuidada pelo script da conta no fim da página. */
 })();
 </script>
-
-<!-- Painel da conta: um só para o ícone de usuário do celular
-     e o do painel desktop. O script da conta (fim da página)
-     preenche: entrar, criar conta, recuperar a senha e, já
-     logado, o e-mail, a sincronização e o sair. -->
-<div class="conta-pop" id="conta-pop" hidden role="dialog" aria-label="Sua conta"></div>
 
 <!-- Convite para instalar o aplicativo (PWA) no celular: o
      script no fim da página decide quando mostrar — só no
@@ -9508,8 +9620,10 @@
 })();
 </script>
 
-<!-- Conta e sincronização (Supabase): login por e-mail pelo
-     ícone de usuário do celular e do painel desktop. Logado,
+<!-- Conta e sincronização (Supabase): tela própria da conta
+     (#/conta), aberta pelo ícone de usuário do celular e do
+     painel desktop — entrar e criar conta com Google, Apple
+     ou e-mail e senha. Logado,
      ciclos em andamento, dias marcados, favoritas, recentes e
      preferências ficam guardados na conta (tabela user_state)
      e acompanham a pessoa em outro aparelho. Sem conta, tudo
@@ -9539,15 +9653,15 @@
   };
   var CHAVES_SYNC = Object.keys(CHAVES).map(function(k){ return CHAVES[k]; });
 
-  var pop = document.getElementById("conta-pop");
-  if (!pop) return;
+  var tela = document.getElementById("conta-conteudo");
+  if (!tela) return;
   var botoes = Array.prototype.slice.call(
     document.querySelectorAll(".user-btn, #desk-login"));
 
-  var sessao = lerSessao();       /* {access_token, refresh_token, expira, user:{id,email}} */
+  var sessao = lerSessao();       /* {access_token, refresh_token, expira, user:{id,email,nome,foto,provedor}} */
   var modo = sessao ? "conta" : "entrar";
   var emailDigitado = "";
-  var aviso = null;               /* {tipo:"erro"|"ok", texto} no topo do painel */
+  var aviso = null;               /* {tipo:"erro"|"ok"|"info", texto} na tela da conta */
   var mensagem = null;            /* {titulo, texto} da tela de recado */
   var syncEstado = "ok";          /* ok | sincronizando | erro | indisponivel */
   var ocupado = false;
@@ -9600,11 +9714,23 @@
   }
   function gravarSessao(dados){
     if (!dados || !dados.access_token || !dados.user) return false;
+    /* Nome e foto vêm do Google/Apple (user_metadata); na
+       renovação, se vierem vazios, mantém os já guardados */
+    var meta = dados.user.user_metadata || {};
+    var app = dados.user.app_metadata || {};
+    var antes = (sessao && sessao.user && sessao.user.id === dados.user.id)
+      ? sessao.user : {};
     sessao = {
       access_token: dados.access_token,
       refresh_token: dados.refresh_token || (sessao && sessao.refresh_token) || "",
       expira: Date.now() + (parseInt(dados.expires_in, 10) || 3600) * 1000,
-      user: { id: dados.user.id, email: dados.user.email || "" }
+      user: {
+        id: dados.user.id,
+        email: dados.user.email || antes.email || "",
+        nome: meta.full_name || meta.name || antes.nome || "",
+        foto: meta.avatar_url || meta.picture || antes.foto || "",
+        provedor: app.provider || antes.provedor || ""
+      }
     };
     gravarJSON(SESSAO_KEY, sessao);
     pintarIcones();
@@ -9649,7 +9775,9 @@
     }).then(function(r){
       if (r.status === 200 && gravarSessao(r.dados)) return true;
       limparSessao();
-      if (modo === "conta") { modo = "entrar"; render(); }
+      if (modo === "conta" || modo === "nova-senha") {
+        modo = "entrar"; definirHash(""); render();
+      }
       return false;
     }).catch(function(){ return false; });
   }
@@ -9962,7 +10090,13 @@
         && Date.now() - ultimaSync > 30000) sincronizar();
   });
 
-  /* ---------------- painel ---------------- */
+  /* ---------------- tela da conta (#/conta) ----------------
+     Um cartão só, com a coluna da Casa e o passo atual:
+     entrar, criar conta, recuperar a senha, recado, nova
+     senha e, logado, o perfil. As trocas de passo são rotas
+     (#/conta, #/conta/criar, #/conta/recuperar,
+     #/conta/nova-senha), então o voltar do aparelho funciona
+     como nas outras telas. */
   function campoEmail(){
     return '<div class="conta-campo"><label for="conta-email">E-mail</label>'
       + '<input type="email" id="conta-email" name="email" autocomplete="email"'
@@ -9983,41 +10117,105 @@
     return '<p class="conta-aviso conta-aviso--' + aviso.tipo + '" role="'
       + (aviso.tipo === "erro" ? "alert" : "status") + '">' + esc(aviso.texto) + '</p>';
   }
+  /* Marcas oficiais: o "G" colorido do Google e a maçã da Apple */
+  var ICO_GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true">'
+    + '<path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>'
+    + '<path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>'
+    + '<path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>'
+    + '<path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>';
+  var ICO_APPLE = '<svg viewBox="0 0 384 512" aria-hidden="true">'
+    + '<path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
+  /* Botões de entrar/cadastrar fácil, no topo do passo */
+  function sociaisHtml(verbo){
+    return '<div class="conta-sociais">'
+      + '<button type="button" class="conta-social conta-social--google" data-provedor="google">'
+      + ICO_GOOGLE + '<span>' + verbo + ' com o Google</span></button>'
+      + '<button type="button" class="conta-social conta-social--apple" data-provedor="apple">'
+      + ICO_APPLE + '<span>' + verbo + ' com a Apple</span></button>'
+      + '</div>';
+  }
+  function ladoHtml(){
+    var certo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+      + ' stroke-width="3" stroke-linecap="round" stroke-linejoin="round"'
+      + ' aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    return '<div class="conta-lado">'
+      + '<img class="conta-emblema" data-img="6623991963" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="'
+      + ' alt="" width="875" height="771" />'
+      + '<p class="conta-casa">Casa dos Arcanjos</p>'
+      + '<ul class="conta-beneficios">'
+      + '<li>' + certo + '<span><b>Ciclos guardados</b> — continue os 21 dias'
+      + ' de onde parou, sem perder nenhum dia marcado.</span></li>'
+      + '<li>' + certo + '<span><b>Em qualquer aparelho</b> — celular, tablet'
+      + ' ou computador, é só entrar com a mesma conta.</span></li>'
+      + '<li>' + certo + '<span><b>Sem perder nada</b> — o progresso que já'
+      + ' está neste aparelho entra na conta no primeiro login.</span></li>'
+      + '</ul>'
+      + '<p class="conta-frase">Amém Jesus, Vitórias. Tudo Deus.</p>'
+      + '</div>';
+  }
+  function guardadoHtml(){
+    function linha(ico, titulo, texto){
+      return '<li><span class="conta-guardado-ico" aria-hidden="true">' + ico
+        + '</span><span><b>' + titulo + '</b>' + texto + '</span></li>';
+    }
+    var svg = function(d){
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+        + ' stroke-width="1.8" aria-hidden="true">' + d + '</svg>';
+    };
+    return '<ul class="conta-guardado">'
+      + linha(svg('<rect x="3" y="5" width="18" height="14" rx="3.5"/>'
+          + '<path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/>'),
+          "Ciclos e dias marcados",
+          "Seu progresso nos Ciclos Divinos, dia a dia.")
+      + linha(svg('<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.3 7.7 3.6 4.5 7 4.5c2 0'
+          + ' 3.9 1.1 5 2.8 1.1-1.7 3-2.8 5-2.8 3.4 0 5.7 3.2 4.3 6.8'
+          + 'C19.5 15.9 12 20.5 12 20.5z"/>'),
+          "Favoritas",
+          "Orações, terços e comandos que você marcou.")
+      + linha(svg('<circle cx="12" cy="8" r="4"/>'
+          + '<path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/>'),
+          "Suas preferências",
+          "Tamanho da letra e escolhas dos banhos.")
+      + '</ul>';
+  }
   function render(){
-    var h = '<button type="button" class="conta-fechar" id="conta-fechar"'
-      + ' aria-label="Fechar">×</button>';
+    var h = ladoHtml() + '<div class="conta-main">';
     if (modo === "entrar") {
-      h += '<h2>Entrar</h2>'
-        + '<p class="conta-intro">Entre para guardar seus ciclos, dias marcados '
-        + 'e favoritas na sua conta — e continuar de onde parou em outro aparelho. '
-        + 'Sem conta, tudo continua guardado neste aparelho.</p>'
+      h += '<h2 tabindex="-1">Entrar na sua conta</h2>'
+        + '<p class="conta-intro">Guarde seus ciclos, dias marcados e favoritas'
+        + ' na sua conta — e continue de onde parou em outro aparelho.</p>'
         + avisoHtml()
+        + sociaisHtml("Entrar")
+        + '<p class="conta-divisor">ou entre com e-mail</p>'
         + '<form class="conta-form" id="conta-form" novalidate>'
         + campoEmail()
         + campoSenha("conta-senha", "Senha", "current-password", "")
         + '<button type="submit" class="conta-btn" id="conta-submit">Entrar</button>'
         + '</form>'
         + '<div class="conta-links">'
-        + '<button type="button" class="conta-link" data-modo="criar">Criar conta</button>'
-        + '<button type="button" class="conta-link" data-modo="recuperar">Esqueci minha senha</button>'
+        + '<a class="conta-link" href="#/conta/recuperar">Esqueci minha senha</a>'
+        + '</div>'
+        + '<div class="conta-trocar"><p>Ainda não tem conta?</p>'
+        + '<a class="conta-btn conta-btn--claro" href="#/conta/criar">Criar conta grátis</a>'
         + '</div>';
     } else if (modo === "criar") {
-      h += '<h2>Criar conta</h2>'
-        + '<p class="conta-intro">Com a conta, o progresso que já está neste '
-        + 'aparelho entra nela — nada se perde. Depois é só entrar com o mesmo '
-        + 'e-mail em outro aparelho para continuar.</p>'
+      h += '<h2 tabindex="-1">Criar sua conta</h2>'
+        + '<p class="conta-intro">É grátis e rápido. O progresso que já está'
+        + ' neste aparelho entra na conta — nada se perde.</p>'
         + avisoHtml()
+        + sociaisHtml("Criar conta")
+        + '<p class="conta-divisor">ou cadastre com e-mail</p>'
         + '<form class="conta-form" id="conta-form" novalidate>'
         + campoEmail()
         + campoSenha("conta-senha", "Crie uma senha", "new-password",
             "Pelo menos 6 caracteres.")
         + '<button type="submit" class="conta-btn" id="conta-submit">Criar conta</button>'
         + '</form>'
-        + '<div class="conta-links">'
-        + '<button type="button" class="conta-link" data-modo="entrar">Já tenho conta</button>'
+        + '<div class="conta-trocar"><p>Já tem conta?</p>'
+        + '<a class="conta-btn conta-btn--claro" href="#/conta">Entrar</a>'
         + '</div>';
     } else if (modo === "recuperar") {
-      h += '<h2>Recuperar a senha</h2>'
+      h += '<h2 tabindex="-1">Recuperar a senha</h2>'
         + '<p class="conta-intro">Digite o e-mail da sua conta e enviamos um '
         + 'link para você criar uma nova senha.</p>'
         + avisoHtml()
@@ -10026,10 +10224,10 @@
         + '<button type="submit" class="conta-btn" id="conta-submit">Enviar link</button>'
         + '</form>'
         + '<div class="conta-links">'
-        + '<button type="button" class="conta-link" data-modo="entrar">Voltar para entrar</button>'
+        + '<a class="conta-link" href="#/conta">Voltar para entrar</a>'
         + '</div>';
     } else if (modo === "nova-senha") {
-      h += '<h2>Nova senha</h2>'
+      h += '<h2 tabindex="-1">Nova senha</h2>'
         + '<p class="conta-intro">Crie a nova senha da sua conta'
         + (sessao && sessao.user.email ? " (" + esc(sessao.user.email) + ")" : "")
         + '.</p>'
@@ -10039,96 +10237,191 @@
             "Pelo menos 6 caracteres.")
         + campoSenha("conta-senha2", "Repita a nova senha", "new-password", "")
         + '<button type="submit" class="conta-btn" id="conta-submit">Salvar nova senha</button>'
-        + '</form>';
+        + '</form>'
+        + '<div class="conta-links">'
+        + '<a class="conta-link" href="#/conta">Voltar para minha conta</a>'
+        + '</div>';
     } else if (modo === "mensagem" && mensagem) {
-      h += '<h2>' + esc(mensagem.titulo) + '</h2>'
+      h += '<div class="conta-selo" aria-hidden="true">'
+        + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+        + ' stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
+        + '<path d="M4.5 12.5l5 5L19.5 7"/></svg></div>'
+        + '<h2 tabindex="-1">' + esc(mensagem.titulo) + '</h2>'
         + '<p class="conta-intro">' + esc(mensagem.texto) + '</p>'
         + '<div class="conta-acoes">'
-        + '<button type="button" class="conta-btn" data-modo="'
-        + (sessao ? "conta" : "entrar") + '">'
-        + (sessao ? "Ver minha conta" : "Ir para entrar") + '</button>'
+        + '<a class="conta-btn" href="#/conta" data-ir-conta>'
+        + (sessao ? "Ver minha conta" : "Ir para entrar") + '</a>'
         + '</div>';
     } else { /* conta */
-      h += '<h2>Sua conta</h2>'
-        + '<p class="conta-email">' + esc(sessao ? sessao.user.email : "") + '</p>'
+      var user = sessao ? sessao.user : {};
+      var nome = user.nome || "";
+      var inicial = (nome || user.email || "?").trim().charAt(0).toUpperCase();
+      var provedor = user.provedor === "google" ? "Conta Google"
+        : user.provedor === "apple" ? "Conta Apple" : "";
+      h += '<div class="conta-perfil">'
+        + '<div class="conta-avatar" aria-hidden="true">'
+        + (/^https:\/\//.test(user.foto || "")
+            ? '<img id="conta-foto" src="' + esc(user.foto) + '" alt=""'
+              + ' referrerpolicy="no-referrer" />'
+            : esc(inicial))
+        + '</div>'
+        + '<h2 tabindex="-1">' + esc(nome || "Sua conta") + '</h2>'
+        + '<p class="conta-email">' + esc(user.email || "") + '</p>'
+        + (provedor ? '<p class="conta-provedor">' + provedor + '</p>' : '')
+        + '</div>'
         + avisoHtml()
         + '<div class="conta-sync">'
         + '<svg class="conta-sync-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
         + ' stroke-width="1.9" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/>'
         + '<path d="M20 3v4h-4"/></svg>'
         + '<p id="conta-sync-texto">' + textoSync() + '</p></div>'
+        + guardadoHtml()
         + '<div class="conta-acoes">'
-        + '<button type="button" class="conta-btn conta-btn--claro" data-modo="nova-senha">Alterar senha</button>'
+        + '<a class="conta-btn conta-btn--claro" href="#/conta/nova-senha">Alterar senha</a>'
         + '<button type="button" class="conta-btn" id="conta-sair">Sair</button>'
         + '</div>'
-        + '<p class="conta-dica" style="margin-top:12px">Ao sair, o progresso '
-        + 'continua guardado neste aparelho e na sua conta.</p>';
+        + '<p class="conta-dica" style="margin-top:14px;text-align:center">'
+        + 'Ao sair, o progresso continua guardado neste aparelho e na sua conta.</p>';
     }
-    pop.innerHTML = h;
+    h += '</div>';
+    tela.innerHTML = h;
     ligarEventos();
+    if (modo === "entrar" || modo === "criar") avisarProvedores();
+  }
+  /* Se Google/Apple ainda não estiverem ativados no Supabase,
+     avisa na tela (sem bloquear os botões: ao tocar, a pessoa
+     recebe a mesma explicação). Ativados, nenhum aviso. */
+  function avisarProvedores(){
+    provedoresAtivos().then(function(ativos){
+      if (!ativos) return;
+      if (modo !== "entrar" && modo !== "criar") return;
+      var caixa = tela.querySelector(".conta-sociais");
+      if (!caixa || document.getElementById("conta-sociais-nota")) return;
+      var faltando = [];
+      if (!ativos.google) faltando.push("o Google");
+      if (!ativos.apple) faltando.push("a Apple");
+      if (!faltando.length) return;
+      var nota = document.createElement("p");
+      nota.className = "conta-sociais-nota";
+      nota.id = "conta-sociais-nota";
+      nota.textContent = "O login com " + faltando.join(" e com ")
+        + " ainda está sendo ativado. Por enquanto, use e-mail e senha logo abaixo.";
+      caixa.parentNode.insertBefore(nota, caixa.nextSibling);
+    });
   }
   function mostrarAviso(tipo, texto){
     aviso = { tipo: tipo, texto: texto };
     render();
   }
-  function irPara(novoModo){
-    modo = novoModo;
-    aviso = null;
-    render();
-    focarPrimeiro();
-  }
   function focarPrimeiro(){
-    var alvo = pop.querySelector("input") || pop.querySelector(".conta-btn");
+    var alvo = tela.querySelector("input") || tela.querySelector(".conta-btn");
     if (alvo) alvo.focus({ preventScroll: true });
   }
-  function abrir(focar){
-    if (sessao && modo !== "nova-senha" && modo !== "mensagem") modo = "conta";
-    if (!sessao && modo === "conta") modo = "entrar";
+  function focarTitulo(){
+    var h2 = tela.querySelector("h2");
+    if (h2) h2.focus({ preventScroll: true });
+  }
+  /* A sub-rota da conta no endereço, sem criar passo novo no
+     voltar (as trocas feitas pelo próprio formulário) */
+  function definirHash(sub){
+    try {
+      window.history.replaceState(null, "",
+        window.location.pathname + window.location.search
+        + "#/conta" + (sub ? "/" + sub : ""));
+    } catch (e) {}
+  }
+  /* Sub-rota atual da conta: "" (entrar/sua conta), "criar",
+     "recuperar", "nova-senha" — ou null fora da tela da conta */
+  function rotaConta(){
+    var h = window.location.hash.replace(/^#\/?/, "").toLowerCase();
+    if (h === "conta") return "";
+    if (h.indexOf("conta/") === 0) return h.slice(6);
+    return null;
+  }
+  var ignorarSync = false; /* volta do e-mail/Google/Apple: quem manda é o retorno */
+  function sincronizarRota(){
+    var sub = rotaConta();
+    if (sub === null) return;
+    if (ignorarSync) { ignorarSync = false; return; }
+    var email = document.getElementById("conta-email");
+    if (email) emailDigitado = email.value.trim();
+    aviso = null;
+    mensagem = null;
+    if (sub === "criar" && !sessao) modo = "criar";
+    else if (sub === "recuperar" && !sessao) modo = "recuperar";
+    else if (sub === "nova-senha" && sessao) modo = "nova-senha";
+    else modo = sessao ? "conta" : "entrar";
     render();
-    pop.hidden = false;
-    document.body.classList.add("conta-aberta");
-    botoes.forEach(function(b){ b.setAttribute("aria-expanded", "true"); });
-    if (focar) focarPrimeiro();
+    focarTitulo();
     if (sessao && Date.now() - ultimaSync > 30000) sincronizar();
   }
-  function fechar(){
-    if (pop.hidden) return;
-    pop.hidden = true;
-    document.body.classList.remove("conta-aberta");
-    aviso = null;
-    botoes.forEach(function(b){ b.setAttribute("aria-expanded", "false"); });
+  window.addEventListener("hashchange", sincronizarRota);
+  /* Leva o endereço para a tela da conta e avisa o roteador
+     (usado na volta dos links de e-mail e do Google/Apple,
+     quando o endereço chega com a sessão no lugar da rota) */
+  function irParaTela(sub){
+    definirHash(sub);
+    ignorarSync = true;
+    window.dispatchEvent(new Event("hashchange"));
   }
-  botoes.forEach(function(btn){
-    btn.addEventListener("click", function(ev){
-      ev.stopPropagation();
-      if (pop.hidden) abrir(true); else fechar();
+
+  /* Entrar/cadastrar com Google ou Apple: o Supabase cuida da
+     conversa com o provedor e devolve a pessoa para cá já com
+     a sessão no endereço (tratada em tratarRetorno). Antes de
+     sair do site, conferimos se o provedor já está ativado no
+     Supabase — se ainda não estiver, a pessoa fica aqui, com
+     o aviso e o caminho do e-mail logo abaixo, em vez de cair
+     numa página de erro. */
+  var provedoresPromise = null;
+  function provedoresAtivos(){
+    if (!provedoresPromise) {
+      provedoresPromise = fetch(SUPABASE_URL + "/auth/v1/settings", {
+        headers: { "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY }
+      }).then(function(resp){ return resp.json(); })
+        .then(function(dados){ return (dados && dados.external) || {}; })
+        .catch(function(){ provedoresPromise = null; return null; });
+    }
+    return provedoresPromise;
+  }
+  function entrarComProvedor(provedor, btn){
+    if (ocupado) return;
+    ocupado = true;
+    var nome = provedor === "google" ? "o Google" : "a Apple";
+    tela.querySelectorAll("[data-provedor]").forEach(function(b){
+      b.disabled = true;
     });
-  });
-  document.addEventListener("click", function(ev){
-    if (pop.hidden) return;
-    /* composedPath: trocar de tela dentro do painel recria o
-       conteúdo e o alvo do clique sai do painel antes de o
-       clique chegar aqui — pelo caminho original, ele nasceu
-       dentro do painel e não deve fechá-lo */
-    var caminho = ev.composedPath ? ev.composedPath() : [];
-    if (caminho.indexOf(pop) === -1 && !pop.contains(ev.target)) fechar();
-  });
-  document.addEventListener("keydown", function(ev){
-    if (ev.key === "Escape") fechar();
-  });
-  window.addEventListener("hashchange", fechar);
+    var rotulo = btn.querySelector("span");
+    if (rotulo) rotulo.textContent = "Abrindo " + nome + "…";
+    provedoresAtivos().then(function(ativos){
+      if (ativos && ativos[provedor]) {
+        window.location.assign(SUPABASE_URL
+          + "/auth/v1/authorize?provider=" + provedor
+          + "&redirect_to=" + encodeURIComponent(retornoUrl()));
+        return; /* a página sai para o Google/Apple */
+      }
+      ocupado = false;
+      if (!ativos) {
+        mostrarAviso("erro",
+          "Sem conexão agora. Confira a internet e tente de novo.");
+      } else {
+        mostrarAviso("info",
+          "O login com " + nome + " ainda está sendo ativado aqui no site. "
+          + (modo === "criar"
+              ? "Por enquanto, crie sua conta com e-mail e senha logo abaixo"
+              : "Por enquanto, entre com e-mail e senha logo abaixo")
+          + " — seu progresso fica guardado do mesmo jeito.");
+      }
+    });
+  }
 
   function ligarEventos(){
-    var fecharBtn = document.getElementById("conta-fechar");
-    if (fecharBtn) fecharBtn.addEventListener("click", fechar);
-    pop.querySelectorAll("[data-modo]").forEach(function(b){
+    tela.querySelectorAll("[data-provedor]").forEach(function(b){
       b.addEventListener("click", function(){
-        var email = document.getElementById("conta-email");
-        if (email) emailDigitado = email.value.trim();
-        irPara(b.getAttribute("data-modo"));
+        entrarComProvedor(b.getAttribute("data-provedor"), b);
       });
     });
-    pop.querySelectorAll("[data-mostrar]").forEach(function(b){
+    tela.querySelectorAll("[data-mostrar]").forEach(function(b){
       b.addEventListener("click", function(){
         var input = document.getElementById(b.getAttribute("data-mostrar"));
         if (!input) return;
@@ -10137,6 +10430,24 @@
         b.textContent = mostrar ? "ocultar" : "mostrar";
         input.focus({ preventScroll: true });
       });
+    });
+    /* Recado já na rota #/conta: o link não muda o endereço,
+       então a troca de passo é feita aqui mesmo */
+    var irConta = tela.querySelector("[data-ir-conta]");
+    if (irConta) irConta.addEventListener("click", function(ev){
+      if (rotaConta() !== "") return;
+      ev.preventDefault();
+      modo = sessao ? "conta" : "entrar";
+      aviso = null;
+      mensagem = null;
+      render();
+      focarTitulo();
+    });
+    var foto = document.getElementById("conta-foto");
+    if (foto) foto.addEventListener("error", function(){
+      var user = sessao ? sessao.user : {};
+      foto.parentNode.textContent =
+        (user.nome || user.email || "?").trim().charAt(0).toUpperCase();
     });
     var sair = document.getElementById("conta-sair");
     if (sair) sair.addEventListener("click", sairDaConta);
@@ -10191,7 +10502,9 @@
           ocupado = false;
           modo = "conta";
           aviso = { tipo: "ok", texto: "Você entrou! Seu progresso está sendo guardado na sua conta." };
+          definirHash("");
           render();
+          focarTitulo();
           sincronizar();
         } else {
           ocupado = false;
@@ -10212,7 +10525,9 @@
             && gravarSessao(r.dados)) {
           modo = "conta";
           aviso = { tipo: "ok", texto: "Conta criada! Seu progresso já está sendo guardado nela." };
+          definirHash("");
           render();
+          focarTitulo();
           sincronizar();
         } else if (r.status === 200 || r.status === 201) {
           /* Confirmação por e-mail ligada (ou e-mail que já tem
@@ -10230,6 +10545,7 @@
           modo = "mensagem";
           aviso = null;
           render();
+          focarTitulo();
         } else {
           mostrarAviso("erro", erroAmigavel(r));
         }
@@ -10253,6 +10569,7 @@
           modo = "mensagem";
           aviso = null;
           render();
+          focarTitulo();
         } else {
           mostrarAviso("erro", erroAmigavel(r));
         }
@@ -10270,7 +10587,9 @@
         if (r.status === 200) {
           modo = "conta";
           aviso = { tipo: "ok", texto: "Senha alterada. Da próxima vez, entre com a nova senha." };
+          definirHash("");
           render();
+          focarTitulo();
           sincronizar();
         } else {
           mostrarAviso("erro", erroAmigavel(r));
@@ -10293,7 +10612,9 @@
       limparSessao();
       modo = "entrar";
       aviso = { tipo: "ok", texto: "Você saiu. Seu progresso continua guardado neste aparelho e na sua conta." };
+      definirHash("");
       render();
+      focarTitulo();
       if (token) {
         api("/auth/v1/logout?scope=local", { method: "POST", token: token })
           .catch(function(){});
@@ -10310,30 +10631,38 @@
     }
   }
 
-  /* ---------------- volta dos links do e-mail ----------------
-     Confirmação de conta e recuperação de senha voltam para o
-     site com a sessão no endereço (#access_token=...&type=...).
-     Lemos, limpamos o endereço e abrimos o painel no passo
-     certo. Link expirado volta com erro — avisamos e abrimos
-     a recuperação. */
-  function tratarRetornoEmail(){
+  /* ---------------- volta do e-mail, do Google e da Apple ----------------
+     Confirmação de conta, recuperação de senha e o login com
+     Google/Apple voltam para o site com a sessão no endereço
+     (#access_token=…). Lemos, limpamos o endereço e caímos na
+     tela da conta, no passo certo. Link expirado ou login
+     cancelado voltam com erro — avisamos na própria tela. */
+  function tratarRetorno(){
     var hash = window.location.hash || "";
-    if (hash.indexOf("access_token=") === -1 && hash.indexOf("error") === -1) return false;
+    if (hash.indexOf("access_token=") === -1
+        && hash.indexOf("error") === -1) return false;
     var params = {};
     hash.replace(/^#/, "").split("&").forEach(function(par){
       var i = par.indexOf("=");
       if (i > 0) params[par.slice(0, i)] = decodeURIComponent(par.slice(i + 1).replace(/\+/g, " "));
     });
     if (!params.access_token && !params.error && !params.error_code) return false;
-    try {
-      window.history.replaceState(null, "",
-        window.location.pathname + window.location.search + "#/inicio");
-    } catch (e) {}
     if (params.error || params.error_code) {
-      modo = "recuperar";
-      aviso = { tipo: "erro",
-        texto: "Esse link expirou ou já foi usado. Digite seu e-mail para receber um novo." };
-      abrir(false);
+      if (params.error === "access_denied") {
+        /* A pessoa cancelou no Google/Apple: volta para entrar */
+        modo = sessao ? "conta" : "entrar";
+        aviso = { tipo: "info",
+          texto: "O login foi cancelado. Quando quiser, tente de novo — "
+            + "ou entre com e-mail e senha." };
+        irParaTela("");
+      } else {
+        modo = "recuperar";
+        aviso = { tipo: "erro",
+          texto: "Esse link expirou ou já foi usado. Digite seu e-mail para receber um novo." };
+        irParaTela("recuperar");
+      }
+      render();
+      focarTitulo();
       return true;
     }
     var token = params.access_token;
@@ -10348,31 +10677,49 @@
         if (params.type === "recovery") {
           modo = "nova-senha";
           aviso = null;
+          irParaTela("nova-senha");
         } else {
           modo = "conta";
           aviso = { tipo: "ok",
-            texto: "E-mail confirmado! Seu progresso já está sendo guardado na sua conta." };
+            texto: params.type === "signup"
+              ? "E-mail confirmado! Seu progresso já está sendo guardado na sua conta."
+              : "Você entrou! Seu progresso está sendo guardado na sua conta." };
+          irParaTela("");
         }
-        abrir(true);
+        render();
+        focarTitulo();
         sincronizar();
       } else {
         modo = "entrar";
         aviso = { tipo: "erro",
           texto: "Esse link expirou ou já foi usado. Entre com seu e-mail e senha — ou recupere a senha." };
-        abrir(false);
+        irParaTela("");
+        render();
+        focarTitulo();
       }
     }).catch(function(){
       modo = "entrar";
       aviso = { tipo: "erro", texto: "Sem conexão agora. Tente abrir o link de novo quando a internet voltar." };
-      abrir(false);
+      irParaTela("");
+      render();
+      focarTitulo();
     });
     return true;
   }
 
   /* ---------------- começo ---------------- */
   pintarIcones();
+  /* Entrada direta pela rota (#/conta/criar etc.): já abre no
+     passo certo da tela */
+  var subInicial = rotaConta();
+  if (subInicial !== null) {
+    if (subInicial === "criar" && !sessao) modo = "criar";
+    else if (subInicial === "recuperar" && !sessao) modo = "recuperar";
+    else if (subInicial === "nova-senha" && sessao) modo = "nova-senha";
+    else modo = sessao ? "conta" : "entrar";
+  }
   render();
-  if (!tratarRetornoEmail() && sessao) {
+  if (!tratarRetorno() && sessao) {
     /* Já logado neste aparelho: renova se precisar e traz o
        que mudou em outro aparelho. */
     sincronizar();
