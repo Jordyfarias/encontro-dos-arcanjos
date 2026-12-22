@@ -4045,7 +4045,7 @@
   /* ---------- Tela da conta (#/conta) ----------
      Tocar no ícone de usuário (celular e painel desktop) entra
      nesta tela própria, com espaço de sobra para as
-     informações: entrar e criar conta com Google, Apple ou
+     informações: entrar e criar conta com Google, Facebook ou
      e-mail e senha, recuperar a senha e, logado, ver perfil,
      sincronização e sair. Cartão grande no Céu de Luz; no
      desktop largo, coluna da Casa à esquerda e formulário à
@@ -4092,7 +4092,7 @@
     .conta-intro{margin-left:0}
   }
   /* Entrar/cadastrar fácil: Google (branco, como manda a marca)
-     e Apple (preto), grandes e de toque fácil */
+     e Facebook (azul da marca), grandes e de toque fácil */
   .conta-sociais{display:flex;flex-direction:column;gap:12px;margin-top:26px}
   .conta-social{min-height:58px;padding:12px 20px;border-radius:999px;
     display:flex;align-items:center;justify-content:center;gap:12px;
@@ -4102,15 +4102,15 @@
   .conta-social--google{background:#fff;color:#1f1f1f;
     border:1.5px solid #d7dee6;box-shadow:0 6px 18px rgba(34,78,110,.10)}
   .conta-social--google svg{width:23px;height:23px}
-  .conta-social--apple{background:#000;color:#fff;border:1.5px solid #000;
-    box-shadow:0 8px 20px rgba(0,0,0,.28)}
-  .conta-social--apple svg{width:20px;height:20px;fill:currentColor}
+  .conta-social--facebook{background:#1877f2;color:#fff;border:1.5px solid #1877f2;
+    box-shadow:0 8px 20px rgba(24,119,242,.32)}
+  .conta-social--facebook svg{width:24px;height:24px;fill:currentColor}
   @media(hover:hover){
     .conta-social--google:hover{box-shadow:0 10px 24px rgba(34,78,110,.16)}
-    .conta-social--apple:hover{background:#1a1a1a}}
+    .conta-social--facebook:hover{background:#1668d8;border-color:#1668d8}}
   .conta-social:active{transform:scale(.98)}
   .conta-social[disabled]{opacity:.62;cursor:wait;transform:none}
-  /* Enquanto Google/Apple não estão ativados no Supabase, a
+  /* Enquanto Google/Facebook não estão ativados no Supabase, a
      tela avisa com todas as letras (o script confere e o aviso
      some sozinho quando forem ativados) */
   .conta-sociais-nota{margin-top:12px;padding:11px 15px;border-radius:14px;
@@ -4166,7 +4166,7 @@
   .conta-aviso--erro{background:#fdeeee;color:#8c2b2b;border:1px solid #f3caca}
   .conta-aviso--ok{background:#eef7ee;color:#27632f;border:1px solid #c8e4c9}
   .conta-aviso--info{background:#fdf6e0;color:#6e4a0e;border:1px solid #ecd9a8}
-  /* Logado: perfil com foto (Google/Apple) ou inicial, e-mail e
+  /* Logado: perfil com foto (Google/Facebook) ou inicial, e-mail e
      de onde veio a conta */
   .conta-perfil{display:flex;flex-direction:column;align-items:center;
     text-align:center;margin-top:4px}
@@ -5913,7 +5913,7 @@
      PÁGINA: CONTA (#/conta, #/conta/criar, #/conta/recuperar)
      Tela própria do login, aberta pelo ícone de usuário do
      celular e do painel desktop: entrar e criar conta com
-     Google, Apple ou e-mail e senha, recuperar a senha e, já
+     Google, Facebook ou e-mail e senha, recuperar a senha e, já
      logado, ver o perfil, a sincronização e sair. O cartão
      (#conta-conteudo) é montado pelo script da conta, no fim
      da página.
@@ -9622,7 +9622,7 @@
 
 <!-- Conta e sincronização (Supabase): tela própria da conta
      (#/conta), aberta pelo ícone de usuário do celular e do
-     painel desktop — entrar e criar conta com Google, Apple
+     painel desktop — entrar e criar conta com Google, Facebook
      ou e-mail e senha. Logado,
      ciclos em andamento, dias marcados, favoritas, recentes e
      preferências ficam guardados na conta (tabela user_state)
@@ -9714,7 +9714,7 @@
   }
   function gravarSessao(dados){
     if (!dados || !dados.access_token || !dados.user) return false;
-    /* Nome e foto vêm do Google/Apple (user_metadata); na
+    /* Nome e foto vêm do Google/Facebook (user_metadata); na
        renovação, se vierem vazios, mantém os já guardados */
     var meta = dados.user.user_metadata || {};
     var app = dados.user.app_metadata || {};
@@ -10117,21 +10117,22 @@
     return '<p class="conta-aviso conta-aviso--' + aviso.tipo + '" role="'
       + (aviso.tipo === "erro" ? "alert" : "status") + '">' + esc(aviso.texto) + '</p>';
   }
-  /* Marcas oficiais: o "G" colorido do Google e a maçã da Apple */
+  /* Marcas oficiais: o "G" colorido do Google e o "f" do Facebook */
   var ICO_GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true">'
     + '<path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>'
     + '<path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>'
     + '<path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>'
     + '<path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>';
-  var ICO_APPLE = '<svg viewBox="0 0 384 512" aria-hidden="true">'
-    + '<path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
+  var ICO_FACEBOOK = '<svg viewBox="0 0 24 24" aria-hidden="true">'
+    + '<path d="M13.5 21.5v-7.2h2.42l.36-2.8H13.5V9.71c0-.81.23-1.36 1.39-1.36h1.48V5.85'
+    + 'c-.26-.03-1.14-.11-2.16-.11-2.14 0-3.6 1.3-3.6 3.7v2.06H8.19v2.8h2.42v7.2h2.89z"/></svg>';
   /* Botões de entrar/cadastrar fácil, no topo do passo */
   function sociaisHtml(verbo){
     return '<div class="conta-sociais">'
       + '<button type="button" class="conta-social conta-social--google" data-provedor="google">'
       + ICO_GOOGLE + '<span>' + verbo + ' com o Google</span></button>'
-      + '<button type="button" class="conta-social conta-social--apple" data-provedor="apple">'
-      + ICO_APPLE + '<span>' + verbo + ' com a Apple</span></button>'
+      + '<button type="button" class="conta-social conta-social--facebook" data-provedor="facebook">'
+      + ICO_FACEBOOK + '<span>' + verbo + ' com o Facebook</span></button>'
       + '</div>';
   }
   function ladoHtml(){
@@ -10257,7 +10258,7 @@
       var nome = user.nome || "";
       var inicial = (nome || user.email || "?").trim().charAt(0).toUpperCase();
       var provedor = user.provedor === "google" ? "Conta Google"
-        : user.provedor === "apple" ? "Conta Apple" : "";
+        : user.provedor === "facebook" ? "Conta Facebook" : "";
       h += '<div class="conta-perfil">'
         + '<div class="conta-avatar" aria-hidden="true">'
         + (/^https:\/\//.test(user.foto || "")
@@ -10288,7 +10289,7 @@
     ligarEventos();
     if (modo === "entrar" || modo === "criar") avisarProvedores();
   }
-  /* Se Google/Apple ainda não estiverem ativados no Supabase,
+  /* Se Google/Facebook ainda não estiverem ativados no Supabase,
      avisa na tela (sem bloquear os botões: ao tocar, a pessoa
      recebe a mesma explicação). Ativados, nenhum aviso. */
   function avisarProvedores(){
@@ -10299,13 +10300,16 @@
       if (!caixa || document.getElementById("conta-sociais-nota")) return;
       var faltando = [];
       if (!ativos.google) faltando.push("o Google");
-      if (!ativos.apple) faltando.push("a Apple");
+      if (!ativos.facebook) faltando.push("o Facebook");
       if (!faltando.length) return;
       var nota = document.createElement("p");
       nota.className = "conta-sociais-nota";
       nota.id = "conta-sociais-nota";
       nota.textContent = "O login com " + faltando.join(" e com ")
-        + " ainda está sendo ativado. Por enquanto, use e-mail e senha logo abaixo.";
+        + " ainda está sendo ativado. Por enquanto, "
+        + (faltando.length === 1
+            ? "use o outro botão ou e-mail e senha logo abaixo."
+            : "use e-mail e senha logo abaixo.");
       caixa.parentNode.insertBefore(nota, caixa.nextSibling);
     });
   }
@@ -10338,7 +10342,7 @@
     if (h.indexOf("conta/") === 0) return h.slice(6);
     return null;
   }
-  var ignorarSync = false; /* volta do e-mail/Google/Apple: quem manda é o retorno */
+  var ignorarSync = false; /* volta do e-mail/Google/Facebook: quem manda é o retorno */
   function sincronizarRota(){
     var sub = rotaConta();
     if (sub === null) return;
@@ -10357,7 +10361,7 @@
   }
   window.addEventListener("hashchange", sincronizarRota);
   /* Leva o endereço para a tela da conta e avisa o roteador
-     (usado na volta dos links de e-mail e do Google/Apple,
+     (usado na volta dos links de e-mail e do Google/Facebook,
      quando o endereço chega com a sessão no lugar da rota) */
   function irParaTela(sub){
     definirHash(sub);
@@ -10365,7 +10369,7 @@
     window.dispatchEvent(new Event("hashchange"));
   }
 
-  /* Entrar/cadastrar com Google ou Apple: o Supabase cuida da
+  /* Entrar/cadastrar com Google ou Facebook: o Supabase cuida da
      conversa com o provedor e devolve a pessoa para cá já com
      a sessão no endereço (tratada em tratarRetorno). Antes de
      sair do site, conferimos se o provedor já está ativado no
@@ -10387,7 +10391,7 @@
   function entrarComProvedor(provedor, btn){
     if (ocupado) return;
     ocupado = true;
-    var nome = provedor === "google" ? "o Google" : "a Apple";
+    var nome = provedor === "google" ? "o Google" : "o Facebook";
     tela.querySelectorAll("[data-provedor]").forEach(function(b){
       b.disabled = true;
     });
@@ -10398,7 +10402,7 @@
         window.location.assign(SUPABASE_URL
           + "/auth/v1/authorize?provider=" + provedor
           + "&redirect_to=" + encodeURIComponent(retornoUrl()));
-        return; /* a página sai para o Google/Apple */
+        return; /* a página sai para o Google/Facebook */
       }
       ocupado = false;
       if (!ativos) {
@@ -10631,9 +10635,9 @@
     }
   }
 
-  /* ---------------- volta do e-mail, do Google e da Apple ----------------
+  /* ---------------- volta do e-mail, do Google e do Facebook ----------------
      Confirmação de conta, recuperação de senha e o login com
-     Google/Apple voltam para o site com a sessão no endereço
+     Google/Facebook voltam para o site com a sessão no endereço
      (#access_token=…). Lemos, limpamos o endereço e caímos na
      tela da conta, no passo certo. Link expirado ou login
      cancelado voltam com erro — avisamos na própria tela. */
@@ -10649,7 +10653,7 @@
     if (!params.access_token && !params.error && !params.error_code) return false;
     if (params.error || params.error_code) {
       if (params.error === "access_denied") {
-        /* A pessoa cancelou no Google/Apple: volta para entrar */
+        /* A pessoa cancelou no Google/Facebook: volta para entrar */
         modo = sessao ? "conta" : "entrar";
         aviso = { tipo: "info",
           texto: "O login foi cancelado. Quando quiser, tente de novo — "
