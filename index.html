@@ -405,38 +405,27 @@
     text-shadow:0 1px 10px rgba(255,255,255,.85)}
   .dest-feature p{grid-column:1/-1;margin-top:7px;font-size:.98rem;line-height:1.42;color:var(--sky-800);
     text-shadow:0 1px 8px rgba(255,255,255,.8)}
-  /* Botão "Ver os ciclos e começar" com o rainbow bem discreto:
-     fundo azul-marinho sólido com texto e setinha brancos
-     (contraste AA com folga) e só uma linha arco-íris muito
-     fina (2px) na parte de baixo do botão, com o gradiente
-     fluindo suavemente. Sem borda ao redor e sem brilho
-     colorido embaixo. O aurora continua só no nome "Casa dos
-     Arcanjos". Tamanho, posição e destino (Ciclos) iguais. */
-  .dest-cta{--rainbow:repeating-linear-gradient(90deg,
-      #ff5f6d 0,#ffc371 20px,#f9ed69 40px,#7bed9f 60px,
-      #70a1ff 80px,#c56cf0 100px,#ff5f6d 120px);
-    grid-column:1/-1;justify-self:start;position:relative;overflow:hidden;
+  /* Botão "Ver os ciclos e começar" simplificado (pedido do
+     Jordy, 2026-12-23): saíram a linha arco-íris da borda
+     inferior e a crista do Lucent que atravessava o vidro.
+     Fica só o vidro simples azul-marinho, com reflexo macio
+     no topo, texto branco bem legível e o dourado só nos
+     detalhes finos — borda de 1px e a setinha — como nos
+     demais botões. O liquid glass discreto continua por cima
+     (brilho seguindo o dedo e gelatina no toque, nas regras
+     dele mais abaixo). Tamanho, posição e destino (Ciclos)
+     iguais. */
+  .dest-cta{grid-column:1/-1;justify-self:start;position:relative;overflow:hidden;
     display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:11px 20px;
-    border-radius:999px;color:#fff;
+    border:1px solid rgba(201,162,75,.55);border-radius:999px;color:#fff;
     font-weight:700;font-size:.97rem;
     background:
-      radial-gradient(90% 130% at 18% -30%,rgba(126,183,224,.45),rgba(126,183,224,0) 55%),
+      radial-gradient(90% 130% at 18% -30%,rgba(160,205,238,.28),rgba(160,205,238,0) 55%),
       linear-gradient(180deg,#17476e 0%,#0d3454 52%,#082a44 100%);
-    box-shadow:0 12px 26px rgba(8,42,68,.34),0 3px 9px rgba(8,42,68,.22),
-      inset 0 1px 0 rgba(255,255,255,.32),inset 0 -10px 16px rgba(3,24,40,.45),
-      inset 0 0 0 1px rgba(255,255,255,.14)}
-  /* Linha arco-íris fina só na borda inferior, recortada pela
-     curva do botão (overflow:hidden) */
-  .dest-cta::after{content:"";position:absolute;pointer-events:none;
-    left:0;right:0;bottom:0;height:2px;
-    background:var(--rainbow);background-size:120px 100%;opacity:.9;
-    animation:rainbowLineFlow 5s linear infinite}
-  @keyframes rainbowLineFlow{to{background-position:120px 0}}
-  .dest-cta svg{width:17px;height:17px;flex:0 0 auto;color:#fff}
-  /* Sem movimento: a linha fica parada, ainda colorida */
-  @media(prefers-reduced-motion:reduce){
-    .dest-cta::after{animation:none}
-  }
+    box-shadow:0 10px 22px rgba(8,42,68,.28),0 3px 8px rgba(8,42,68,.18),
+      inset 0 1px 0 rgba(255,255,255,.30),
+      inset 0 -8px 14px rgba(3,24,40,.35)}
+  .dest-cta svg{width:17px;height:17px;flex:0 0 auto;color:#e9c877}
 
   /* Faixa "Toque para abrir" como placa de vitral (referência
      enviada pelo Jordy, 2026-12-23): moldura clara ornamentada
@@ -4950,7 +4939,6 @@
   /* Selos por cima do brilho do vidro */
   .bell-badge{z-index:2}
   .user-btn.logado::after{z-index:2}
-  .dest-cta::after{z-index:2}
 
   /* Botões cheios (cor forte): luz de borda por dentro —
      filete claro no topo, franja cromática nas laterais e
@@ -4962,13 +4950,14 @@
   .conta-btn:not(.conta-btn--claro):not(.conta-btn--sair),.install-yes{
     --lg-outer:0 8px 20px rgba(110,74,14,.30)}
   .veu-btn{--lg-outer:0 14px 32px var(--shadow,rgba(185,138,47,.4))}
-  .dest-cta{--lg-a:.5;
-    --lg-outer:0 12px 26px rgba(8,42,68,.34),0 3px 9px rgba(8,42,68,.22)}
+  /* O botão de ciclos fica fora da franja cromática abaixo:
+     só o brilho especular bem discreto sobre o vidro simples */
+  .dest-cta{--lg-a:.3}
   .chip[aria-pressed="true"],.pchip[aria-pressed="true"]{
     --lg-outer:0 8px 20px rgba(110,74,14,.4)}
   .yt-btn:not(.ghost),.r-go-btn,.r-mark-btn:not(:disabled),
   .conta-btn:not(.conta-btn--claro):not(.conta-btn--sair),
-  .install-yes,.veu-btn,.dest-cta,
+  .install-yes,.veu-btn,
   .chip[aria-pressed="true"],.pchip[aria-pressed="true"]{
     box-shadow:var(--lg-outer),
       inset 0 1px 0 rgba(255,255,255,.62),
@@ -5374,8 +5363,10 @@
      ombro âmbar do outro, mais um eco fino em sentido
      contrário — dentro de uma camada .lucent que o script no
      fim da página injeta em cada botão de vidro (os 4 cards,
-     o "Ver os ciclos e começar", a barra inferior e os
-     botões principais do liquid glass). A camada mora atrás
+     a barra inferior e os botões principais do liquid glass;
+     o "Ver os ciclos e começar" ficou de fora a pedido do
+     Jordy, 2026-12-23, junto com a linha arco-íris dele).
+     A camada mora atrás
      do texto e do ícone e sobre o fundo do vidro
      (z-index:-1, com isolation em cada botão), recortada
      pela curva dele, para a leitura não mudar nunca; nos
@@ -5390,13 +5381,12 @@
      pausa (script); sem movimento, fica um quadro parado da
      crista; sem transparência, a camada sai, como a lente. */
   .yt-btn,.r-go-btn,.r-mark-btn,.conta-btn,.install-yes,.install-no,
-  .veu-btn,.dest-cta,.como-fazer-btn,.cycle-desc-btn,.chip,.pchip,
+  .veu-btn,.como-fazer-btn,.cycle-desc-btn,.chip,.pchip,
   .back,.bell-btn,.user-btn,.home-search-toggle,.home-search-close,
   .home-suggest a,.btn-reset-concluido,.r-ref-21{isolation:isolate}
   .lucent{position:absolute;inset:0;border-radius:inherit;overflow:hidden;
     pointer-events:none;z-index:-1;opacity:.7}
   .dest-card>.lucent{opacity:.8}
-  .dest-cta>.lucent{opacity:.9}
   .bottom-nav>.lucent{opacity:.55}
   .chip>.lucent,.pchip>.lucent{opacity:.55}
   .back>.lucent,.bell-btn>.lucent,.user-btn>.lucent,
@@ -12956,7 +12946,7 @@
    (chips, botões das leituras), sem duplicar a camada. Só
    enfeite: não guarda nada e não muda destino nenhum. */
 (function(){
-  var SELETOR = ".dest-card,.dest-cta,.bottom-nav," +
+  var SELETOR = ".dest-card,.bottom-nav," +
     ".yt-btn,.r-go-btn,.r-mark-btn,.conta-btn,.install-yes,.install-no," +
     ".veu-btn,.como-fazer-btn,.cycle-desc-btn,.chip,.pchip,.back," +
     ".bell-btn,.user-btn,.home-search-toggle,.home-search-close," +
