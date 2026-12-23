@@ -1746,7 +1746,12 @@
   .reset-zone{margin-top:20px;display:grid;gap:12px;justify-items:center;text-align:center}
   .reset-hint{max-width:26rem;font-size:.98rem;line-height:1.45;color:var(--ink-soft)}
   .reset-zone .yt-btn{width:100%;max-width:28rem;font-family:var(--sans);cursor:pointer}
-  .reset-zone .reset-test-btn{border-style:dashed}
+  /* Botão temporário de teste DENTRO do card do Segundo
+     Comando, largura do card, tracejado para se saber que é
+     de teste e sai depois */
+  #segundo-card .reset-test-btn{order:5;width:100%;margin-top:14px;
+    border:1.5px dashed var(--c2,#855c12);cursor:pointer;
+    font-family:var(--sans)}
   .reset-zone .confirm-box{width:100%;max-width:28rem;margin-top:0}
   .confirm-box{margin-top:12px;background:#fff8e6;border:1px solid var(--gold-soft);border-radius:var(--r-sm);
     padding:20px;text-align:center}
@@ -1767,9 +1772,15 @@
   /* O cabeçalho já anuncia o Segundo Comando: a faixa da seção
      não repete o mesmo título */
   .player-shell.primeiro-concluido>.segundo-head{display:none}
+  /* Concluído, a zona do reiniciar fica vazia (o botão de teste
+     mora no card): some de vez, sem ocupar linha na grade */
+  .player-shell.primeiro-concluido>.reset-zone{display:none}
   @media(max-width:759px){
+    /* Todas as áreas visíveis declaradas: área nomeada fora do
+       template cria coluna implícita e espreme o conteúdo numa
+       faixa estreita à esquerda (foi o que quebrou a tela) */
     .player-shell.primeiro-concluido{grid-template-areas:
-      "stage" "segcard"}}
+      "stage" "segcard" "reset"}}
   @media(min-width:960px){
     /* Sem o bloco dos 21 dias, o Segundo Comando ocupa a coluna
        ao lado do vídeo, em vez de ficar embaixo de um vazio */
@@ -3284,13 +3295,14 @@
     .player-shell>.player-card .day-order-hint{grid-area:hint}
     #segundo-card{display:grid;align-items:start;
       grid-template-columns:minmax(0,1fr) 384px;
-      grid-template-areas:"actions days" "status days" "progress days" "hint hint";
+      grid-template-areas:"actions days" "status days" "progress days" "hint hint" "test test";
       column-gap:22px}
     #segundo-card .segundo-actions{grid-area:actions}
     #segundo-card .segundo-grid{grid-area:days;margin-top:0;margin-inline:0}
     #segundo-card .segundo-status{grid-area:status;text-align:left}
     #segundo-card #segundo-progressbar{grid-area:progress}
     #segundo-card .day-order-hint{grid-area:hint}
+    #segundo-card .reset-test-btn{grid-area:test}
   }
   @media(min-width:1280px){
     .dest-card{min-height:132px}
@@ -5980,12 +5992,17 @@
         <div class="progress-track" role="progressbar" id="segundo-progressbar" aria-label="Progresso do Segundo Comando" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
           <div class="progress-fill" id="segundo-progress-fill"></div>
         </div>
+        <!-- Temporário: testar a animação de conclusão direto,
+             dentro do card — retirar depois dos testes. -->
+        <button class="yt-btn ghost reset-test-btn" id="btn-testar-animacao" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>
+          Testar a animação de conclusão (só para teste)
+        </button>
       </div>
 
       <!-- Fim da tela do ciclo: reiniciar os 21 dias (quem perde
-           um dia recomeça do dia 1) e, temporário, o botão para
-           testar a animação de conclusão direto, sem completar
-           o ciclo — retirar depois dos testes. -->
+           um dia recomeça do dia 1). O botão temporário de testar
+           a animação fica dentro do card do Segundo Comando. -->
       <div class="reset-zone" id="reset-zone">
         <p class="reset-hint" id="reset-hint">Perdeu um dia? O ciclo de 21 dias recomeça do dia 1.</p>
         <button class="yt-btn ghost" id="btn-reset" type="button">
@@ -5999,10 +6016,6 @@
             <button class="confirm-no" id="btn-reset-no" type="button">Cancelar</button>
           </div>
         </div>
-        <button class="yt-btn ghost reset-test-btn" id="btn-testar-animacao" type="button">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>
-          Testar a animação de conclusão (só para teste)
-        </button>
       </div>
     </section>
   </main>
@@ -9252,8 +9265,8 @@
     /* Primeiro Comando concluído: some status, progresso, botão
        de continuar, grade dos 21 dias e o reiniciar; o palco
        passa a ser o do Segundo Comando e não há volta aos 21
-       dias. A zona do fim fica só com o botão temporário de
-       testar a animação. */
+       dias. O botão temporário de testar a animação fica
+       dentro do card do Segundo Comando. */
     el["player-shell"].classList.toggle("primeiro-concluido", concluido);
     el["player-status"].hidden = concluido;
     el["player-progressbar"].hidden = concluido;
