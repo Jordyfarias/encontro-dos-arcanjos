@@ -5353,7 +5353,7 @@
   }
 
   /* ============================================================
-     LUCENT NOS BOTÕES DE VIDRO (teste pedido pelo Jordy,
+     LUCENT SÓ NOS 4 CARDS DA TELA INICIAL (pedido do Jordy,
      2026-12-23; referência: o Lucent do backdrops.fun,
      gratuito MIT — uma crista de vidro transparente com
      reflexos branco, ciano e âmbar deslizando pela superfície
@@ -5362,35 +5362,28 @@
      inclinadas — núcleo branco fino, ombro ciano de um lado,
      ombro âmbar do outro, mais um eco fino em sentido
      contrário — dentro de uma camada .lucent que o script no
-     fim da página injeta em cada botão de vidro (os 4 cards,
-     a barra inferior e os botões principais do liquid glass;
-     o "Ver os ciclos e começar" ficou de fora a pedido do
-     Jordy, 2026-12-23, junto com a linha arco-íris dele).
+     fim da página injeta só nos 4 cards abaixo da faixa
+     "TOQUE PARA ABRIR" (Orações e Terços, Comandos, Banhos e
+     Conhecendo os Arcanjos). Todos os demais botões — barra
+     inferior, chips e botões principais — voltaram ao vidro
+     simples anterior, sem a crista, mantendo o liquid glass
+     discreto (pedido do Jordy, 2026-12-23).
      A camada mora atrás
      do texto e do ícone e sobre o fundo do vidro
-     (z-index:-1, com isolation em cada botão), recortada
+     (z-index:-1, com isolation em cada card), recortada
      pela curva dele, para a leitura não mudar nunca; nos
      cards, a lente de refração do Chrome ainda dobra a
      crista junto à borda. As faixas deslizam devagar de um
      lado ao outro só com transform (compositor, sem
-     repintar), cada botão no seu ritmo e fase, somando ao
+     repintar), cada card no seu ritmo e fase, somando ao
      liquid glass já aplicado — luminosidade seguindo o dedo,
      gelatina no toque e refração continuam como estavam, e
      o vidro simplificado com detalhes dourados discretos
      também. Fora da tela ou com a aba escondida a animação
      pausa (script); sem movimento, fica um quadro parado da
      crista; sem transparência, a camada sai, como a lente. */
-  .yt-btn,.r-go-btn,.r-mark-btn,.conta-btn,.install-yes,.install-no,
-  .veu-btn,.como-fazer-btn,.cycle-desc-btn,.chip,.pchip,
-  .back,.bell-btn,.user-btn,.home-search-toggle,.home-search-close,
-  .home-suggest a,.btn-reset-concluido,.r-ref-21{isolation:isolate}
   .lucent{position:absolute;inset:0;border-radius:inherit;overflow:hidden;
-    pointer-events:none;z-index:-1;opacity:.7}
-  .dest-card>.lucent{opacity:.8}
-  .bottom-nav>.lucent{opacity:.55}
-  .chip>.lucent,.pchip>.lucent{opacity:.55}
-  .back>.lucent,.bell-btn>.lucent,.user-btn>.lucent,
-  .home-search-toggle>.lucent,.home-search-close>.lucent{opacity:.45}
+    pointer-events:none;z-index:-1;opacity:.8}
   /* A crista: faixa macia atravessando o vidro na diagonal,
      com o núcleo branco fino no meio e os ombros ciano e
      âmbar desvanecendo para os lados — reflexo dentro do
@@ -5431,9 +5424,6 @@
     animation-play-state:running}
   html.lucent-pausado .lucent::before,
   html.lucent-pausado .lucent::after{animation-play-state:paused!important}
-  /* No desktop largo a barra mora encaixada no painel do
-     topo, sem vidro próprio: a crista sai junto */
-  @media(min-width:1100px){.bottom-nav>.lucent{display:none}}
   /* Sem movimento: a crista fica, parada no meio do vidro */
   @media(prefers-reduced-motion:reduce){
     .lucent::before,.lucent::after{animation:none}
@@ -12935,22 +12925,19 @@
 })();
 </script>
 <script>
-/* Lucent nos botões de vidro (referência: o Lucent do
-   backdrops.fun; o desenho mora na folha de estilo): injeta a
-   camada .lucent — a crista branco/ciano/âmbar — em cada botão
-   de vidro, com ritmo e fase próprios para nenhum deslizar em
-   coro com o vizinho. O IntersectionObserver liga .lucent-live
-   só no que está na tela (fora dela, a animação pausa e o
-   celular não gasta nada); com a aba escondida, pausa tudo. O
-   MutationObserver pega os botões que as listas criam depois
-   (chips, botões das leituras), sem duplicar a camada. Só
-   enfeite: não guarda nada e não muda destino nenhum. */
+/* Lucent só nos 4 cards da tela inicial abaixo de "TOQUE PARA
+   ABRIR" — Orações e Terços, Comandos, Banhos e Conhecendo os
+   Arcanjos (referência: o Lucent do backdrops.fun; o desenho
+   mora na folha de estilo): injeta a camada .lucent — a crista
+   branco/ciano/âmbar — só nesses cards, com ritmo e fase
+   próprios para nenhum deslizar em coro com o vizinho. Todos
+   os demais botões voltaram ao vidro simples anterior, sem a
+   crista. O IntersectionObserver liga .lucent-live só no que
+   está na tela (fora dela, a animação pausa e o celular não
+   gasta nada); com a aba escondida, pausa tudo. Só enfeite:
+   não guarda nada e não muda destino nenhum. */
 (function(){
-  var SELETOR = ".dest-card,.bottom-nav," +
-    ".yt-btn,.r-go-btn,.r-mark-btn,.conta-btn,.install-yes,.install-no," +
-    ".veu-btn,.como-fazer-btn,.cycle-desc-btn,.chip,.pchip,.back," +
-    ".bell-btn,.user-btn,.home-search-toggle,.home-search-close," +
-    ".home-suggest a,.btn-reset-concluido,.r-ref-21";
+  var SELETOR = ".dest-card";
   var contador = 0;
   var observador = ("IntersectionObserver" in window)
     ? new IntersectionObserver(function(entradas){
@@ -12979,14 +12966,6 @@
     document.querySelectorAll(SELETOR).forEach(preparar);
   }
   varrer();
-  if("MutationObserver" in window){
-    var agendado = false;
-    new MutationObserver(function(){
-      if(agendado) return;
-      agendado = true;
-      setTimeout(function(){ agendado = false; varrer(); }, 150);
-    }).observe(document.body, {childList:true, subtree:true});
-  }
   document.addEventListener("visibilitychange", function(){
     document.documentElement.classList.toggle("lucent-pausado", document.hidden);
   });
