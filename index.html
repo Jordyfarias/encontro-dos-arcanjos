@@ -1735,7 +1735,6 @@
     background:linear-gradient(90deg,var(--c1,#f3d98b),var(--c2,#855c12))}
   .segundo-actions{display:grid;gap:10px}
   .segundo-actions .yt-btn{min-height:50px;padding:10px 16px}
-  @media(min-width:640px){.segundo-actions{grid-template-columns:1fr 1fr}}
   .segundo-actions .yt-btn{border:0;cursor:pointer;font-family:var(--sans);width:100%}
   .segundo-actions .yt-btn[hidden]{display:none}
   .segundo-actions .yt-btn:disabled{opacity:.65;cursor:default}
@@ -2281,22 +2280,14 @@
     .player-card .day-order-hint{order:2;margin-top:8px;font-size:.92rem}
     .player-card .mark-day-btn{order:2;margin-top:9px;min-height:48px;
       padding:10px 14px;font-size:.97rem}
-    .player-card .player-actions{order:3;margin-top:10px;gap:8px;
-      grid-template-columns:1fr 1fr}
-    .player-card .player-actions .yt-btn{min-height:48px;padding:9px 10px;
-      font-size:.94rem;line-height:1.25;gap:7px}
-    .player-card .player-actions .yt-btn svg{flex-basis:18px;width:18px;height:18px}
     .day-btn{min-height:44px;font-size:1rem}
     .day-btn .check,.day-btn .lock{top:-6px;right:-4px;width:20px;height:20px}
     /* Segundo Comando compacto, na mesma ordem enxuta */
     #segundo-card{margin-top:10px;padding:14px 8px}
-    #segundo-card .segundo-actions{order:1;gap:8px;
-      grid-template-columns:1fr 1fr}
+    #segundo-card .segundo-actions{order:1;gap:8px}
     #segundo-card .segundo-actions .yt-btn{min-height:48px;padding:9px 10px;
       font-size:.94rem;line-height:1.25;gap:7px}
     #segundo-card .segundo-actions .yt-btn svg{flex-basis:18px;width:18px;height:18px}
-    #btn-segundo-start{grid-column:1/-1}
-    #segundo-card .segundo-actions:has(#btn-segundo-restart[hidden]) #btn-segundo-youtube{grid-column:1/-1}
     #segundo-card .day-grid{order:2;margin-top:10px}
     #segundo-card .day-order-hint{order:3;margin-top:8px;font-size:.92rem;padding:0 6px}
     #segundo-card #segundo-status{order:3;font-size:.9375rem;padding:0 6px}
@@ -3360,8 +3351,6 @@
     .day-btn.next{box-shadow:0 0 0 2px #fff,
       0 0 0 3.5px color-mix(in srgb,var(--c2,#855c12) 68%,#fff)}
     .mark-day-btn{min-height:46px;margin-top:12px;padding:9px 14px;font-size:.97rem}
-    .player-card .player-actions{margin-top:10px;gap:8px}
-    .player-card .player-actions .yt-btn{min-height:46px;padding:9px 14px;font-size:.97rem}
     .player-shell>.segundo-head{margin-top:30px}
     #segundo-card{margin-top:12px;padding:18px 20px}
     .segundo-actions{gap:8px}
@@ -3378,12 +3367,10 @@
   @media(min-width:1180px){
     .player-shell>.player-card{display:grid;align-items:start;
       grid-template-columns:384px minmax(0,1fr);
-      grid-template-areas:"days mark" "days actions" "hint hint";
+      grid-template-areas:"days mark" "days hint";
       column-gap:18px}
     .player-shell>.player-card .day-grid{grid-area:days;margin-inline:0}
     .player-shell>.player-card .mark-day-btn{grid-area:mark;margin-top:0}
-    .player-shell>.player-card .player-actions{grid-area:actions;
-      grid-template-columns:minmax(0,1fr);margin-top:10px}
     .player-shell>.player-card .day-order-hint{grid-area:hint}
     #segundo-card{display:grid;align-items:start;
       grid-template-columns:minmax(0,1fr) 384px;
@@ -6048,16 +6035,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4.5 12.5l5 5L19.5 7"/></svg>
           <span id="btn-mark-label">Marcar como feito</span>
         </button>
-        <div class="player-actions">
-          <a class="yt-btn ghost" id="btn-youtube" href="https://youtube.com/@encontrodosarcanjos3590?si=GcvGJ0d7NNRJ3d2X" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>
-            Abrir no YouTube
-          </a>
-          <a class="yt-btn ghost" href="#/ciclos">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>
-            Voltar aos ciclos
-          </a>
-        </div>
       </div>
 
       <div class="segundo-head">
@@ -6073,10 +6050,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5v6h6M20 19v-6h-6"/><path d="M19.5 9a8 8 0 0 0-14-3L4 8m16 8-1.5 2a8 8 0 0 1-14-3"/></svg>
             <span id="btn-segundo-restart-label">Reiniciar o Segundo Comando</span>
           </button>
-          <a class="yt-btn ghost" id="btn-segundo-youtube" href="https://youtube.com/@encontrodosarcanjos3590?si=GcvGJ0d7NNRJ3d2X" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>
-            Abrir a playlist no YouTube
-          </a>
         </div>
         <div class="day-grid segundo-grid" id="segundo-grid" role="group" aria-label="Dias do Segundo Comando, de 1 a 7, liberados em ordem"></div>
         <p class="day-order-hint" id="segundo-order-hint" aria-live="polite"></p>
@@ -8570,10 +8543,10 @@
   ["player-head","player-seal","player-name","player-tema","player-kicker","player-shell","player-video","player-status",
    "player-progressbar","player-progress-fill","btn-continue","btn-continue-label",
    "btn-mark","btn-mark-label","day-grid","day-order-hint","segundo-order-hint",
-   "btn-youtube","mode-bar","mode-indicator",
+   "mode-bar","mode-indicator",
    "btn-back-ciclo","segundo-card","segundo-grid","segundo-status",
    "segundo-progressbar","segundo-progress-fill","btn-segundo-start","btn-segundo-label",
-   "btn-segundo-restart","btn-segundo-restart-label","btn-segundo-youtube",
+   "btn-segundo-restart","btn-segundo-restart-label",
    "primeiro-card","reset-zone","reset-hint",
    "btn-reset","reset-confirm",
    "reset-confirm-text","btn-reset-yes","btn-reset-no",
@@ -8802,8 +8775,7 @@
     pendingSegundo = false;
     if (ytPlayer && ytPlayer.destroy) { try { ytPlayer.destroy(); } catch (e) {} }
     ytPlayer = null; ytReady = false;
-    var ytHref = (mode === "segundo"
-      ? el["btn-segundo-youtube"] : el["btn-youtube"]).getAttribute("href");
+    var ytHref = "https://www.youtube.com/playlist?list=" + currentCycle.playlist;
     el["player-video"].innerHTML =
       '<div class="video-facade player-error" role="alert">'
       + '<span class="vt">O vídeo não carregou agora</span>'
@@ -9562,8 +9534,6 @@
     }
     el["player-name"].textContent = cycle.name;
     el["player-tema"].textContent = cycle.tema;
-    el["btn-youtube"].setAttribute("href", "https://www.youtube.com/playlist?list=" + cycle.playlist);
-    el["btn-segundo-youtube"].setAttribute("href", "https://www.youtube.com/playlist?list=" + cycle.playlist);
     segundoRestartArmed = false;
     el["btn-segundo-restart-label"].textContent = "Reiniciar o Segundo Comando";
     var concluido = primeiroConcluido(p);
