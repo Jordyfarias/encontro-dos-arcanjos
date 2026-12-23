@@ -5225,194 +5225,150 @@
   }
 
   /* ============================================================
-     VITRAL RICO NOS 4 CARDS + PLACA "TOQUE PARA ABRIR"
-     (nova referência enviada pelo Jordy, 2026-12-23): o vitral
-     ganha corpo de igreja de verdade — moldura metálica dourada
-     grossa com a cor do vidro lavando as laterais, filete
-     interno duplo de chumbo com nós (rebites) ao longo da
-     moldura, peças de vidro colorido mais fortes e saturadas
-     com textura marmorizada (ruído SVG em overlay), raios e
-     arcos de chumbo escuro partindo do medalhão e um clarão de
-     sol atrás dele. O medalhão vira disco de ouro com aro
-     metálico e o símbolo dourado em relevo (cruz, igreja e
-     anjo de asas; a gota de Banhos é vidro azul, como na
-     referência); a seta vira moeda metálica dourada. A faixa
-     "Toque para abrir" vira placa de vitral: moldura metálica
-     prateada-dourada, pergaminho com peças de vidro nas pontas,
-     nós de chumbo e uma flor de vitral em cada canto. Cores:
-     Orações azul, Comandos âmbar, Banhos verde-água, Arcanjos
-     lilás/rosa. O liquid glass continua por cima de tudo
-     (luminosidade seguindo o dedo, gelatina no toque, lente de
-     refração no Chrome): aqui só muda o material do vitral,
-     sem tocar em transform, transição nem backdrop-filter. */
-  .dest-oracoes{--pane-1:rgba(205,232,255,.96);--pane-2:rgba(105,175,238,.94);
-    --pane-3:rgba(35,105,190,.92);--pane-4:rgba(247,203,128,.55);
-    --glass-deep:#0b3f6e;--glass-glow:rgba(35,105,190,.45)}
-  .dest-comandos{--pane-1:rgba(255,238,196,.97);--pane-2:rgba(244,190,95,.95);
-    --pane-3:rgba(205,130,25,.93);--pane-4:rgba(128,222,199,.50);
-    --glass-deep:#6e4306;--glass-glow:rgba(205,130,25,.45)}
-  .dest-banhos{--pane-1:rgba(200,246,232,.96);--pane-2:rgba(85,210,185,.94);
-    --pane-3:rgba(10,150,125,.92);--pane-4:rgba(255,240,205,.55);
-    --glass-deep:#04503f;--glass-glow:rgba(10,150,125,.45)}
-  .dest-arcanjos{--pane-1:rgba(246,226,252,.96);--pane-2:rgba(205,155,238,.94);
-    --pane-3:rgba(140,80,200,.92);--pane-4:rgba(248,168,200,.55);
-    --glass-deep:#46256e;--glass-glow:rgba(140,80,200,.45)}
-  .dest-card{--cx:48px;gap:14px;padding:18px;border:7px solid transparent;
-    border-radius:24px;
+     VIDRO SIMPLIFICADO NOS 4 CARDS + FAIXA "TOQUE PARA ABRIR"
+     (pedido do Jordy, 2026-12-23: voltar ao botão mais
+     simplificado de vidro, com reflexos e detalhes dourados):
+     sai o vitral rico/pesado — moldura metálica grossa, filetes
+     e nós de chumbo, peças marmorizadas, medalhão e moeda de
+     ouro maciço e a placa ornamentada com flores. Volta o vidro
+     limpo com profundidade: cada card é uma lâmina de vidro
+     translúcido em tinta suave da sua cor (azul em Orações e
+     Terços, âmbar pálido em Comandos — sem o amarelo dominando —,
+     verde-água em Banhos, lilás em Conhecendo os Arcanjos), com
+     reflexo especular no topo, uma faixa de brilho diagonal
+     discreta e o dourado só nos detalhes finos: borda de 1px,
+     filete interno delicado, aro do medalhão, aro da seta e os
+     losanguinhos da faixa. O símbolo volta em linha na cor
+     profunda do seu vidro, dentro de um medalhão de vidro claro;
+     a seta, num vidrinho claro com chevron dourado. A faixa
+     "Toque para abrir" vira plaquinha simples de vidro claro com
+     borda dourada fina e o nome em dourado espaçado. O liquid
+     glass continua por cima de tudo (luminosidade seguindo o
+     dedo/mouse e varrendo o vidro, gelatina no toque, lente de
+     refração no Chrome): aqui só muda o material, sem tocar em
+     transform, transição, backdrop-filter, tamanhos, ordem nem
+     destinos. Celular e desktop usam o mesmo vidro. */
+  .dest-oracoes{--pane-1:rgba(238,247,255,.92);--pane-2:rgba(190,220,248,.72);
+    --pane-3:rgba(110,170,225,.55);--glass-deep:#14507e;
+    --glass-glow:rgba(70,140,205,.26)}
+  .dest-comandos{--pane-1:rgba(253,248,236,.94);--pane-2:rgba(246,227,188,.72);
+    --pane-3:rgba(224,190,120,.50);--glass-deep:#7c5a14;
+    --glass-glow:rgba(195,155,70,.24)}
+  .dest-banhos{--pane-1:rgba(236,250,245,.92);--pane-2:rgba(185,235,218,.72);
+    --pane-3:rgba(105,205,180,.52);--glass-deep:#0a6350;
+    --glass-glow:rgba(40,170,140,.24)}
+  .dest-arcanjos{--pane-1:rgba(248,240,255,.92);--pane-2:rgba(222,200,246,.72);
+    --pane-3:rgba(175,140,225,.52);--glass-deep:#55308a;
+    --glass-glow:rgba(145,105,205,.24)}
+  .dest-card{border:1px solid rgba(170,128,40,.48);border-radius:var(--r-md);
     background:
-      radial-gradient(circle 3.4px at 50% 9px,#fff6da 0 1.5px,#a97b24 2.2px,rgba(60,42,8,.95) 3.2px,transparent 3.8px) padding-box,
-      radial-gradient(circle 3.4px at 50% calc(100% - 9px),#fff6da 0 1.5px,#a97b24 2.2px,rgba(60,42,8,.95) 3.2px,transparent 3.8px) padding-box,
-      radial-gradient(circle 3.4px at 9px 50%,#fff6da 0 1.5px,#a97b24 2.2px,rgba(60,42,8,.95) 3.2px,transparent 3.8px) padding-box,
-      radial-gradient(circle 3.4px at calc(100% - 9px) 50%,#fff6da 0 1.5px,#a97b24 2.2px,rgba(60,42,8,.95) 3.2px,transparent 3.8px) padding-box,
-      repeating-radial-gradient(circle at var(--cx) var(--cy),
-        transparent 0 32px,rgba(74,52,18,.55) 32px 33.7px) padding-box,
-      repeating-conic-gradient(from -14deg at var(--cx) var(--cy),
-        transparent 0deg 15.2deg,rgba(74,52,18,.58) 15.2deg 16.1deg) padding-box,
-      radial-gradient(120% 125% at 118% 124%,var(--pane-3),rgba(255,255,255,0) 64%) padding-box,
-      radial-gradient(85% 90% at 104% -14%,var(--pane-4),rgba(255,255,255,0) 58%) padding-box,
-      radial-gradient(95% 100% at 2% -16%,rgba(255,255,255,.92),rgba(255,255,255,0) 56%) padding-box,
-      linear-gradient(152deg,var(--pane-1) 0%,var(--pane-2) 58%,var(--pane-1) 132%) padding-box,
-      linear-gradient(90deg,var(--pane-3),rgba(255,255,255,0) 26%,
-        rgba(255,255,255,0) 74%,var(--pane-3)) border-box,
-      linear-gradient(135deg,#f6e3ae 0%,#c79a3a 22%,#8a6416 42%,#e8c877 58%,
-        #7c5a14 78%,#d9b45c 100%) border-box;
-    background-size:54px 100%,54px 100%,100% 54px,100% 54px,
-      auto,auto,auto,auto,auto,auto,auto,auto;
-    background-repeat:repeat-x,repeat-x,repeat-y,repeat-y,
-      no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,
-      no-repeat,no-repeat;
-    background-position:10px 0,10px 0,0 10px,0 10px,
-      0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0;
-    box-shadow:0 18px 38px rgba(58,42,10,.30),0 6px 16px var(--glass-glow),
-      inset 0 0 0 2px rgba(74,52,18,.65),inset 0 0 0 4px rgba(246,227,174,.55),
-      inset 0 0 0 6px rgba(74,52,18,.45),
-      inset 0 18px 26px -18px rgba(255,255,255,.75),
-      inset 0 -22px 34px rgba(255,255,255,.18)}
+      radial-gradient(115% 120% at 112% 118%,var(--pane-3),rgba(255,255,255,0) 62%),
+      radial-gradient(90% 95% at 6% -14%,rgba(255,255,255,.92),rgba(255,255,255,0) 55%),
+      linear-gradient(152deg,var(--pane-1) 0%,var(--pane-2) 62%,var(--pane-1) 135%);
+    background-size:auto;background-repeat:no-repeat;background-position:0 0;
+    box-shadow:0 14px 30px rgba(34,78,110,.14),0 3px 10px var(--glass-glow),
+      inset 0 1px 0 rgba(255,255,255,.98),
+      inset 0 -1.5px 0 rgba(255,255,255,.5),
+      inset 1.5px 0 0 rgba(150,225,255,.34),
+      inset -1.5px 0 0 rgba(255,175,225,.26),
+      inset 0 18px 26px -18px rgba(255,255,255,.8),
+      inset 0 -20px 30px -18px var(--glass-glow)}
   @media(hover:hover){
-    .dest-card:hover{
-      box-shadow:0 26px 50px rgba(58,42,10,.36),0 12px 26px var(--glass-glow),
-        inset 0 0 0 2px rgba(74,52,18,.7),inset 0 0 0 4px rgba(246,227,174,.6),
-        inset 0 0 0 6px rgba(74,52,18,.5),
-        inset 0 18px 26px -18px rgba(255,255,255,.85)}}
-  .dest-card:active{
-    box-shadow:0 8px 22px rgba(58,42,10,.34),0 4px 12px var(--glass-glow),
-      inset 0 0 0 2px rgba(74,52,18,.7),inset 0 0 0 4px rgba(246,227,174,.6),
-      inset 0 0 0 6px rgba(74,52,18,.5)}
-  /* As peças em luz: clarão de sol atrás do medalhão,
-     marmoreio do vidro (turbulência SVG) e facetas que alternam
-     luz, sombra e uma peça da cor de contraste — em overlay,
-     para o cinza do marmoreio virar textura e não véu. Os
-     filetes e nós de chumbo moram no fundo do card (acima),
-     sem blend, para o chumbo ficar escuro como na referência */
-  .dest-card::before{mix-blend-mode:overlay;opacity:.95;
+    .dest-card:hover{border-color:rgba(170,128,40,.68);
+      box-shadow:0 22px 42px rgba(34,78,110,.18),0 8px 20px var(--glass-glow),
+        inset 0 1px 0 #fff,inset 0 -1.5px 0 rgba(255,255,255,.55),
+        inset 1.5px 0 0 rgba(150,225,255,.42),
+        inset -1.5px 0 0 rgba(255,175,225,.32),
+        inset 0 18px 26px -18px rgba(255,255,255,.9)}}
+  .dest-card:active{border-color:rgba(170,128,40,.68);
+    box-shadow:0 7px 18px rgba(34,78,110,.18),0 3px 9px var(--glass-glow),
+      inset 0 1px 0 #fff,inset 0 -1.5px 0 rgba(255,255,255,.55),
+      inset 1.5px 0 0 rgba(150,225,255,.42),
+      inset -1.5px 0 0 rgba(255,175,225,.32)}
+  /* Os reflexos do vidro: clarão no topo, brilho diagonal bem
+     leve atravessando a lâmina e o filete dourado interno,
+     afastado 5px da borda — atrás do símbolo e do nome, sem
+     peças, sem chumbo e sem textura */
+  .dest-card::before{inset:5px;border:1px solid rgba(170,128,40,.26);
+    border-radius:calc(var(--r-md) - 5px);mix-blend-mode:normal;opacity:1;
     background:
-      radial-gradient(150px circle at var(--cx) var(--cy),
-        rgba(255,255,255,.85),rgba(255,255,255,.28) 46%,rgba(255,255,255,0) 72%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011 0.055' numOctaves='3' seed='7'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"),
-      conic-gradient(from -20deg at var(--cx) var(--cy),
-        rgba(255,255,255,.34) 0deg 32deg,rgba(20,44,66,.13) 32deg 64deg,
-        var(--pane-4) 64deg 96deg,rgba(20,44,66,.16) 96deg 128deg,
-        rgba(255,255,255,.30) 128deg 160deg,rgba(20,44,66,.11) 160deg 192deg,
-        rgba(255,255,255,.16) 192deg 224deg,rgba(20,44,66,.15) 224deg 256deg,
-        var(--pane-4) 256deg 288deg,rgba(20,44,66,.12) 288deg 320deg,
-        rgba(255,255,255,.22) 320deg 360deg);
-    background-size:100% 100%,240px 240px,100% 100%;
-    background-repeat:no-repeat,repeat,no-repeat;
-    background-position:0 0,0 0,0 0}
-  /* Medalhao: disco de ouro com aro metálico, peças de chumbo
-     por dentro e o símbolo dourado em relevo */
-  .dest-card .tile-icon{color:#6e4a08;border:3px solid transparent;
+      linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,0) 36%),
+      linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.30) 46%,
+        rgba(255,255,255,.06) 58%,rgba(255,255,255,0) 72%),
+      radial-gradient(120% 90% at 50% 118%,rgba(255,255,255,.34),rgba(255,255,255,0) 60%);
+    background-size:auto;background-repeat:no-repeat;background-position:0 0}
+  /* Medalhao de vidro claro com aro dourado fino e o símbolo em
+     linha na cor profunda do vidro do card */
+  .dest-card .tile-icon{color:var(--glass-deep);
+    border:1.5px solid rgba(170,128,40,.72);
     background:
-      radial-gradient(circle at 34% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 52%) padding-box,
-      radial-gradient(circle at 50% 118%,rgba(122,84,14,.55),rgba(122,84,14,0) 62%) padding-box,
-      linear-gradient(155deg,#fdf3d0 0%,#f0d488 32%,#d9a83c 58%,#b07d18 82%,#e8c877 100%) padding-box,
-      conic-gradient(from 210deg,#8a6416,#f6e3ae,#a97b24,#5f430c,#e8c877,#8a6416) border-box;
-    box-shadow:0 12px 26px var(--glass-glow),0 4px 10px rgba(58,42,10,.35),
-      inset 0 0 0 2px rgba(90,64,16,.55),inset 0 0 0 3.5px rgba(255,246,214,.65),
-      inset 1.5px 0 0 rgba(150,225,255,.35),
+      radial-gradient(circle at 34% 18%,rgba(255,255,255,.98),rgba(255,255,255,.35) 46%,rgba(255,255,255,0) 68%),
+      radial-gradient(circle at 50% 122%,var(--pane-3),rgba(255,255,255,0) 66%),
+      linear-gradient(155deg,rgba(255,255,255,.94),var(--pane-1) 55%,var(--pane-2));
+    box-shadow:0 10px 22px var(--glass-glow),0 3px 8px rgba(34,78,110,.16),
+      inset 0 0 0 2.5px rgba(255,255,255,.7),
+      inset 0 0 0 3.5px rgba(170,128,40,.30),
+      inset 1.5px 0 0 rgba(150,225,255,.36),
       inset -1.5px 0 0 rgba(255,175,225,.28),
-      inset 0 -10px 16px rgba(90,64,16,.30),inset 0 7px 12px rgba(255,255,255,.8)}
+      inset 0 -10px 16px rgba(20,44,66,.10),inset 0 7px 12px rgba(255,255,255,.85)}
+  /* Sem filetes dentro do medalhão: só o reflexo do vidro */
   .dest-card .tile-icon::before{
+    background:radial-gradient(circle at 36% 16%,rgba(255,255,255,.75),rgba(255,255,255,0) 52%)}
+  .dest-card .tile-icon svg{stroke-width:2;
+    filter:drop-shadow(0 1px 0 rgba(255,255,255,.85))}
+  /* A gota de Banhos em vidro azul translúcido; a argola do
+     anjo em dourado, como detalhe */
+  .dest-banhos .tile-icon svg path{fill:rgba(96,172,228,.38);stroke:#14648c}
+  .dest-arcanjos .tile-icon svg ellipse{stroke:#a97b24}
+  .dest-card b{color:#17324e;
+    text-shadow:0 1px 0 rgba(255,255,255,.8),0 0 10px rgba(255,255,255,.5)}
+  /* Seta num vidrinho claro com aro dourado fino e chevron
+     dourado */
+  .dest-card .tile-arrow{color:#96690f;
+    border:1.5px solid rgba(170,128,40,.62);
     background:
-      repeating-radial-gradient(circle at 50% 50%,
-        transparent 0 14px,rgba(90,64,16,.58) 14px 15.4px),
-      repeating-conic-gradient(from 8deg at 50% 50%,
-        transparent 0deg 44.1deg,rgba(90,64,16,.62) 44.1deg 45.7deg)}
-  .dest-card .tile-icon svg{stroke-width:2.1;
-    filter:drop-shadow(0 1.5px 0 rgba(255,246,214,.95))
-      drop-shadow(0 -1px 1px rgba(60,40,0,.5))
-      drop-shadow(0 3px 5px rgba(90,64,16,.35))}
-  /* A gota de Banhos é vidro azul sobre o ouro, como na
-     referência; a argola do anjo escurece para ler no disco */
-  .dest-banhos .tile-icon svg path{fill:rgba(56,150,220,.88);stroke:#0b4a7d}
-  .dest-arcanjos .tile-icon svg ellipse{stroke:#8a5a08}
-  /* Nome em azul-marinho sobre o vidro mais forte: halo claro
-     um pouco maior para a leitura seguir fácil */
-  .dest-card b{color:#122f49;
-    text-shadow:0 1px 0 rgba(255,255,255,.85),0 0 14px rgba(255,255,255,.65),
-      0 0 3px rgba(255,255,255,.8)}
-  /* Seta em moeda metálica dourada com chevron em relevo */
-  .dest-card .tile-arrow{color:#5f430c;border:2px solid #7c5a14;
-    background:
-      radial-gradient(circle at 32% 16%,rgba(255,255,255,.95),rgba(255,255,255,0) 54%),
-      radial-gradient(circle at 50% 120%,rgba(122,84,14,.5),rgba(122,84,14,0) 64%),
-      linear-gradient(155deg,#fdf3d0 0%,#f0d488 34%,#d9a83c 60%,#b07d18 84%,#e8c877 100%);
-    box-shadow:0 8px 18px var(--glass-glow),0 3px 8px rgba(58,42,10,.32),
-      inset 0 0 0 2px rgba(255,246,214,.6),inset 0 0 0 3.5px rgba(90,64,16,.4),
-      inset 1px 0 0 rgba(150,225,255,.35),
+      radial-gradient(circle at 32% 16%,rgba(255,255,255,.98),rgba(255,255,255,0) 56%),
+      linear-gradient(155deg,rgba(255,255,255,.95),var(--pane-1) 60%,var(--pane-2));
+    box-shadow:0 7px 16px var(--glass-glow),0 2px 6px rgba(34,78,110,.12),
+      inset 0 0 0 2px rgba(255,255,255,.65),
+      inset 1px 0 0 rgba(150,225,255,.36),
       inset -1px 0 0 rgba(255,175,225,.28),
-      inset 0 -7px 11px rgba(90,64,16,.28),inset 0 6px 10px rgba(255,255,255,.8)}
-  .dest-card .tile-arrow svg{stroke-width:2.6;
-    filter:drop-shadow(0 1px 0 rgba(255,246,214,.95))
-      drop-shadow(0 -1px 1px rgba(60,40,0,.45))}
-  .dest-card .cmd-dot{top:-10px;right:-10px}
+      inset 0 -7px 11px rgba(20,44,66,.08),inset 0 6px 10px rgba(255,255,255,.85)}
+  .dest-card .tile-arrow svg{stroke-width:2.3;filter:none}
 
-  /* Placa "Toque para abrir": moldura metálica, pergaminho com
-     peças de vidro colorido nas pontas, filetes e nós de
-     chumbo, flor de vitral em cada canto e o nome em bronze
-     escuro bem legível */
-  #page-inicio .home-label{padding:12px 60px;border:5px solid transparent;
-    border-radius:14px;color:#5a3d08;letter-spacing:.22em;text-indent:.22em;
-    text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 10px rgba(255,250,230,.7);
+  /* Faixa "Toque para abrir": plaquinha simples de vidro claro
+     com reflexo no topo, borda e losangos dourados finos e o
+     nome em dourado espaçado, bem legível */
+  #page-inicio .home-label{padding:9px 46px;
+    border:1px solid rgba(170,128,40,.5);border-radius:16px;
+    color:#7a560e;letter-spacing:.24em;text-indent:.24em;
+    text-shadow:0 1px 0 rgba(255,255,255,.9);
     background:
-      radial-gradient(circle 3px at 50% 6px,#fff6da 0 1.3px,#a97b24 2px,rgba(60,42,8,.9) 2.8px,transparent 3.4px) padding-box,
-      radial-gradient(circle 3px at 50% calc(100% - 6px),#fff6da 0 1.3px,#a97b24 2px,rgba(60,42,8,.9) 2.8px,transparent 3.4px) padding-box,
-      radial-gradient(90px 70px at 4% 50%,rgba(127,196,189,.65),rgba(127,196,189,0) 72%) padding-box,
-      radial-gradient(90px 70px at 96% 50%,rgba(201,168,224,.65),rgba(201,168,224,0) 72%) padding-box,
-      repeating-linear-gradient(90deg,transparent 0 46px,rgba(110,84,32,.32) 46px 47.5px) padding-box,
-      radial-gradient(120% 190% at 50% -60%,rgba(255,255,255,.95),rgba(255,255,255,0) 58%) padding-box,
-      linear-gradient(180deg,#fdf6e0 0%,#f3e5c2 55%,#e9d6a8 100%) padding-box,
-      linear-gradient(135deg,#f2ead6 0%,#b3a37e 24%,#7d6c4a 44%,#e6dcc0 60%,
-        #8a7a54 80%,#d9cfb4 100%) border-box;
-    background-size:64px 100%,64px 100%,auto,auto,auto,auto,auto,auto;
-    background-repeat:repeat-x,repeat-x,no-repeat,no-repeat,
-      repeat,no-repeat,no-repeat,no-repeat;
-    box-shadow:0 12px 26px rgba(58,42,10,.24),
-      inset 0 0 0 2px rgba(74,52,18,.55),inset 0 0 0 3.5px rgba(255,246,214,.6),
+      radial-gradient(120% 190% at 50% -70%,rgba(255,255,255,.96),rgba(255,255,255,0) 58%),
+      linear-gradient(115deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.4) 48%,
+        rgba(255,255,255,0) 64%),
+      linear-gradient(180deg,rgba(255,253,246,.92),rgba(250,242,222,.82) 58%,rgba(246,236,210,.88));
+    background-size:auto;background-repeat:no-repeat;background-position:0 0;
+    box-shadow:0 10px 22px rgba(110,74,14,.12),
+      inset 0 0 0 3px rgba(255,255,255,.5),
+      inset 0 0 0 4px rgba(170,128,40,.24),
       inset 0 1px 0 #fff}
   #page-inicio .home-label::before,#page-inicio .home-label::after{
-    width:38px;height:38px;border-radius:50%;
-    transform:translateY(-50%);
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23f7ecd2' stroke='%236e5a2e' stroke-width='2.5'/%3E%3Cg stroke='%235a4a26' stroke-width='1.3'%3E%3Cellipse cx='24' cy='13.5' rx='6' ry='9.5' fill='%237fc4bd'/%3E%3Cellipse cx='24' cy='13.5' rx='6' ry='9.5' fill='%23e9c877' transform='rotate(60 24 24)'/%3E%3Cellipse cx='24' cy='13.5' rx='6' ry='9.5' fill='%23c9a8e0' transform='rotate(120 24 24)'/%3E%3Cellipse cx='24' cy='13.5' rx='6' ry='9.5' fill='%237fc4bd' transform='rotate(180 24 24)'/%3E%3Cellipse cx='24' cy='13.5' rx='6' ry='9.5' fill='%23e9c877' transform='rotate(240 24 24)'/%3E%3Cellipse cx='24' cy='13.5' rx='6' ry='9.5' fill='%23c9a8e0' transform='rotate(300 24 24)'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='6' fill='%23d9a83c' stroke='%235a4a26' stroke-width='1.5'/%3E%3Ccircle cx='24' cy='24' r='2.4' fill='%23f6e3ae'/%3E%3C/svg%3E") center/contain no-repeat;
-    box-shadow:none;filter:drop-shadow(0 3px 6px rgba(58,42,10,.35))}
-  #page-inicio .home-label::before{left:12px}
-  #page-inicio .home-label::after{right:12px}
+    width:7px;height:7px;border-radius:1px;
+    transform:translateY(-50%) rotate(45deg);
+    background:linear-gradient(135deg,#e9c877,#96690f);
+    box-shadow:0 0 0 3px rgba(255,255,255,.55),0 0 0 4px rgba(170,128,40,.3);
+    filter:none}
+  #page-inicio .home-label::before{left:20px}
+  #page-inicio .home-label::after{right:20px}
 
-  /* Celular: a moldura grossa come um pouco da caixa, então o
-     respiro interno encolhe na mesma medida e o centro do
-     medalhão (de onde saem os raios) acompanha */
+  /* Celular: a faixa encolhe um pouco, como nos demais rótulos;
+     os cards seguem nos tamanhos e respiros de sempre */
   @media(max-width:759px){
-    .dest-card{--cx:39px;padding:12px 14px}
-    #page-inicio .home-label{padding:10px 52px;font-size:1rem;
-      letter-spacing:.18em;text-indent:.18em}
-    #page-inicio .home-label::before,#page-inicio .home-label::after{
-      width:32px;height:32px}
-    #page-inicio .home-label::before{left:9px}
-    #page-inicio .home-label::after{right:9px}
-  }
-  @media(min-width:360px) and (max-width:759px){
-    .dest-card{--cx:40px;--cy:42px;padding:14px 13px}
-    .dest-card .tile-arrow{top:12px;right:12px}
+    #page-inicio .home-label{padding:8px 38px;font-size:1rem;
+      letter-spacing:.2em;text-indent:.2em}
+    #page-inicio .home-label::before{left:16px}
+    #page-inicio .home-label::after{right:16px}
   }
 </style>
 </head>
