@@ -1790,20 +1790,26 @@
   /* ---------- Véu de luz (conclusão dos 21 dias) ----------
      Ao completar o Primeiro Comando, um véu claro na cor da
      força se levanta e dissolve, revelando a medalha com halo
-     respirando; título e frase surgem em cascata (~3s) e depois
-     tudo repousa quieto, só o halo respirando. As cores vêm das
-     variáveis da força (--c1/--c2/--glow/--shadow do card dela),
-     então cada arcanjo celebra na sua cor de vela. Com movimento
-     reduzido, nada de véu nem halo: só um fade simples. */
+     respirando e raios suaves girando bem devagar atrás dela,
+     como glória; título e frase surgem em cascata (~3s) e
+     depois tudo repousa quieto, só o halo respirando e os
+     raios girando. As cores vêm das variáveis da força
+     (--c1/--c2/--glow/--shadow do card dela), então cada
+     arcanjo celebra na sua cor de vela. Com movimento
+     reduzido, nada de véu nem raios: só um fade simples. */
   body.veu-aberto{overflow:hidden}
-  .veu-conclusao{position:fixed;inset:0;z-index:90;overflow-y:auto;
+  .veu-conclusao{position:fixed;inset:0;z-index:90;
+    overflow-x:hidden;overflow-y:auto;
+    /* Um easing só para a cena inteira (ritmo das referências
+       de motion: saída suave, sem tranco no fim) */
+    --veu-ease:cubic-bezier(.22,.8,.3,1);
     display:flex;text-align:center;
     padding:28px 22px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:
       radial-gradient(90% 55% at 50% 30%,color-mix(in srgb,var(--c1,#f3d98b) 62%,#fff),transparent 72%),
       radial-gradient(120% 70% at 50% 112%,color-mix(in srgb,var(--c2,#855c12) 30%,transparent),transparent 65%),
       linear-gradient(180deg,#fffdf7 0%,color-mix(in srgb,var(--glow,#fbf0cd) 72%,#fff) 55%,var(--sky-100) 100%);
-    opacity:0;transition:opacity .45s ease}
+    opacity:0;transition:opacity .4s ease}
   .veu-conclusao[hidden]{display:none}
   .veu-conclusao.aberto{opacity:1}
   .veu-conclusao.saindo{opacity:0;pointer-events:none}
@@ -1820,23 +1826,24 @@
         color-mix(in srgb,var(--glow,#fbf0cd) 80%,#fff) 62%,
         color-mix(in srgb,var(--c2,#855c12) 16%,transparent) 100%)}
   .veu-conclusao.aberto .veu-cortina{
-    animation:veuLevanta 2.3s cubic-bezier(.22,.8,.3,1) .3s both}
+    animation:veuLevanta 1.9s var(--veu-ease) .15s both}
   .veu-conclusao.aberto .veu-cortina--2{
-    animation:veuLevanta 2.6s cubic-bezier(.22,.8,.3,1) .55s both}
+    animation:veuLevanta 2.2s var(--veu-ease) .35s both}
   @keyframes veuLevanta{
-    0%{opacity:.97;transform:translateY(0)}
-    55%{opacity:.82}
+    0%{opacity:.92;transform:translateY(0)}
+    55%{opacity:.68}
     100%{opacity:0;transform:translateY(-104%)}}
   /* Brilhinhos celestiais na cor da força, bem discretos */
   .veu-brilhos{position:absolute;inset:0;overflow:hidden;pointer-events:none}
   .veu-brilhos i{position:absolute;border-radius:50%;opacity:0;
     background:radial-gradient(circle,#fff 0%,color-mix(in srgb,var(--c1,#f3d98b) 82%,#fff) 48%,transparent 72%)}
-  /* Uma passagem só: os brilhos sobem com o véu e pousam,
-     para o repouso final ficar quieto (só o halo respira) */
+  /* Uma passagem só: os brilhos sobem com o véu e pousam
+     antes do repouso, para o fim ficar quieto (só o halo
+     respirando e os raios girando) */
   .veu-conclusao.aberto .veu-brilhos i{
-    animation:veuBrilho 2.4s ease-in-out both}
+    animation:veuBrilho 1.8s ease-in-out both}
   @keyframes veuBrilho{0%{opacity:0;transform:translateY(6px) scale(.7)}
-    45%{opacity:.85}
+    45%{opacity:.7}
     100%{opacity:0;transform:translateY(-10px) scale(1.1)}}
   .veu-conteudo{position:relative;z-index:1;width:min(100%,34rem);margin:auto}
   .veu-medalha{position:relative;width:clamp(138px,38vw,178px);
@@ -1848,16 +1855,74 @@
       color-mix(in srgb,var(--c2,#855c12) 26%,transparent) 52%,transparent 72%)}
   .veu-halo::after{content:"";position:absolute;inset:13%;border-radius:50%;
     border:1.5px solid color-mix(in srgb,var(--c2,#855c12) 42%,transparent)}
+  /* Raios atrás da medalha (efeito 3): cunhas suaves na cor da
+     força girando bem devagar, como glória, sem piscar. A
+     máscara radial apaga os raios perto do centro (atrás da
+     medalha) e dissolve as pontas; a segunda camada (::before,
+     tom mais fundo, girando ao contrário ainda mais devagar)
+     dá profundidade. Entram junto com a medalha e seguem
+     girando no repouso, ao lado do halo que respira. */
+  /* Sem filter:blur girando (caro no celular): as paradas do
+     gradiente já nascem suaves e a camada gira composta */
+  .veu-raios{position:absolute;inset:-84%;border-radius:50%;
+    pointer-events:none;opacity:0;will-change:transform;
+    background:repeating-conic-gradient(from 0deg,
+      transparent 0deg 5deg,
+      /* um toque do tom fundo: na vela branca (Anaquiel) o
+         raio claro sozinho sumiria no fundo claro */
+      color-mix(in srgb,
+        color-mix(in srgb,var(--c1,#f3d98b) 72%,var(--c2,#855c12))
+        55%,transparent) 9deg 13deg,
+      transparent 17deg 24deg);
+    /* closest-side: as paradas medem o raio do elemento, então
+       os raios apagam antes da borda (sem disco marcado) */
+    -webkit-mask-image:radial-gradient(circle closest-side,
+      transparent 0 20%,#000 38%,rgba(0,0,0,.5) 60%,transparent 76%);
+    mask-image:radial-gradient(circle closest-side,
+      transparent 0 20%,#000 38%,rgba(0,0,0,.5) 60%,transparent 76%)}
+  .veu-raios::before{content:"";position:absolute;inset:0;border-radius:50%;
+    opacity:.7;
+    background:repeating-conic-gradient(from 12deg,
+      transparent 0deg 8deg,
+      color-mix(in srgb,var(--c2,#855c12) 30%,transparent) 13deg 17deg,
+      transparent 22deg 30deg)}
+  .veu-conclusao.aberto .veu-raios{
+    animation:veuRaiosEntra 2.2s ease .8s both,
+      veuRaiosGira 75s linear .8s infinite}
+  .veu-conclusao.aberto .veu-raios::before{
+    animation:veuRaiosGiraVolta 110s linear .8s infinite}
+  @keyframes veuRaiosEntra{from{opacity:0}to{opacity:.9}}
+  @keyframes veuRaiosGira{from{transform:rotate(0deg)}
+    to{transform:rotate(360deg)}}
+  @keyframes veuRaiosGiraVolta{from{transform:rotate(0deg)}
+    to{transform:rotate(-360deg)}}
   .veu-conclusao.aberto .veu-medalha{
-    animation:veuMedalha 1.5s cubic-bezier(.22,.8,.3,1) .85s both}
-  @keyframes veuMedalha{from{opacity:0;transform:scale(.92)}
-    to{opacity:1;transform:scale(1)}}
+    animation:veuMedalha 1.25s var(--veu-ease) .7s both}
+  @keyframes veuMedalha{from{opacity:0;transform:translateY(10px) scale(.94)}
+    to{opacity:1;transform:none}}
+  /* Brilho que varre a medalha uma vez só, quando ela pousa
+     (shimmer das referências, sem repetir no repouso) */
+  .veu-medalha::after{content:"";position:absolute;inset:0;
+    border-radius:50%;pointer-events:none;opacity:0;
+    background:linear-gradient(115deg,transparent 32%,
+      rgba(255,255,255,.5) 48%,
+      color-mix(in srgb,var(--c1,#f3d98b) 45%,transparent) 56%,
+      transparent 70%);
+    background-size:240% 240%;background-position:115% 0}
+  .veu-conclusao.aberto .veu-medalha::after{
+    animation:veuBrilhoMedalha 1.5s var(--veu-ease) 1.55s both}
+  @keyframes veuBrilhoMedalha{
+    0%{opacity:0;background-position:115% 0}
+    25%{opacity:1}
+    100%{opacity:0;background-position:-35% 0}}
+  /* A respiração começa exatamente onde a entrada termina
+     (mesma opacidade e escala): sem salto no repouso */
   .veu-conclusao.aberto .veu-halo{
-    animation:veuHaloEntra 1.8s ease .8s both,veuHaloRespira 4.6s ease-in-out 2.7s infinite alternate}
+    animation:veuHaloEntra 1.6s ease .65s both,veuHaloRespira 4.8s ease-in-out 2.25s infinite alternate}
   @keyframes veuHaloEntra{from{opacity:0;transform:scale(.86)}
-    to{opacity:.9;transform:scale(1)}}
-  @keyframes veuHaloRespira{from{opacity:.72;transform:scale(.985)}
-    to{opacity:1;transform:scale(1.035)}}
+    to{opacity:.88;transform:scale(1)}}
+  @keyframes veuHaloRespira{from{opacity:.88;transform:scale(1)}
+    to{opacity:1;transform:scale(1.03)}}
   .veu-kicker{margin-top:30px;font-size:.875rem;font-weight:700;
     letter-spacing:.16em;text-transform:uppercase;
     color:color-mix(in srgb,var(--c2,#855c12) 80%,#142c40)}
@@ -1879,25 +1944,34 @@
   .veu-btn:active{transform:scale(.98)}
   /* Fechar sempre visível, desde o primeiro instante: o véu
      cobre a tela toda, então a saída nunca pode esperar a
-     cascata terminar nem ficar fora da área visível */
-  .veu-fechar-x{position:absolute;z-index:2;
+     cascata terminar nem ficar fora da área visível. Fixo na
+     janela (não absoluto): em tela baixa o conteúdo rola e o
+     X continua no lugar, sem sair junto com a rolagem */
+  .veu-fechar-x{position:fixed;z-index:2;
     top:calc(14px + env(safe-area-inset-top,0px));right:14px;
     width:48px;height:48px;border-radius:50%;cursor:pointer;
     display:grid;place-items:center;padding:0;
     border:1.5px solid color-mix(in srgb,var(--c2,#855c12) 35%,#fff);
     background:rgba(255,255,255,.82);color:var(--ink);
-    box-shadow:0 8px 22px var(--shadow,rgba(185,138,47,.3))}
+    box-shadow:0 8px 22px var(--shadow,rgba(185,138,47,.3));
+    transition:background .2s ease,transform .2s ease}
   .veu-fechar-x svg{width:20px;height:20px}
+  .veu-fechar-x:hover{background:rgba(255,255,255,.96)}
   .veu-fechar-x:active{transform:scale(.96)}
+  /* Cascata depois da medalha pousar, degraus curtos de
+     120ms com desfoque que clareia (reveal das referências):
+     medalha primeiro, texto em seguida, botão por último */
   .veu-conclusao.aberto .veu-cascata{
-    animation:veuCascata .9s cubic-bezier(.22,.8,.3,1) both}
-  .veu-conclusao.aberto .veu-cascata--1{animation-delay:.8s}
-  .veu-conclusao.aberto .veu-cascata--2{animation-delay:.95s}
-  .veu-conclusao.aberto .veu-cascata--3{animation-delay:1.1s}
-  .veu-conclusao.aberto .veu-cascata--4{animation-delay:1.25s}
-  .veu-conclusao.aberto .veu-cascata--5{animation-delay:1.4s}
-  @keyframes veuCascata{from{opacity:0;transform:translateY(16px)}
-    to{opacity:1;transform:none}}
+    animation:veuCascata .8s var(--veu-ease) both}
+  .veu-conclusao.aberto .veu-cascata--1{animation-delay:1.05s}
+  .veu-conclusao.aberto .veu-cascata--2{animation-delay:1.17s}
+  .veu-conclusao.aberto .veu-cascata--3{animation-delay:1.29s}
+  .veu-conclusao.aberto .veu-cascata--4{animation-delay:1.41s}
+  .veu-conclusao.aberto .veu-cascata--5{animation-delay:1.53s}
+  .veu-conclusao.aberto .veu-cascata--6{animation-delay:1.65s}
+  @keyframes veuCascata{
+    from{opacity:0;transform:translateY(14px);filter:blur(6px)}
+    to{opacity:1;transform:none;filter:blur(0)}}
   @media(max-height:720px){
     .veu-conclusao{padding-top:18px;padding-bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .veu-medalha{width:clamp(104px,26vw,132px)}
@@ -1907,9 +1981,20 @@
     .veu-mantra{margin-top:8px}
     .veu-nota{margin-top:10px}
     .veu-btn{margin-top:18px;min-height:54px}}
+  /* Tela bem baixa (celular deitado): encolhe o conjunto para
+     caber sem rolar; se ainda rolar, o X fixo segue visível */
+  @media(max-height:600px){
+    .veu-medalha{width:clamp(88px,22vw,112px)}
+    .veu-kicker{margin-top:14px}
+    .veu-titulo{font-size:clamp(1.8rem,7vw,2.2rem)}
+    .veu-frase{font-size:1.02rem}
+    .veu-mantra{font-size:1.25rem}
+    .veu-btn{min-height:52px;padding:12px 24px}}
   @media(prefers-reduced-motion:reduce){
     .veu-conclusao{transition:opacity .3s ease}
-    .veu-cortina,.veu-brilhos{display:none}
+    .veu-cortina,.veu-brilhos,.veu-raios,
+    .veu-medalha::after{display:none}
+    .veu-btn,.veu-fechar-x{transition:none}
     .veu-conclusao.aberto .veu-medalha,
     .veu-conclusao.aberto .veu-halo,
     .veu-conclusao.aberto .veu-cascata{
@@ -6032,6 +6117,7 @@
   </button>
   <div class="veu-conteudo">
     <div class="veu-medalha" id="veu-medalha" aria-hidden="true">
+      <span class="veu-raios"></span>
       <span class="veu-halo"></span>
     </div>
     <p class="veu-kicker veu-cascata veu-cascata--1">Primeiro Comando · 21 dias</p>
@@ -6039,7 +6125,7 @@
     <p class="veu-frase veu-cascata veu-cascata--3" id="veu-frase"></p>
     <p class="veu-mantra veu-cascata veu-cascata--4">Amém Jesus, Vitórias!</p>
     <p class="veu-nota veu-cascata veu-cascata--5" id="veu-nota">Este ciclo de 21 dias é feito uma única vez na vida — por isso ele sai da tela. O Segundo Comando, de 7 dias, continua aqui para você.</p>
-    <button class="veu-btn veu-cascata veu-cascata--5" id="veu-fechar" type="button">Continuar para o Segundo Comando</button>
+    <button class="veu-btn veu-cascata veu-cascata--6" id="veu-fechar" type="button">Continuar para o Segundo Comando</button>
   </div>
   <div class="veu-cortina veu-cortina--2" aria-hidden="true"></div>
   <div class="veu-cortina" aria-hidden="true"></div>
@@ -8747,10 +8833,11 @@
 
   /* ---------- Véu de luz: conclusão dos 21 dias ----------
      Ao completar o Primeiro Comando, o véu claro na cor da
-     força se levanta e dissolve revelando a medalha com halo
-     respirando, título e frase em cascata (~3s) e repouso
-     quieto. Fechar leva ao Segundo Comando, que continua na
-     tela — o bloco dos 21 dias já saiu (paintPlayer). */
+     força se levanta e dissolve revelando a medalha com raios
+     girando devagar atrás e halo respirando, título e frase
+     em cascata (~2,5s) e repouso quieto. Fechar leva ao
+     Segundo Comando, que continua na tela — o bloco dos 21
+     dias já saiu (paintPlayer). */
   var veu = document.getElementById("veu-conclusao");
   var veuMedalha = document.getElementById("veu-medalha");
   var veuFrase = document.getElementById("veu-frase");
@@ -8784,9 +8871,11 @@
       var value = cycle.card.style.getPropertyValue(v);
       if (value) veu.style.setProperty(v, value);
     });
-    /* Medalha da força dentro do halo */
+    /* Medalha da força sobre os raios e dentro do halo */
+    var raios = veuMedalha.querySelector(".veu-raios");
     var halo = veuMedalha.querySelector(".veu-halo");
     veuMedalha.innerHTML = "";
+    if (raios) veuMedalha.appendChild(raios);
     if (halo) veuMedalha.appendChild(halo);
     var seal = cycle.card.querySelector(".seal");
     if (seal) {
@@ -8795,17 +8884,19 @@
       veuMedalha.appendChild(copy);
     }
     veuFrase.textContent = "Você completou os 21 dias com " + cycle.name + ".";
-    /* Brilhinhos na cor da força (sem movimento, não entram) */
+    /* Brilhinhos na cor da força (sem movimento, não entram).
+       Poucos e com a última passagem terminando junto com a
+       cascata, para o repouso ficar quieto */
     veuBrilhos.innerHTML = "";
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      for (var i = 0; i < 16; i++) {
+      for (var i = 0; i < 14; i++) {
         var s = document.createElement("i");
-        var size = 3 + Math.random() * 6;
+        var size = 2.5 + Math.random() * 5;
         s.style.width = size + "px";
         s.style.height = size + "px";
         s.style.left = (Math.random() * 100) + "%";
-        s.style.top = (Math.random() * 78) + "%";
-        s.style.animationDelay = (0.7 + Math.random() * 0.9) + "s";
+        s.style.top = (Math.random() * 72) + "%";
+        s.style.animationDelay = (0.75 + Math.random() * 0.65) + "s";
         veuBrilhos.appendChild(s);
       }
     }
@@ -8818,11 +8909,12 @@
     veuAberto = true;
     document.body.classList.add("veu-aberto");
     veu.focus({ preventScroll: true });
-    /* O foco vai para o botão quando ele já surgiu na cascata */
+    /* O foco vai para o botão quando ele já surgiu na cascata
+       (último degrau, quase no fim da entrada) */
     if (veuFocoTimer) clearTimeout(veuFocoTimer);
     veuFocoTimer = setTimeout(function(){
       if (veuAberto) veuFecharBtn.focus({ preventScroll: true });
-    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 60 : 1800);
+    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 60 : 2250);
   }
 
   function fecharVeuConclusao(irParaSegundo, imediato){
@@ -8883,9 +8975,12 @@
     veu.addEventListener("keydown", function(ev){
       if (ev.key === "Escape") fecharVeuConclusao(true);
       else if (ev.key === "Tab") {
-        /* Só há o botão de continuar: o foco fica no véu */
+        /* O foco circula só entre o X e o botão de continuar,
+           sem sair do véu nem deixar o X inalcançável */
         ev.preventDefault();
-        veuFecharBtn.focus({ preventScroll: true });
+        var alvo = document.activeElement === veuFecharBtn
+          ? veuFecharX : veuFecharBtn;
+        if (alvo) alvo.focus({ preventScroll: true });
       }
     });
     /* Voltar do aparelho / trocar de tela fecha o véu na hora */
