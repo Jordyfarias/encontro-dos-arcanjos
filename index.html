@@ -1682,6 +1682,23 @@
   .day-btn.next{box-shadow:0 0 0 2px #fff,0 0 0 4px color-mix(in srgb,var(--c2,#855c12) 68%,#fff)}
   .day-btn.selected{background:var(--c2,#2e6ea6);background:linear-gradient(145deg,var(--c2,#2e6ea6),color-mix(in srgb,var(--c2,#2e6ea6) 68%,#142c40));
     border-color:transparent;color:#fff;box-shadow:0 10px 22px var(--shadow,rgba(61,124,168,.35))}
+  /* Ordem obrigatória: dia à frente do próximo liberado fica
+     bloqueado (cadeado, apagado e desativado) até concluir o
+     anterior; dias já feitos seguem liberados para rever. */
+  .day-btn .lock{position:absolute;top:-7px;right:-5px;width:22px;height:22px;border-radius:50%;
+    display:none;place-items:center;color:#fff;line-height:1;
+    background:linear-gradient(160deg,#8fa9bd,#5f7d94);
+    box-shadow:0 4px 10px rgba(61,100,130,.35)}
+  .day-btn .lock svg{width:12px;height:12px;display:block}
+  .day-btn.locked{background:rgba(233,240,246,.75);border-style:dashed;
+    border-color:var(--sky-300);color:#7d97ab;cursor:not-allowed;box-shadow:none}
+  .day-btn.locked.done{background:linear-gradient(160deg,rgba(233,240,246,.9),color-mix(in srgb,var(--c1,#f3d98b) 30%,#eef3f7))}
+  .day-btn.locked .lock{display:grid}
+  .day-btn.locked .check{display:none}
+  .day-btn.locked:hover{border-color:var(--sky-300);box-shadow:none}
+  .day-btn.locked:active{transform:none}
+  .day-order-hint{margin:10px 4px 0;text-align:center;color:var(--ink-soft);
+    font-size:.95rem;line-height:1.4}
   .segundo-status{margin-top:10px;text-align:center;color:var(--ink-soft);font-size:.97rem;line-height:1.4}
   .segundo-grid{grid-template-columns:repeat(7,1fr);margin-top:14px}
   /* Indicador do modo playlist, dentro do palco do vídeo:
@@ -2005,6 +2022,7 @@
     .player-shell>.player-card{display:flex;flex-direction:column;
       margin-top:2px;padding:12px 8px;border-radius:24px}
     .player-card .day-grid{order:1;gap:4px}
+    .player-card .day-order-hint{order:2;margin-top:8px;font-size:.92rem}
     .player-card .mark-day-btn{order:2;margin-top:9px;min-height:48px;
       padding:10px 14px;font-size:.97rem}
     .player-card .player-actions{order:3;margin-top:10px;gap:8px;
@@ -2013,7 +2031,7 @@
       font-size:.94rem;line-height:1.25;gap:7px}
     .player-card .player-actions .yt-btn svg{flex-basis:18px;width:18px;height:18px}
     .day-btn{min-height:44px;font-size:1rem}
-    .day-btn .check{top:-6px;right:-4px;width:20px;height:20px}
+    .day-btn .check,.day-btn .lock{top:-6px;right:-4px;width:20px;height:20px}
     /* Segundo Comando compacto, na mesma ordem enxuta */
     #segundo-card{margin-top:10px;padding:14px 8px}
     #segundo-card .segundo-actions{order:1;gap:8px;
@@ -2024,6 +2042,7 @@
     #btn-segundo-start{grid-column:1/-1}
     #segundo-card .segundo-actions:has(#btn-segundo-restart[hidden]) #btn-segundo-youtube{grid-column:1/-1}
     #segundo-card .day-grid{order:2;margin-top:10px}
+    #segundo-card .day-order-hint{order:3;margin-top:8px;font-size:.92rem;padding:0 6px}
     #segundo-card #segundo-status{order:3;font-size:.9375rem;padding:0 6px}
     #segundo-card #segundo-progressbar{order:4;margin-top:8px;height:7px}
     .reset-zone{margin-top:4px}
@@ -3084,7 +3103,8 @@
     .player-shell>.player-card{margin-top:14px;padding:16px 18px}
     .day-grid{max-width:384px;margin-inline:auto;gap:5px}
     .day-btn{min-height:38px;border-radius:10px;font-size:.95rem}
-    .day-btn .check{top:-5px;right:-4px;width:16px;height:16px;font-size:.68rem}
+    .day-btn .check,.day-btn .lock{top:-5px;right:-4px;width:16px;height:16px;font-size:.68rem}
+    .day-btn .lock svg{width:9px;height:9px}
     .day-btn.next{box-shadow:0 0 0 2px #fff,
       0 0 0 3.5px color-mix(in srgb,var(--c2,#855c12) 68%,#fff)}
     .mark-day-btn{min-height:46px;margin-top:12px;padding:9px 14px;font-size:.97rem}
@@ -3107,20 +3127,22 @@
   @media(min-width:1180px){
     .player-shell>.player-card{display:grid;align-items:start;
       grid-template-columns:384px minmax(0,1fr);
-      grid-template-areas:"days mark" "days actions";
+      grid-template-areas:"days mark" "days actions" "hint hint";
       column-gap:18px}
     .player-shell>.player-card .day-grid{grid-area:days;margin-inline:0}
     .player-shell>.player-card .mark-day-btn{grid-area:mark;margin-top:0}
     .player-shell>.player-card .player-actions{grid-area:actions;
       grid-template-columns:minmax(0,1fr);margin-top:10px}
+    .player-shell>.player-card .day-order-hint{grid-area:hint}
     #segundo-card{display:grid;align-items:start;
       grid-template-columns:minmax(0,1fr) 384px;
-      grid-template-areas:"actions days" "status days" "progress days";
+      grid-template-areas:"actions days" "status days" "progress days" "hint hint";
       column-gap:22px}
     #segundo-card .segundo-actions{grid-area:actions}
     #segundo-card .segundo-grid{grid-area:days;margin-top:0;margin-inline:0}
     #segundo-card .segundo-status{grid-area:status;text-align:left}
     #segundo-card #segundo-progressbar{grid-area:progress}
+    #segundo-card .day-order-hint{grid-area:hint}
   }
   @media(min-width:1280px){
     .dest-card{min-height:132px}
@@ -5559,9 +5581,9 @@
       <div class="como-fazer-detalhes" id="como-fazer-detalhes" hidden>
         <div class="cf-ciclos">
           <h3>Primeiro Comando · 21 dias</h3>
-          <p>Fazer os <strong>21 dias uma única vez</strong>: um vídeo por dia, <strong>uma vez na vida por força</strong>. Se perder um dia, <strong>recomeça do dia 1</strong>.</p>
+          <p>Fazer os <strong>21 dias uma única vez</strong>: um vídeo por dia, <strong>uma vez na vida por força</strong>. Se perder um dia, <strong>recomeça do dia 1</strong>. Os dias liberam <strong>em ordem</strong>: o próximo só abre depois de concluir o anterior.</p>
           <h3>Segundo Comando · 7 dias</h3>
-          <p>Fazer por <strong>7 dias os 21 vídeos</strong>: assistir aos <strong>21 vídeos seguidos, uma vez por dia, durante 7 dias</strong>.</p>
+          <p>Fazer por <strong>7 dias os 21 vídeos</strong>: assistir aos <strong>21 vídeos seguidos, uma vez por dia, durante 7 dias</strong>. Os 7 dias também liberam <strong>em ordem</strong>, um de cada vez.</p>
         </div>
       </div>
     </div>
@@ -5716,7 +5738,7 @@
       <div class="notice reveal">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>
         <b>Siga a numeração dos títulos</b>
-        <p>Em cada playlist, confira o número do dia no título do vídeo e avance dia a dia, do 1º ao 21º.</p>
+        <p>Em cada playlist, confira o número do dia no título do vídeo e avance dia a dia, do 1º ao 21º. Aqui no site, o próximo dia só libera depois de concluir o anterior.</p>
       </div>
 
       <div class="channel-link">
@@ -5770,7 +5792,8 @@
       </div>
 
       <div class="player-card">
-        <div class="day-grid" id="day-grid" role="group" aria-label="Dias do ciclo, de 1 a 21"></div>
+        <div class="day-grid" id="day-grid" role="group" aria-label="Dias do ciclo, de 1 a 21, liberados em ordem"></div>
+        <p class="day-order-hint" id="day-order-hint" aria-live="polite"></p>
         <button class="yt-btn ghost mark-day-btn" id="btn-mark" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4.5 12.5l5 5L19.5 7"/></svg>
           <span id="btn-mark-label">Marcar como feito</span>
@@ -5805,7 +5828,8 @@
             Abrir a playlist no YouTube
           </a>
         </div>
-        <div class="day-grid segundo-grid" id="segundo-grid" role="group" aria-label="Dias do Segundo Comando, de 1 a 7"></div>
+        <div class="day-grid segundo-grid" id="segundo-grid" role="group" aria-label="Dias do Segundo Comando, de 1 a 7, liberados em ordem"></div>
+        <p class="day-order-hint" id="segundo-order-hint" aria-live="polite"></p>
         <p class="segundo-status" id="segundo-status" aria-live="polite">0 de 7 dias feitos</p>
         <div class="progress-track" role="progressbar" id="segundo-progressbar" aria-label="Progresso do Segundo Comando" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
           <div class="progress-fill" id="segundo-progress-fill"></div>
@@ -7907,6 +7931,11 @@
        incorporado (só carrega ao toque), seletor de dias 1–21,
        marcar dia como feito, barra de progresso, "Continuar de
        onde parei", Segundo Comando (7 dias) e reiniciar.
+     - Ordem obrigatória nos dois comandos: só o próximo dia
+       (o primeiro ainda não feito) e os dias já feitos ficam
+       liberados; os dias à frente ficam bloqueados com cadeado
+       e desativados, liberando um a um conforme o anterior é
+       concluído — assim ninguém abre um dia à frente por engano.
      - O progresso (dias feitos, último dia assistido e Segundo
        Comando, por força) fica no localStorage deste aparelho:
        sem cadastro e sem servidor. Vários ciclos ao mesmo tempo.
@@ -7950,6 +7979,20 @@
   function nextSegundoDay(p){
     for (var d = 1; d <= 7; d++) if (p.segundo.indexOf(d) === -1) return d;
     return null;
+  }
+  /* Ordem obrigatória: um dia está bloqueado quando está à
+     frente do próximo liberado (o primeiro ainda não feito).
+     Progresso antigo fora de ordem é preservado: o dia já
+     marcado à frente continua feito, mas só volta a abrir
+     quando a sequência chegar nele. Ciclo completo libera
+     todos os dias para rever. */
+  function isDayLocked(p, day){
+    var next = nextDay(p);
+    return next !== null && day > next;
+  }
+  function isSegundoLocked(p, day){
+    var next = nextSegundoDay(p);
+    return next !== null && day > next;
   }
   function slugify(text){
     return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -8106,7 +8149,8 @@
   var el = {};
   ["player-head","player-seal","player-name","player-tema","player-kicker","player-shell","player-video","player-status",
    "player-progressbar","player-progress-fill","btn-continue","btn-continue-label",
-   "btn-mark","btn-mark-label","day-grid","btn-youtube","mode-bar","mode-indicator",
+   "btn-mark","btn-mark-label","day-grid","day-order-hint","segundo-order-hint",
+   "btn-youtube","mode-bar","mode-indicator",
    "btn-back-ciclo","segundo-card","segundo-grid","segundo-status",
    "segundo-progressbar","segundo-progress-fill","btn-segundo-start","btn-segundo-label",
    "btn-segundo-restart","btn-segundo-restart-label","btn-segundo-youtube",
@@ -8114,17 +8158,18 @@
    "reset-confirm-text","btn-reset-yes","btn-reset-no"].forEach(function(id){
     el[id] = document.getElementById(id);
   });
+  var LOCK_ICON = '<span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>';
   var dayBtns = [], segundoBtns = [];
   for (var d = 1; d <= 21; d++) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "day-btn"; b.dataset.day = d;
-    b.innerHTML = d + '<span class="check" aria-hidden="true">✓</span>';
+    b.innerHTML = d + '<span class="check" aria-hidden="true">✓</span>' + LOCK_ICON;
     el["day-grid"].appendChild(b); dayBtns.push(b);
   }
   for (var s = 1; s <= 7; s++) {
     var sb = document.createElement("button");
     sb.type = "button"; sb.className = "day-btn"; sb.dataset.day = s;
-    sb.innerHTML = s + '<span class="check" aria-hidden="true">✓</span>';
+    sb.innerHTML = s + '<span class="check" aria-hidden="true">✓</span>' + LOCK_ICON;
     el["segundo-grid"].appendChild(sb); segundoBtns.push(sb);
   }
 
@@ -8408,6 +8453,7 @@
   function markDayDone(day){
     if (!currentCycle || !day) return;
     var p = progOf(currentCycle.slug);
+    if (isDayLocked(p, day)) return;
     if (p.done.indexOf(day) === -1) {
       p.done.push(day);
       p.done.sort(function(a, b){ return a - b; });
@@ -8430,6 +8476,7 @@
   function markSegundoDayDone(day){
     if (!currentCycle || !day) return;
     var p = progOf(currentCycle.slug);
+    if (isSegundoLocked(p, day)) return;
     if (p.segundo.indexOf(day) === -1) {
       p.segundo.push(day);
       p.segundo.sort(function(a, b){ return a - b; });
@@ -8513,6 +8560,11 @@
   /* Modo ciclo de 21 dias: toca SOMENTE o vídeo do dia escolhido. */
   function activatePlayer(day){
     if (!currentCycle) return;
+    if (isDayLocked(progOf(currentCycle.slug), day)) {
+      selectedDay = nextDay(progOf(currentCycle.slug)) || selectedDay;
+      paintPlayer();
+      return;
+    }
     playerMode = "ciclo";
     segundoDayPlaying = null;
     segundoIndex = null;
@@ -8720,6 +8772,20 @@
     if (!currentCycle) return;
     var p = progOf(currentCycle.slug);
     var done = p.done.length, next = nextDay(p);
+    /* Se o progresso mudou (desmarcar um dia anterior, conta
+       sincronizada) e o dia aberto/tocando ficou à frente do
+       liberado, volta para o próximo dia da ordem. */
+    if (next !== null && selectedDay > next) selectedDay = next;
+    if (playerActive && playerMode === "ciclo" && playingDay !== null
+        && isDayLocked(p, playingDay)) {
+      resetPlayerBox();
+    } else if (!playerActive && playerMode === "ciclo") {
+      var facadeAtual = document.getElementById("player-facade");
+      var vtAtual = facadeAtual && facadeAtual.querySelector(".vt");
+      if (vtAtual && vtAtual.textContent !== currentCycle.name + " · Dia " + selectedDay) {
+        resetPlayerBox();
+      }
+    }
     var selectedDone = p.done.indexOf(selectedDay) !== -1;
 
     el["player-progress-fill"].style.width = (done / 21 * 100) + "%";
@@ -8745,30 +8811,60 @@
     dayBtns.forEach(function(btn){
       var day = Number(btn.dataset.day);
       var isDone = p.done.indexOf(day) !== -1;
+      var locked = isDayLocked(p, day);
       btn.classList.toggle("done", isDone);
-      btn.classList.toggle("selected", day === selectedDay);
+      btn.classList.toggle("locked", locked);
+      btn.disabled = locked;
+      btn.classList.toggle("selected", day === selectedDay && !locked);
       btn.classList.toggle("next", day === next && day !== selectedDay);
       btn.setAttribute("aria-pressed", isDone ? "true" : "false");
-      btn.setAttribute("aria-label", "Dia " + day
-        + (isDone ? ", feito" : "") + (day === next ? ", próximo dia sugerido" : "")
-        + " — assistir");
+      btn.setAttribute("aria-label", locked
+        ? "Dia " + day + (isDone ? ", já feito" : "") + ", bloqueado — conclua o dia "
+          + next + " para liberar"
+        : "Dia " + day + (isDone ? ", feito" : "")
+          + (day === next ? ", liberado agora" : "") + " — assistir");
     });
+    el["day-order-hint"].textContent = next === null
+      ? "Ciclo concluído — todos os dias estão liberados para rever."
+      : next >= 21
+        ? "Último dia liberado: conclua o dia 21 para concluir o ciclo."
+        : "Um dia de cada vez: conclua o dia " + next
+          + " para liberar o dia " + (next + 1) + ". Os dias à frente ficam bloqueados.";
 
     var seg = p.segundo.length;
     var nextSeg = nextSegundoDay(p);
+    /* Playlist tocando um dia que voltou a ficar bloqueado
+       (dia anterior desmarcado): para e volta à capa do
+       próximo dia da ordem. */
+    if (playerActive && playerMode === "segundo" && segundoDayPlaying !== null
+        && isSegundoLocked(p, segundoDayPlaying)) {
+      resetPlayerBox("segundo");
+    }
     segundoBtns.forEach(function(btn){
       var day = Number(btn.dataset.day);
       var isDone = p.segundo.indexOf(day) !== -1;
+      var locked = isSegundoLocked(p, day);
       btn.classList.toggle("done", isDone);
+      btn.classList.toggle("locked", locked);
+      btn.disabled = locked;
       btn.classList.toggle("selected",
         playerMode === "segundo" && playerActive && day === segundoDayPlaying);
       btn.classList.toggle("next", day === nextSeg
         && !(playerMode === "segundo" && playerActive && day === segundoDayPlaying));
       btn.setAttribute("aria-pressed", isDone ? "true" : "false");
-      btn.setAttribute("aria-label", "Segundo Comando, dia " + day + (isDone ? ", feito" : "")
-        + (day === nextSeg ? ", próximo dia" : "")
-        + " — tocar para " + (isDone ? "desmarcar" : "marcar como feito"));
+      btn.setAttribute("aria-label", locked
+        ? "Segundo Comando, dia " + day + (isDone ? ", já feito" : "")
+          + ", bloqueado — conclua o dia " + nextSeg + " para liberar"
+        : "Segundo Comando, dia " + day + (isDone ? ", feito" : "")
+          + (day === nextSeg ? ", liberado agora" : "")
+          + " — tocar para " + (isDone ? "desmarcar" : "marcar como feito"));
     });
+    el["segundo-order-hint"].textContent = nextSeg === null
+      ? "Segundo Comando concluído — os 7 dias estão liberados."
+      : nextSeg >= 7
+        ? "Último dia liberado: conclua o dia 7 para concluir o Segundo Comando."
+        : "Um dia de cada vez: conclua o dia " + nextSeg
+          + " para liberar o dia " + (nextSeg + 1) + ". Os dias à frente ficam bloqueados.";
     el["segundo-status"].textContent = seg >= 7
       ? "Segundo Comando concluído — 7 de 7 dias. Amém Jesus, Vitórias!"
       : seg + " de 7 dias feitos · próximo: dia " + nextSeg + " de 7";
@@ -8844,7 +8940,9 @@
 
   dayBtns.forEach(function(btn){
     btn.addEventListener("click", function(){
-      activatePlayer(Number(btn.dataset.day));
+      var day = Number(btn.dataset.day);
+      if (isDayLocked(progOf(currentCycle.slug), day)) return;
+      activatePlayer(day);
       alignOrCenterVideo();
     });
   });
@@ -8852,6 +8950,7 @@
     btn.addEventListener("click", function(){
       var p = progOf(currentCycle.slug);
       var day = Number(btn.dataset.day);
+      if (isSegundoLocked(p, day)) return;
       var i = p.segundo.indexOf(day);
       if (i === -1) p.segundo.push(day); else p.segundo.splice(i, 1);
       p.segundo.sort(function(a, b){ return a - b; });
@@ -8870,6 +8969,7 @@
   });
   el["btn-mark"].addEventListener("click", function(){
     var p = progOf(currentCycle.slug);
+    if (isDayLocked(p, selectedDay)) { paintPlayer(); return; }
     var i = p.done.indexOf(selectedDay);
     if (i === -1) p.done.push(selectedDay); else p.done.splice(i, 1);
     p.done.sort(function(a, b){ return a - b; });
