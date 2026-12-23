@@ -1627,6 +1627,46 @@
   .progress-fill{height:100%;width:0;border-radius:999px;
     background:linear-gradient(90deg,color-mix(in srgb,var(--c2,#855c12) 82%,#142c40),var(--c2,#855c12));
     transition:width .5s cubic-bezier(.22,.8,.3,1)}
+  /* Auditoria UX das barras do ciclo (21 e 7 dias, 2026-12-23):
+     o mesmo padrão nos dois comandos — rótulo colado na barra,
+     barra logo antes do botão de ação e da grade de dias, para
+     o olho ler status, barra e ação sem caçar pela tela
+     (antes a dos 7 dias ficava no fim do card, longe do botão
+     dela). Espessura de 12px em todas as telas: os 7px do
+     celular e 8px do desktop eram finos demais para ler o
+     preenchido contra o trilho de relance. Trilho com contraste
+     maior e marcas de leitura — divisórias a cada semana nos
+     21 dias, um segmento por dia nos 7. O rótulo junto da barra
+     diz quantos foram feitos, o percentual e quantos faltam;
+     o próximo dia já está escrito no botão de ação. */
+  #player-progressbar,#segundo-progressbar{position:relative;height:12px;
+    background:color-mix(in srgb,var(--c2,#855c12) 20%,#fff);
+    border-color:color-mix(in srgb,var(--c2,#855c12) 55%,#fff);
+    box-shadow:inset 0 1px 2px rgba(20,44,64,.14)}
+  #player-progressbar{margin-top:7px}
+  #segundo-progressbar{margin-top:6px}
+  #player-progressbar::after,#segundo-progressbar::after{content:"";
+    position:absolute;inset:0;border-radius:999px;pointer-events:none}
+  #player-progressbar::after{background:linear-gradient(90deg,
+    transparent calc(33.333% - 1px),rgba(255,255,255,.9) calc(33.333% - 1px),
+    rgba(255,255,255,.9) calc(33.333% + 1px),transparent calc(33.333% + 1px),
+    transparent calc(66.666% - 1px),rgba(255,255,255,.9) calc(66.666% - 1px),
+    rgba(255,255,255,.9) calc(66.666% + 1px),transparent calc(66.666% + 1px))}
+  #segundo-progressbar::after{background:linear-gradient(90deg,
+    transparent calc(14.2857% - 1px),rgba(255,255,255,.9) calc(14.2857% - 1px),
+    rgba(255,255,255,.9) calc(14.2857% + 1px),transparent calc(14.2857% + 1px),
+    transparent calc(28.5714% - 1px),rgba(255,255,255,.9) calc(28.5714% - 1px),
+    rgba(255,255,255,.9) calc(28.5714% + 1px),transparent calc(28.5714% + 1px),
+    transparent calc(42.8571% - 1px),rgba(255,255,255,.9) calc(42.8571% - 1px),
+    rgba(255,255,255,.9) calc(42.8571% + 1px),transparent calc(42.8571% + 1px),
+    transparent calc(57.1429% - 1px),rgba(255,255,255,.9) calc(57.1429% - 1px),
+    rgba(255,255,255,.9) calc(57.1429% + 1px),transparent calc(57.1429% + 1px),
+    transparent calc(71.4286% - 1px),rgba(255,255,255,.9) calc(71.4286% - 1px),
+    rgba(255,255,255,.9) calc(71.4286% + 1px),transparent calc(71.4286% + 1px),
+    transparent calc(85.7143% - 1px),rgba(255,255,255,.9) calc(85.7143% - 1px),
+    rgba(255,255,255,.9) calc(85.7143% + 1px),transparent calc(85.7143% + 1px))}
+  @media(prefers-reduced-motion:reduce){
+    .progress-fill{transition:none}}
   .cycle-progress{margin-top:16px;
     background:color-mix(in srgb,var(--c1,var(--sky-50)) 24%,#fff);
     border:1px solid color-mix(in srgb,var(--c2,var(--sky-100)) 18%,transparent);
@@ -1699,7 +1739,7 @@
   .day-btn.locked:active{transform:none}
   .day-order-hint{margin:10px 4px 0;text-align:center;color:var(--ink-soft);
     font-size:.95rem;line-height:1.4}
-  .segundo-status{margin-top:10px;text-align:center;color:var(--ink-soft);font-size:.97rem;line-height:1.4}
+  .segundo-status{margin-top:0;text-align:center;color:var(--ink-soft);font-size:.97rem;line-height:1.4}
   .segundo-grid{grid-template-columns:repeat(7,1fr);margin-top:14px}
   /* Indicador do modo playlist, dentro do palco do vídeo:
      dia do Segundo Comando, vídeo atual de 21 e volta ao ciclo */
@@ -1733,7 +1773,7 @@
     box-shadow:var(--shadow-soft)}
   #segundo-card::after{content:"";position:absolute;inset:0 0 auto;height:5px;
     background:linear-gradient(90deg,var(--c1,#f3d98b),var(--c2,#855c12))}
-  .segundo-actions{display:grid;gap:10px}
+  .segundo-actions{display:grid;gap:10px;margin-top:12px}
   .segundo-actions .yt-btn{min-height:50px;padding:10px 16px}
   .segundo-actions .yt-btn{border:0;cursor:pointer;font-family:var(--sans);width:100%}
   .segundo-actions .yt-btn[hidden]{display:none}
@@ -1742,7 +1782,6 @@
      recomeça do dia 1) em botão bem compacto, amarelo bem
      clarinho só para aparecer mais fácil. */
   .reset-zone{margin-top:16px;display:grid;gap:8px;justify-items:center;text-align:center}
-  .reset-hint{max-width:26rem;font-size:.92rem;line-height:1.4;color:var(--ink-soft)}
   .reset-zone #btn-reset{width:auto;min-height:38px;padding:7px 16px;gap:7px;
     font-family:var(--sans);font-size:.9rem;font-weight:600;cursor:pointer;
     color:#6b5410;background:linear-gradient(160deg,#fffbe8,#fff3b8);
@@ -2197,8 +2236,8 @@
       width:min(100%,calc(clamp(248px,42vh,380px) * 9 / 16 + 6px));
       width:min(100%,calc(clamp(248px,42svh,380px) * 9 / 16 + 6px))}
     .player-shell.is-playing>.player-stage{
-      width:min(calc(100vw - 12px),calc((100vh - 232px) * 9 / 16 + 6px));
-      width:min(calc(100vw - 12px),calc((100svh - 232px) * 9 / 16 + 6px))}
+      width:min(calc(100vw - 12px),calc((100vh - 238px) * 9 / 16 + 6px));
+      width:min(calc(100vw - 12px),calc((100svh - 238px) * 9 / 16 + 6px))}
     /* Segundo Comando tocando: o indicador do modo e o botão de
        voltar ocupam a faixa abaixo do vídeo dentro do palco,
        então o vídeo expandido reserva também essa faixa — o
@@ -2206,8 +2245,8 @@
        dia) continua cabendo alinhado acima da barra inferior,
        igual ao ciclo de 21 dias */
     .player-shell.is-playing:has(.mode-bar:not([hidden]))>.player-stage{
-      width:min(calc(100vw - 12px),calc((100vh - 330px) * 9 / 16 + 6px));
-      width:min(calc(100vw - 12px),calc((100svh - 330px) * 9 / 16 + 6px))}
+      width:min(calc(100vw - 12px),calc((100vh - 336px) * 9 / 16 + 6px));
+      width:min(calc(100vw - 12px),calc((100svh - 336px) * 9 / 16 + 6px))}
     /* Backlight no celular: halo um pouco mais contido; com o
        vídeo expandido (quase de borda a borda), a camada encolhe
        nas laterais para não passar da tela nem criar rolagem —
@@ -2219,11 +2258,11 @@
     .player-shell>.player-status{grid-area:status;margin-top:2px;
       text-align:center;font-size:.97rem;line-height:1.35;
       text-wrap:balance}
-    .player-shell>#player-progressbar{grid-area:progress;margin-top:0;height:7px}
+    .player-shell>#player-progressbar{grid-area:progress;margin-top:-2px}
     /* Um botão só perto do vídeo: o de próximo dia/continuar,
        quadrado de pontas arredondadas, largura total e bem
        visível. Marcar/desmarcar fica abaixo do seletor. */
-    .player-shell>.player-actions{grid-area:actions;margin-top:0;
+    .player-shell>.player-actions{grid-area:actions;margin-top:2px;
       display:flex;flex-direction:row}
     .player-shell>.player-actions[hidden]{display:none}
     .player-shell>.player-actions .yt-btn{flex:1 1 0;min-width:0;
@@ -2244,11 +2283,11 @@
        progresso e o botão de próximo dia deslizam para baixo
        dele e o conjunto segue alinhado acima da barra inferior */
     .player-shell.is-playing .video-portrait{
-      width:min(100%,calc((100vh - 232px) * 9 / 16));
-      width:min(100%,calc((100svh - 232px) * 9 / 16))}
+      width:min(100%,calc((100vh - 238px) * 9 / 16));
+      width:min(100%,calc((100svh - 238px) * 9 / 16))}
     .player-shell.is-playing:has(.mode-bar:not([hidden])) .video-portrait{
-      width:min(100%,calc((100vh - 330px) * 9 / 16));
-      width:min(100%,calc((100svh - 330px) * 9 / 16))}
+      width:min(100%,calc((100vh - 336px) * 9 / 16));
+      width:min(100%,calc((100svh - 336px) * 9 / 16))}
     .player-shell.is-playing .mode-back{width:min(100%,340px)}
     /* Capa do dia: play e nome do dia agrupados na parte de
        baixo, sobre o véu escuro da miniatura, sem sobreposição
@@ -2284,14 +2323,14 @@
     .day-btn .check,.day-btn .lock{top:-6px;right:-4px;width:20px;height:20px}
     /* Segundo Comando compacto, na mesma ordem enxuta */
     #segundo-card{margin-top:10px;padding:14px 8px}
-    #segundo-card .segundo-actions{order:1;gap:8px}
+    #segundo-card #segundo-status{order:1;margin-top:0;font-size:.9375rem;padding:0 6px}
+    #segundo-card #segundo-progressbar{order:2;margin-top:6px}
+    #segundo-card .segundo-actions{order:3;gap:8px;margin-top:12px}
     #segundo-card .segundo-actions .yt-btn{min-height:48px;padding:9px 10px;
       font-size:.94rem;line-height:1.25;gap:7px}
     #segundo-card .segundo-actions .yt-btn svg{flex-basis:18px;width:18px;height:18px}
-    #segundo-card .day-grid{order:2;margin-top:10px}
-    #segundo-card .day-order-hint{order:3;margin-top:8px;font-size:.92rem;padding:0 6px}
-    #segundo-card #segundo-status{order:3;font-size:.9375rem;padding:0 6px}
-    #segundo-card #segundo-progressbar{order:4;margin-top:8px;height:7px}
+    #segundo-card .day-grid{order:4;margin-top:12px}
+    #segundo-card .day-order-hint{order:5;margin-top:8px;font-size:.92rem;padding:0 6px}
     .reset-zone{margin-top:4px}
     .confirm-box{padding:16px 14px}
   }
@@ -3339,7 +3378,7 @@
       width:min(450px,calc((100vh - 136px) * 9 / 16));
       width:min(450px,calc((100svh - 136px) * 9 / 16))}
     .player-status{font-size:1.02rem;margin-top:2px}
-    .player-shell>#player-progressbar{margin-top:9px;height:8px}
+    .player-shell>#player-progressbar{margin-top:7px}
     .player-shell>.player-actions{margin-top:12px}
     .player-shell>.player-actions .yt-btn{min-height:56px;
       padding:12px 16px;font-size:1.02rem;border-radius:18px}
@@ -3356,8 +3395,8 @@
     .segundo-actions{gap:8px}
     .segundo-actions .yt-btn{min-height:46px;padding:9px 14px;font-size:.97rem}
     .segundo-grid{margin-top:12px}
-    .segundo-status{margin-top:8px;font-size:.95rem}
-    #segundo-progressbar{margin-top:8px;height:8px}
+    .segundo-status{margin-top:0;font-size:.95rem}
+    #segundo-progressbar{margin-top:6px}
     .reset-zone{margin-top:12px}
   }
   /* Telas bem largas: o painel do ciclo usa a largura com o
@@ -3374,7 +3413,7 @@
     .player-shell>.player-card .day-order-hint{grid-area:hint}
     #segundo-card{display:grid;align-items:start;
       grid-template-columns:minmax(0,1fr) 384px;
-      grid-template-areas:"actions days" "status days" "progress days" "hint hint" "reset reset";
+      grid-template-areas:"status days" "progress days" "actions days" "hint hint" "reset reset";
       column-gap:22px}
     #segundo-card .segundo-actions{grid-area:actions}
     #segundo-card .segundo-grid{grid-area:days;margin-top:0;margin-inline:0}
@@ -6015,7 +6054,7 @@
         </div>
       </div>
       <p class="player-status" id="player-status" aria-live="polite"></p>
-      <div class="progress-track" role="progressbar" id="player-progressbar" aria-label="Progresso do ciclo de 21 dias" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0">
+      <div class="progress-track" role="progressbar" id="player-progressbar" aria-label="Progresso do ciclo de 21 dias" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0" aria-valuetext="0 de 21 dias feitos, 0 por cento">
         <div class="progress-fill" id="player-progress-fill"></div>
       </div>
       <!-- Perto do vídeo, um botão só: o de próximo dia/continuar.
@@ -6041,6 +6080,10 @@
         <p class="sec-kicker">Segundo Comando · 7 dias</p>
       </div>
       <div class="player-card" id="segundo-card">
+        <p class="segundo-status" id="segundo-status" aria-live="polite">Comece pelo dia 1 · 0 de 7 feitos</p>
+        <div class="progress-track" role="progressbar" id="segundo-progressbar" aria-label="Progresso do Segundo Comando, 7 dias" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-valuetext="0 de 7 dias feitos, 0 por cento">
+          <div class="progress-fill" id="segundo-progress-fill"></div>
+        </div>
         <div class="segundo-actions">
           <button class="yt-btn" id="btn-segundo-start" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>
@@ -6053,10 +6096,6 @@
         </div>
         <div class="day-grid segundo-grid" id="segundo-grid" role="group" aria-label="Dias do Segundo Comando, de 1 a 7, liberados em ordem"></div>
         <p class="day-order-hint" id="segundo-order-hint" aria-live="polite"></p>
-        <p class="segundo-status" id="segundo-status" aria-live="polite">0 de 7 dias feitos</p>
-        <div class="progress-track" role="progressbar" id="segundo-progressbar" aria-label="Progresso do Segundo Comando" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
-          <div class="progress-fill" id="segundo-progress-fill"></div>
-        </div>
         <!-- Compacto, só depois da conclusão: voltar atrás e
              reiniciar os 21 dias do dia 1, com confirmação. -->
         <div class="reset-concluido-zone" id="reset-concluido-zone" hidden>
@@ -6074,7 +6113,6 @@
       <!-- Fim da tela do ciclo: reiniciar os 21 dias (quem perde
            um dia recomeça do dia 1), botão compacto amarelo claro. -->
       <div class="reset-zone" id="reset-zone">
-        <p class="reset-hint" id="reset-hint">Perdeu um dia? O ciclo de 21 dias recomeça do dia 1.</p>
         <button class="yt-btn ghost" id="btn-reset" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5v6h6M20 19v-6h-6"/><path d="M19.5 9a8 8 0 0 0-14-3L4 8m16 8-1.5 2a8 8 0 0 1-14-3"/></svg>
           Reiniciar os 21 dias — voltar ao dia 1
@@ -8547,7 +8585,7 @@
    "btn-back-ciclo","segundo-card","segundo-grid","segundo-status",
    "segundo-progressbar","segundo-progress-fill","btn-segundo-start","btn-segundo-label",
    "btn-segundo-restart","btn-segundo-restart-label",
-   "primeiro-card","reset-zone","reset-hint",
+   "primeiro-card","reset-zone",
    "btn-reset","reset-confirm",
    "reset-confirm-text","btn-reset-yes","btn-reset-no",
    "reset-concluido-zone","btn-reset-concluido",
@@ -8665,8 +8703,8 @@
      e o botão de próximo dia ficam organizados ali mesmo, com o
      seletor de dias logo abaixo, como uma etapa pronta para o
      próximo toque. Expandido (vídeo quase em tela cheia), logo
-     abaixo dele vêm o status ("6 de 21 feitos · próximo: dia
-     7"), a barra de progresso e o botão de próximo dia, tudo
+     abaixo dele vêm o status ("6 de 21 feitos · 29% · faltam
+     15 dias"), a barra de progresso e o botão de próximo dia,
      acima da barra inferior. Se numa tela mais baixa o conjunto
      não couber, uma correção depois da transição rola só o
      necessário para o botão aparecer
@@ -9372,7 +9410,6 @@
     el["player-status"].hidden = concluido;
     el["player-progressbar"].hidden = concluido;
     el["primeiro-card"].hidden = concluido;
-    el["reset-hint"].hidden = concluido;
     el["btn-reset"].hidden = concluido;
     if (concluido) el["reset-confirm"].hidden = true;
     el["reset-concluido-zone"].hidden = !concluido;
@@ -9397,13 +9434,17 @@
 
     el["player-progress-fill"].style.width = (done / 21 * 100) + "%";
     el["player-progressbar"].setAttribute("aria-valuenow", done);
+    el["player-progressbar"].setAttribute("aria-valuetext",
+      done + " de 21 dias feitos, " + Math.round(done / 21 * 100) + " por cento");
 
     var status;
     if (done >= 21) status = "<strong>Ciclo concluído — 21 de 21 dias.</strong> Amém Jesus, Vitórias!";
     else if (!done && !p.last) status = "Comece pelo <strong>dia 1</strong> · 0 de 21 feitos";
-    /* Status enxuto em uma linha: o dia aberto já aparece na capa
-       do vídeo e no seletor, então aqui fica só o essencial */
-    else status = "<strong>" + done + " de 21 feitos</strong> · próximo: <strong>dia " + next + "</strong>";
+    /* Status colado na barra, em uma linha: feitos, percentual e
+       quantos faltam. O próximo dia já está no botão abaixo. */
+    else status = "<strong>" + done + " de 21 feitos</strong> · "
+      + Math.round(done / 21 * 100) + "% · "
+      + (21 - done === 1 ? "falta 1 dia" : "faltam " + (21 - done) + " dias");
     el["player-status"].innerHTML = status;
 
     el["btn-continue"].hidden = concluido || done >= 21;
@@ -9474,9 +9515,13 @@
           + " para liberar o dia " + (nextSeg + 1) + ". Os dias à frente ficam bloqueados.";
     el["segundo-status"].textContent = seg >= 7
       ? "Segundo Comando concluído — 7 de 7 dias. Amém Jesus, Vitórias!"
-      : seg + " de 7 dias feitos · próximo: dia " + nextSeg + " de 7";
+      : !seg ? "Comece pelo dia 1 · 0 de 7 feitos"
+      : seg + " de 7 dias feitos · " + Math.round(seg / 7 * 100) + "% · "
+        + (7 - seg === 1 ? "falta 1 dia" : "faltam " + (7 - seg) + " dias");
     el["segundo-progress-fill"].style.width = (seg / 7 * 100) + "%";
     el["segundo-progressbar"].setAttribute("aria-valuenow", seg);
+    el["segundo-progressbar"].setAttribute("aria-valuetext",
+      seg + " de 7 dias feitos, " + Math.round(seg / 7 * 100) + " por cento");
     /* Botão da playlist contínua e reiniciar (só na conclusão) */
     var segundoPlaying = playerMode === "segundo" && playerActive && !!segundoDayPlaying;
     el["btn-segundo-start"].hidden = seg >= 7;
