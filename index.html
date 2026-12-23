@@ -1766,15 +1766,28 @@
   .confirm-no{border:1.5px solid var(--sky-300);background:#fff;color:var(--sky-800)}
 
   /* Primeiro Comando concluído (21 dias, uma vez na vida): o bloco
-     dos 21 dias some da tela do ciclo e fica só o Segundo Comando.
+     dos 21 dias some da tela do ciclo e fica só o Segundo Comando,
+     com um botão bem discreto no fim do card para reiniciar.
      O [hidden] aqui dentro sempre vence as grades do palco. */
   #page-ciclo [hidden]{display:none!important}
   /* O cabeçalho já anuncia o Segundo Comando: a faixa da seção
      não repete o mesmo título */
   .player-shell.primeiro-concluido>.segundo-head{display:none}
-  /* Concluído, a zona do reiniciar fica vazia (o botão de teste
-     mora no card): some de vez, sem ocupar linha na grade */
+  /* Concluído, a zona do reiniciar comum fica vazia (o botão de
+     teste mora no card): some de vez, sem ocupar linha na grade.
+     Para voltar atrás depois da conclusão, fica só o botão bem
+     discreto no fim do card do Segundo Comando. */
   .player-shell.primeiro-concluido>.reset-zone{display:none}
+  /* order:6 — no celular o card é flexível com ordens 1–5, e
+     sem ordem o botão cairia no topo do card */
+  .reset-concluido-zone{order:6;margin-top:16px;text-align:center}
+  .reset-concluido-zone[hidden]{display:none}
+  .btn-reset-concluido{min-height:40px;padding:8px 12px;border:0;
+    background:none;cursor:pointer;font-family:var(--sans);
+    font-size:.85rem;font-weight:500;color:var(--ink-soft);
+    opacity:.72;text-decoration:underline;text-underline-offset:3px}
+  .btn-reset-concluido:hover,.btn-reset-concluido:focus-visible{opacity:1}
+  .reset-concluido-zone .confirm-box{margin-top:10px;text-align:center}
   @media(max-width:759px){
     /* Todas as áreas visíveis declaradas: área nomeada fora do
        template cria coluna implícita e espreme o conteúdo numa
@@ -1853,8 +1866,6 @@
   .veu-halo{position:absolute;inset:-24%;border-radius:50%;pointer-events:none;
     background:radial-gradient(circle,color-mix(in srgb,var(--c1,#f3d98b) 78%,transparent) 0%,
       color-mix(in srgb,var(--c2,#855c12) 26%,transparent) 52%,transparent 72%)}
-  .veu-halo::after{content:"";position:absolute;inset:13%;border-radius:50%;
-    border:1.5px solid color-mix(in srgb,var(--c2,#855c12) 42%,transparent)}
   /* Raios atrás da medalha (efeito 3): cunhas suaves na cor da
      força girando bem devagar, como glória, sem piscar. A
      máscara radial apaga os raios perto do centro (atrás da
@@ -6083,6 +6094,18 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>
           Testar a animação de conclusão (só para teste)
         </button>
+        <!-- Bem discreto, só depois da conclusão: voltar atrás e
+             reiniciar os 21 dias do dia 1, com confirmação. -->
+        <div class="reset-concluido-zone" id="reset-concluido-zone" hidden>
+          <button class="btn-reset-concluido" id="btn-reset-concluido" type="button">Reiniciar os 21 dias</button>
+          <div class="confirm-box" id="reset-concluido-confirm" hidden>
+            <p id="reset-concluido-confirm-text">Reiniciar os 21 dias deste ciclo?</p>
+            <div class="confirm-actions">
+              <button class="confirm-yes" id="btn-reset-concluido-yes" type="button">Sim, reiniciar do dia 1</button>
+              <button class="confirm-no" id="btn-reset-concluido-no" type="button">Cancelar</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Fim da tela do ciclo: reiniciar os 21 dias (quem perde
@@ -8225,9 +8248,10 @@
        sem cadastro e sem servidor. Vários ciclos ao mesmo tempo.
      - Primeiro Comando concluído (21 de 21): mostra o véu de luz
        na cor da força e, ao fechar, o bloco dos 21 dias some da
-       tela para sempre (é uma vez na vida) — no card, no
-       Continuar, na busca e na tela do ciclo fica só o Segundo
-       Comando. A conclusão fica guardada no progresso
+       tela (é uma vez na vida) — no card, no Continuar, na busca
+       e na tela do ciclo fica só o Segundo Comando, com um botão
+       bem discreto no fim do card para reiniciar os 21 dias com
+       confirmação. A conclusão fica guardada no progresso
        (primeiroConcluido) e sincroniza com a conta; quem já
        tinha 21 de 21 antes desta mudança também fica só com o
        Segundo Comando, sem animação retroativa.
@@ -8266,7 +8290,8 @@
   }
   /* Primeiro Comando concluído: vale o registro guardado ou os
      21 dias feitos (progresso antigo, de antes do registro, ou
-     vindo de outro aparelho). Uma vez concluído, não volta. */
+     vindo de outro aparelho). Só volta pelo botão bem discreto
+     de reiniciar, que apaga a conclusão e os dias. */
   function primeiroConcluido(p){
     return !!p && (p.primeiroConcluido === true
       || (Array.isArray(p.done) && p.done.length >= 21));
@@ -8278,21 +8303,48 @@
     if (!store[antigoSlug]) return;
     var antigo = store[antigoSlug];
     var atual = store[novoSlug] || { done: [], last: null, segundo: [] };
-    ["done", "segundo"].forEach(function(campo){
-      var dias = {};
-      [].concat(atual[campo] || [], antigo[campo] || []).forEach(function(d){ dias[d] = 1; });
-      atual[campo] = Object.keys(dias).map(Number).sort(function(a, b){ return a - b; });
-    });
-    atual.last = Math.max(parseInt(atual.last, 10) || 0, parseInt(antigo.last, 10) || 0) || null;
-    var reiniciado = Math.max(parseInt(atual.reiniciadoEm, 10) || 0,
-      parseInt(antigo.reiniciadoEm, 10) || 0);
+    var diasSegundo = {};
+    [].concat(atual.segundo || [], antigo.segundo || []).forEach(function(d){ diasSegundo[d] = 1; });
+    atual.segundo = Object.keys(diasSegundo).map(Number).sort(function(a, b){ return a - b; });
+    var reinAtual = parseInt(atual.reiniciadoEm, 10) || 0;
+    var reinAntigo = parseInt(antigo.reiniciadoEm, 10) || 0;
+    var reiniciado = Math.max(reinAtual, reinAntigo);
     if (reiniciado) atual.reiniciadoEm = reiniciado;
-    if (primeiroConcluido(atual) || primeiroConcluido(antigo)) {
-      atual.primeiroConcluido = true;
-      var datas = [atual.primeiroConcluidoEm, antigo.primeiroConcluidoEm]
-        .filter(function(d){ return /^\d{4}-\d{2}-\d{2}$/.test(d || ""); }).sort();
-      if (datas.length) atual.primeiroConcluidoEm = datas[0];
-      else delete atual.primeiroConcluidoEm;
+    /* Reinício depois da conclusão manda: a conclusão antiga
+       não volta pela migração de nome. Conclusão nova (depois
+       do reinício) manda de novo. */
+    function tsConclusao(x){
+      if (!primeiroConcluido(x)) return 0;
+      var data = /^\d{4}-\d{2}-\d{2}$/.test(x.primeiroConcluidoEm || "")
+        ? Date.parse(x.primeiroConcluidoEm) : 0;
+      return Math.max(parseInt(x.primeiroConcluidoTs, 10) || 0, data || 0);
+    }
+    var conclTs = Math.max(tsConclusao(atual), tsConclusao(antigo));
+    if (reiniciado && reiniciado > conclTs) {
+      var recente = reinAtual >= reinAntigo ? atual : antigo;
+      var diasRecentes = {};
+      (recente.done || []).forEach(function(d){ diasRecentes[d] = 1; });
+      atual.done = Object.keys(diasRecentes).map(Number).sort(function(a, b){ return a - b; });
+      atual.last = parseInt(recente.last, 10) || null;
+      delete atual.primeiroConcluido;
+      delete atual.primeiroConcluidoEm;
+      delete atual.primeiroConcluidoTs;
+    } else {
+      var dias = {};
+      [].concat(atual.done || [], antigo.done || []).forEach(function(d){ dias[d] = 1; });
+      atual.done = Object.keys(dias).map(Number).sort(function(a, b){ return a - b; });
+      atual.last = Math.max(parseInt(atual.last, 10) || 0, parseInt(antigo.last, 10) || 0) || null;
+      if (primeiroConcluido(atual) || primeiroConcluido(antigo)) {
+        atual.primeiroConcluido = true;
+        var datas = [atual.primeiroConcluidoEm, antigo.primeiroConcluidoEm]
+          .filter(function(d){ return /^\d{4}-\d{2}-\d{2}$/.test(d || ""); }).sort();
+        if (datas.length) atual.primeiroConcluidoEm = datas[0];
+        else delete atual.primeiroConcluidoEm;
+        var ts = Math.max(parseInt(atual.primeiroConcluidoTs, 10) || 0,
+          parseInt(antigo.primeiroConcluidoTs, 10) || 0);
+        if (ts) atual.primeiroConcluidoTs = ts;
+        else delete atual.primeiroConcluidoTs;
+      }
     }
     store[novoSlug] = atual;
     delete store[antigoSlug];
@@ -8308,6 +8360,8 @@
     var p = store[slug];
     if (p && typeof p === "object" && primeiroConcluido(p) && !p.primeiroConcluido) {
       p.primeiroConcluido = true;
+      if (!p.primeiroConcluidoTs && p.reiniciadoEm)
+        p.primeiroConcluidoTs = (parseInt(p.reiniciadoEm, 10) || 0) + 1;
       backfillConclusao = true;
     }
   });
@@ -8481,7 +8535,8 @@
       if (!inProgress) return;
       var line = !concluido
         ? (done ? done + " de 21 dias feitos · próximo: dia " + next
-                : "Você parou no dia " + p.last + " · próximo: dia " + next)
+                : p.last ? "Você parou no dia " + p.last + " · próximo: dia " + next
+                : "0 de 21 dias feitos · próximo: dia 1")
         : "Segundo Comando: " + seg + " de 7 dias";
       if (seg && !concluido) line += " · Segundo Comando: " + seg + " de 7";
       html += '<div class="continue-card" style="' + cycle.card.getAttribute("style") + '">'
@@ -8532,7 +8587,10 @@
    "btn-segundo-restart","btn-segundo-restart-label","btn-segundo-youtube",
    "primeiro-card","reset-zone","reset-hint","btn-testar-animacao",
    "btn-reset","reset-confirm",
-   "reset-confirm-text","btn-reset-yes","btn-reset-no"].forEach(function(id){
+   "reset-confirm-text","btn-reset-yes","btn-reset-no",
+   "reset-concluido-zone","btn-reset-concluido",
+   "reset-concluido-confirm","reset-concluido-confirm-text",
+   "btn-reset-concluido-yes","btn-reset-concluido-no"].forEach(function(id){
     el[id] = document.getElementById(id);
   });
   var LOCK_ICON = '<span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>';
@@ -8999,6 +9057,7 @@
     var p = progOf(cycle.slug);
     if (p.primeiroConcluido || p.done.length < 21) return false;
     p.primeiroConcluido = true;
+    p.primeiroConcluidoTs = Date.now();
     var hoje = new Date();
     p.primeiroConcluidoEm = hoje.getFullYear() + "-"
       + String(hoje.getMonth() + 1).padStart(2, "0") + "-"
@@ -9355,13 +9414,16 @@
       /* Conclusão que chegou da conta/outro aparelho: registra
          aqui também, sem véu (a celebração foi onde completou) */
       p.primeiroConcluido = true;
+      if (!p.primeiroConcluidoTs && p.reiniciadoEm)
+        p.primeiroConcluidoTs = (parseInt(p.reiniciadoEm, 10) || 0) + 1;
       saveStore();
     }
     /* Primeiro Comando concluído: some status, progresso, botão
-       de continuar, grade dos 21 dias e o reiniciar; o palco
-       passa a ser o do Segundo Comando e não há volta aos 21
-       dias. O botão temporário de testar a animação fica
-       dentro do card do Segundo Comando. */
+       de continuar, grade dos 21 dias e o reiniciar comum; o
+       palco passa a ser o do Segundo Comando. O botão temporário
+       de testar a animação e o reiniciar bem discreto (para
+       voltar atrás depois da conclusão) ficam dentro do card
+       do Segundo Comando. */
     el["player-shell"].classList.toggle("primeiro-concluido", concluido);
     el["player-status"].hidden = concluido;
     el["player-progressbar"].hidden = concluido;
@@ -9369,6 +9431,8 @@
     el["reset-hint"].hidden = concluido;
     el["btn-reset"].hidden = concluido;
     if (concluido) el["reset-confirm"].hidden = true;
+    el["reset-concluido-zone"].hidden = !concluido;
+    if (!concluido) el["reset-concluido-confirm"].hidden = true;
     el["btn-back-ciclo"].hidden = concluido;
     if (concluido && playerMode === "ciclo") resetPlayerBox("segundo");
     /* Se o progresso mudou (desmarcar um dia anterior, conta
@@ -9534,6 +9598,7 @@
     document.title = (concluido ? "Segundo Comando de " : "Ciclo de ")
       + cycle.name + " · Encontro dos Arcanjos";
     el["reset-confirm"].hidden = true;
+    el["reset-concluido-confirm"].hidden = true;
     resetPlayerBox(concluido ? "segundo" : null);
     paintPlayer();
     return true;
@@ -9625,7 +9690,8 @@
      apaga só os dias marcados do Primeiro Comando — o Segundo
      Comando não muda. O registro reiniciadoEm faz o reinício
      valer também na conta, sem a mescla trazer os dias de
-     volta. Concluído o Primeiro Comando, não há reinício. */
+     volta. Depois da conclusão, o mesmo reinício fica no botão
+     bem discreto no fim do card do Segundo Comando. */
   el["btn-reset"].addEventListener("click", function(){
     if (primeiroConcluido(progOf(currentCycle.slug))) return;
     el["reset-confirm-text"].textContent =
@@ -9651,6 +9717,48 @@
     saveStore();
     selectedDay = 1;
     el["reset-confirm"].hidden = true;
+    resetPlayerBox();
+    paintPlayer();
+    paintList();
+    el["btn-reset"].focus({ preventScroll: true });
+  });
+  /* Reiniciar depois de concluir (botão bem discreto no fim do
+     card do Segundo Comando): com confirmação, apaga a conclusão
+     e os dias marcados e volta o ciclo de 21 dias para o dia 1,
+     sem mexer no Segundo Comando. O reiniciadoEm novo faz a
+     mescla da conta respeitar o reinício e não trazer a
+     conclusão antiga de volta. */
+  el["btn-reset-concluido"].addEventListener("click", function(){
+    if (!primeiroConcluido(progOf(currentCycle.slug))) return;
+    el["reset-concluido-confirm-text"].textContent =
+      "Reiniciar os 21 dias de " + currentCycle.name + "? "
+      + "A conclusão e os dias já marcados serão apagados e o ciclo volta para o dia 1. "
+      + "O Segundo Comando não muda.";
+    el["reset-concluido-confirm"].hidden = false;
+    el["reset-concluido-confirm"].scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+  });
+  el["btn-reset-concluido-no"].addEventListener("click", function(){
+    el["reset-concluido-confirm"].hidden = true;
+    el["btn-reset-concluido"].focus({ preventScroll: true });
+  });
+  el["btn-reset-concluido-yes"].addEventListener("click", function(){
+    var p = progOf(currentCycle.slug);
+    if (!primeiroConcluido(p)) {
+      el["reset-concluido-confirm"].hidden = true;
+      paintPlayer();
+      return;
+    }
+    p.done = [];
+    p.last = null;
+    delete p.primeiroConcluido;
+    delete p.primeiroConcluidoEm;
+    delete p.primeiroConcluidoTs;
+    p.reiniciadoEm = Date.now();
+    saveStore();
+    selectedDay = 1;
+    el["reset-concluido-confirm"].hidden = true;
+    document.title = "Ciclo de " + currentCycle.name
+      + " · Encontro dos Arcanjos";
     resetPlayerBox();
     paintPlayer();
     paintList();
@@ -9691,7 +9799,8 @@
       if (!inProgress) return;
       var line = !concluido
         ? (done ? "Dia " + next + " de 21 · " + done + (done === 1 ? " dia feito" : " dias feitos")
-                : "Você parou no dia " + p.last + " · próximo: dia " + next)
+                : p.last ? "Você parou no dia " + p.last + " · próximo: dia " + next
+                : "Dia 1 de 21 · 0 dias feitos")
         : "Segundo Comando: " + seg + " de 7 dias";
       if (seg && !concluido) line += " · Segundo Comando: " + seg + " de 7";
       html += '<a class="continue-card" href="#/ciclo/' + slug + '" style="' + cycle.card.getAttribute("style") + '">'
@@ -10089,7 +10198,8 @@
       var line = !concluido
         ? (done ? "Dia " + next + " de 21 · " + done
                   + (done === 1 ? " dia feito" : " dias feitos")
-                : "Você parou no dia " + p.last + " · próximo: dia " + next)
+                : p.last ? "Você parou no dia " + p.last + " · próximo: dia " + next
+                : "Dia 1 de 21 · 0 dias feitos")
         : "Segundo Comando: " + seg + " de 7 dias";
       if (seg && !concluido) line += " · Segundo Comando: " + seg + " de 7";
       continuar += item(href, ico, txt(card, "h4"), line, route);
@@ -10663,15 +10773,34 @@
         segundo: dias([].concat(atual.segundo || [], antigo.segundo || []), 7),
         last: Math.max(parseInt(atual.last, 10) || 0, parseInt(antigo.last, 10) || 0) || null
       };
-      var reiniciado = Math.max(parseInt(atual.reiniciadoEm, 10) || 0,
-        parseInt(antigo.reiniciadoEm, 10) || 0);
+      var reinAtual = parseInt(atual.reiniciadoEm, 10) || 0;
+      var reinAntigo = parseInt(antigo.reiniciadoEm, 10) || 0;
+      var reiniciado = Math.max(reinAtual, reinAntigo);
       if (reiniciado) junto.reiniciadoEm = reiniciado;
-      if (atual.primeiroConcluido || antigo.primeiroConcluido
+      /* Reinício depois da conclusão manda: a conclusão antiga
+         não volta pela correção de nome. */
+      function tsConclusaoMig(x){
+        var concluiuX = x.primeiroConcluido
+          || dias(x.done || [], 21).length >= 21;
+        if (!concluiuX) return 0;
+        var dataX = /^\d{4}-\d{2}-\d{2}$/.test(x.primeiroConcluidoEm || "")
+          ? Date.parse(x.primeiroConcluidoEm) : 0;
+        return Math.max(parseInt(x.primeiroConcluidoTs, 10) || 0, dataX || 0);
+      }
+      var conclTsMig = Math.max(tsConclusaoMig(atual), tsConclusaoMig(antigo));
+      if (reiniciado && reiniciado > conclTsMig) {
+        var recenteMig = reinAtual >= reinAntigo ? atual : antigo;
+        junto.done = dias(recenteMig.done || [], 21);
+        junto.last = parseInt(recenteMig.last, 10) || null;
+      } else if (atual.primeiroConcluido || antigo.primeiroConcluido
           || junto.done.length >= 21) {
         junto.primeiroConcluido = true;
         var data = dataConclusao(atual.primeiroConcluidoEm,
           antigo.primeiroConcluidoEm);
         if (data) junto.primeiroConcluidoEm = data;
+        var tsMig = Math.max(parseInt(atual.primeiroConcluidoTs, 10) || 0,
+          parseInt(antigo.primeiroConcluidoTs, 10) || 0);
+        if (tsMig) junto.primeiroConcluidoTs = tsMig;
       }
       ciclos[par[1]] = junto;
       delete ciclos[par[0]];
@@ -10681,6 +10810,8 @@
       if (ehObjeto(c) && Array.isArray(c.done) && c.done.length >= 21
           && !c.primeiroConcluido) {
         c.primeiroConcluido = true;
+        if (!c.primeiroConcluidoTs && c.reiniciadoEm)
+          c.primeiroConcluidoTs = (parseInt(c.reiniciadoEm, 10) || 0) + 1;
       }
     });
     return ciclos;
@@ -10769,27 +10900,46 @@
         segundo: dias([].concat(a.segundo || [], b.segundo || []), 7),
         last: last || null
       };
-      /* Reinício dos 21 dias (perdeu um dia): o lado que
-         reiniciou por último manda nos dias do Primeiro
-         Comando — a mescla não traz os dias apagados de volta.
-         A conclusão, porém, continua valendo para sempre. */
+      /* Reinício dos 21 dias: o lado que reiniciou por último
+         manda nos dias do Primeiro Comando — a mescla não traz
+         os dias apagados de volta. Isso vale também depois da
+         conclusão (botão discreto de reiniciar): reinício mais
+         novo que a conclusão apaga a conclusão na mescla, sem
+         ela voltar da conta ou de outro aparelho. Conclusão
+         mais nova que o reinício (completou de novo) manda. */
       var reinA = parseInt(a.reiniciadoEm, 10) || 0;
       var reinB = parseInt(b.reiniciadoEm, 10) || 0;
-      if (reinA || reinB) junto.reiniciadoEm = Math.max(reinA, reinB);
+      var reiniciado = Math.max(reinA, reinB);
+      if (reiniciado) junto.reiniciadoEm = reiniciado;
+      function tsConclusao(x){
+        var concluiuX = x.primeiroConcluido
+          || dias(x.done || [], 21).length >= 21;
+        if (!concluiuX) return 0;
+        var dataX = /^\d{4}-\d{2}-\d{2}$/.test(x.primeiroConcluidoEm || "")
+          ? Date.parse(x.primeiroConcluidoEm) : 0;
+        return Math.max(parseInt(x.primeiroConcluidoTs, 10) || 0, dataX || 0);
+      }
+      var conclTs = Math.max(tsConclusao(a), tsConclusao(b));
       var concluiu = a.primeiroConcluido || b.primeiroConcluido
         || junto.done.length >= 21;
-      if (!concluiu && reinA !== reinB) {
-        var recente = reinA > reinB ? a : b;
+      if (reiniciado && reiniciado > conclTs) {
+        var recente = reinA >= reinB ? a : b;
         junto.done = dias(recente.done || [], 21);
         junto.last = parseInt(recente.last, 10) || null;
+        concluiu = false;
+      } else if (!concluiu && reinA !== reinB) {
+        var recente2 = reinA > reinB ? a : b;
+        junto.done = dias(recente2.done || [], 21);
+        junto.last = parseInt(recente2.last, 10) || null;
       }
-      /* A conclusão do Primeiro Comando é para sempre: se um
-         lado concluiu (ou tem os 21 dias), o junto concluiu */
       if (concluiu) {
         junto.primeiroConcluido = true;
         var data = dataConclusao(a.primeiroConcluidoEm,
           b.primeiroConcluidoEm);
         if (data) junto.primeiroConcluidoEm = data;
+        var ts = Math.max(parseInt(a.primeiroConcluidoTs, 10) || 0,
+          parseInt(b.primeiroConcluidoTs, 10) || 0);
+        if (ts) junto.primeiroConcluidoTs = ts;
       }
       ciclos[slug] = junto;
     });
