@@ -1739,10 +1739,15 @@
   .segundo-actions .yt-btn{border:0;cursor:pointer;font-family:var(--sans);width:100%}
   .segundo-actions .yt-btn[hidden]{display:none}
   .segundo-actions .yt-btn:disabled{opacity:.65;cursor:default}
-  .reset-zone{margin-top:16px;text-align:center}
-  .reset-btn{min-height:48px;padding:10px 18px;border:0;background:transparent;cursor:pointer;
-    font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--ink-soft);
-    text-decoration:underline;text-underline-offset:4px}
+  /* Fim da tela do ciclo: reiniciar os 21 dias em botão de
+     verdade (perdeu um dia, recomeça do dia 1) e, temporário,
+     o botão de testar a animação de conclusão — tracejado
+     para se saber que é de teste e sai depois. */
+  .reset-zone{margin-top:20px;display:grid;gap:12px;justify-items:center;text-align:center}
+  .reset-hint{max-width:26rem;font-size:.98rem;line-height:1.45;color:var(--ink-soft)}
+  .reset-zone .yt-btn{width:100%;max-width:28rem;font-family:var(--sans);cursor:pointer}
+  .reset-zone .reset-test-btn{border-style:dashed}
+  .reset-zone .confirm-box{width:100%;max-width:28rem;margin-top:0}
   .confirm-box{margin-top:12px;background:#fff8e6;border:1px solid var(--gold-soft);border-radius:var(--r-sm);
     padding:20px;text-align:center}
   .confirm-box[hidden]{display:none}
@@ -2170,7 +2175,6 @@
     #segundo-card #segundo-status{order:3;font-size:.9375rem;padding:0 6px}
     #segundo-card #segundo-progressbar{order:4;margin-top:8px;height:7px}
     .reset-zone{margin-top:4px}
-    .reset-btn{min-height:44px;padding:8px 14px;font-size:.97rem}
     .confirm-box{padding:16px 14px}
   }
   /* Botões de dia com no mínimo 44px de largura: abaixo de 390px
@@ -3242,7 +3246,6 @@
     .segundo-status{margin-top:8px;font-size:.95rem}
     #segundo-progressbar{margin-top:8px;height:8px}
     .reset-zone{margin-top:12px}
-    .reset-btn{min-height:44px;padding:8px 14px;font-size:.96rem}
   }
   /* Telas bem largas: o painel do ciclo usa a largura com o
      calendário compacto à esquerda e as ações ao lado dele;
@@ -5958,15 +5961,27 @@
         </div>
       </div>
 
+      <!-- Fim da tela do ciclo: reiniciar os 21 dias (quem perde
+           um dia recomeça do dia 1) e, temporário, o botão para
+           testar a animação de conclusão direto, sem completar
+           o ciclo — retirar depois dos testes. -->
       <div class="reset-zone" id="reset-zone">
-        <button class="reset-btn" id="btn-reset" type="button">Reiniciar progresso deste ciclo</button>
+        <p class="reset-hint" id="reset-hint">Perdeu um dia? O ciclo de 21 dias recomeça do dia 1.</p>
+        <button class="yt-btn ghost" id="btn-reset" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5v6h6M20 19v-6h-6"/><path d="M19.5 9a8 8 0 0 0-14-3L4 8m16 8-1.5 2a8 8 0 0 1-14-3"/></svg>
+          Reiniciar os 21 dias — voltar ao dia 1
+        </button>
         <div class="confirm-box" id="reset-confirm" hidden>
-          <p id="reset-confirm-text">Reiniciar o progresso deste ciclo neste aparelho?</p>
+          <p id="reset-confirm-text">Reiniciar os 21 dias deste ciclo?</p>
           <div class="confirm-actions">
-            <button class="confirm-yes" id="btn-reset-yes" type="button">Sim, reiniciar</button>
+            <button class="confirm-yes" id="btn-reset-yes" type="button">Sim, reiniciar do dia 1</button>
             <button class="confirm-no" id="btn-reset-no" type="button">Cancelar</button>
           </div>
         </div>
+        <button class="yt-btn ghost reset-test-btn" id="btn-testar-animacao" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>
+          Testar a animação de conclusão (só para teste)
+        </button>
       </div>
     </section>
   </main>
@@ -5986,7 +6001,7 @@
     <h2 class="veu-titulo veu-cascata veu-cascata--2" id="veu-titulo">Ciclo concluído</h2>
     <p class="veu-frase veu-cascata veu-cascata--3" id="veu-frase"></p>
     <p class="veu-mantra veu-cascata veu-cascata--4">Amém Jesus, Vitórias!</p>
-    <p class="veu-nota veu-cascata veu-cascata--5">Este ciclo de 21 dias é feito uma única vez na vida — por isso ele sai da tela. O Segundo Comando, de 7 dias, continua aqui para você.</p>
+    <p class="veu-nota veu-cascata veu-cascata--5" id="veu-nota">Este ciclo de 21 dias é feito uma única vez na vida — por isso ele sai da tela. O Segundo Comando, de 7 dias, continua aqui para você.</p>
     <button class="veu-btn veu-cascata veu-cascata--5" id="veu-fechar" type="button">Continuar para o Segundo Comando</button>
   </div>
   <div class="veu-cortina veu-cortina--2" aria-hidden="true"></div>
@@ -8146,6 +8161,9 @@
       atual[campo] = Object.keys(dias).map(Number).sort(function(a, b){ return a - b; });
     });
     atual.last = Math.max(parseInt(atual.last, 10) || 0, parseInt(antigo.last, 10) || 0) || null;
+    var reiniciado = Math.max(parseInt(atual.reiniciadoEm, 10) || 0,
+      parseInt(antigo.reiniciadoEm, 10) || 0);
+    if (reiniciado) atual.reiniciadoEm = reiniciado;
     if (primeiroConcluido(atual) || primeiroConcluido(antigo)) {
       atual.primeiroConcluido = true;
       var datas = [atual.primeiroConcluidoEm, antigo.primeiroConcluidoEm]
@@ -8389,7 +8407,7 @@
    "btn-back-ciclo","segundo-card","segundo-grid","segundo-status",
    "segundo-progressbar","segundo-progress-fill","btn-segundo-start","btn-segundo-label",
    "btn-segundo-restart","btn-segundo-restart-label","btn-segundo-youtube",
-   "primeiro-card","reset-zone",
+   "primeiro-card","reset-zone","reset-hint","btn-testar-animacao",
    "btn-reset","reset-confirm",
    "reset-confirm-text","btn-reset-yes","btn-reset-no"].forEach(function(id){
     el[id] = document.getElementById(id);
@@ -8701,14 +8719,26 @@
   var veuFrase = document.getElementById("veu-frase");
   var veuBrilhos = document.getElementById("veu-brilhos");
   var veuFecharBtn = document.getElementById("veu-fechar");
+  var veuNota = document.getElementById("veu-nota");
+  var veuNotaPadrao = veuNota ? veuNota.textContent : "";
   var veuAberto = false;
+  var veuTeste = false; /* botão temporário: só mostra a animação */
   var veuCycle = null;
   var veuFocoTimer = null;
   var veuFechaTimer = null;
 
-  function mostrarVeuConclusao(cycle){
+  /* teste=true: botão temporário no fim da tela do ciclo, para
+     ver a animação direto — não marca dia nenhum, não conclui
+     o ciclo e fechar volta para a mesma tela. */
+  function mostrarVeuConclusao(cycle, teste){
     if (!veu || !cycle) return;
     veuCycle = cycle;
+    veuTeste = !!teste;
+    veuFecharBtn.textContent = veuTeste
+      ? "Fechar o teste" : "Continuar para o Segundo Comando";
+    if (veuNota) veuNota.textContent = veuTeste
+      ? "Isto é só um teste da animação — nenhum dia foi marcado e o seu progresso não muda."
+      : veuNotaPadrao;
     /* Cor da força: as mesmas variáveis do card dela */
     ["--c1","--c2","--glow","--shadow"].forEach(function(v){
       var value = cycle.card.style.getPropertyValue(v);
@@ -8775,6 +8805,14 @@
     paintPlayer();
     paintList();
     if (window.__edaRail) window.__edaRail();
+    if (veuTeste) {
+      /* Teste da animação: nada mudou — volta o foco para o
+         botão de teste, na mesma tela do ciclo */
+      veuTeste = false;
+      var btnTeste = document.getElementById("btn-testar-animacao");
+      if (btnTeste && !btnTeste.hidden) btnTeste.focus({ preventScroll: true });
+      return;
+    }
     if (irParaSegundo && currentCycle === veuCycle
         && document.getElementById("page-ciclo").classList.contains("active")) {
       var destino = el["segundo-card"];
@@ -9176,13 +9214,17 @@
       saveStore();
     }
     /* Primeiro Comando concluído: some status, progresso, botão
-       de continuar, grade dos 21 dias e reiniciar; o palco passa
-       a ser o do Segundo Comando e não há volta aos 21 dias */
+       de continuar, grade dos 21 dias e o reiniciar; o palco
+       passa a ser o do Segundo Comando e não há volta aos 21
+       dias. A zona do fim fica só com o botão temporário de
+       testar a animação. */
     el["player-shell"].classList.toggle("primeiro-concluido", concluido);
     el["player-status"].hidden = concluido;
     el["player-progressbar"].hidden = concluido;
     el["primeiro-card"].hidden = concluido;
-    el["reset-zone"].hidden = concluido;
+    el["reset-hint"].hidden = concluido;
+    el["btn-reset"].hidden = concluido;
+    if (concluido) el["reset-confirm"].hidden = true;
     el["btn-back-ciclo"].hidden = concluido;
     if (concluido && playerMode === "ciclo") resetPlayerBox("segundo");
     /* Se o progresso mudou (desmarcar um dia anterior, conta
@@ -9435,11 +9477,17 @@
     if (playerMode === "segundo") resetPlayerBox("segundo");
     paintPlayer();
   });
+  /* Reiniciar os 21 dias (perdeu um dia, recomeça do dia 1):
+     apaga só os dias marcados do Primeiro Comando — o Segundo
+     Comando não muda. O registro reiniciadoEm faz o reinício
+     valer também na conta, sem a mescla trazer os dias de
+     volta. Concluído o Primeiro Comando, não há reinício. */
   el["btn-reset"].addEventListener("click", function(){
     if (primeiroConcluido(progOf(currentCycle.slug))) return;
     el["reset-confirm-text"].textContent =
-      "Reiniciar o progresso do ciclo de " + currentCycle.name + " neste aparelho? "
-      + "Os dias marcados dos 21 dias e do Segundo Comando serão apagados, para recomeçar do dia 1.";
+      "Reiniciar os 21 dias de " + currentCycle.name + "? "
+      + "Os dias já marcados serão apagados e o ciclo volta para o dia 1. "
+      + "O Segundo Comando não muda.";
     el["reset-confirm"].hidden = false;
     el["reset-confirm"].scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
   });
@@ -9447,17 +9495,28 @@
     el["reset-confirm"].hidden = true;
   });
   el["btn-reset-yes"].addEventListener("click", function(){
-    if (primeiroConcluido(progOf(currentCycle.slug))) {
+    var p = progOf(currentCycle.slug);
+    if (primeiroConcluido(p)) {
       el["reset-confirm"].hidden = true;
       paintPlayer();
       return;
     }
-    delete store[currentCycle.slug];
+    p.done = [];
+    p.last = null;
+    p.reiniciadoEm = Date.now();
     saveStore();
     selectedDay = 1;
     el["reset-confirm"].hidden = true;
     resetPlayerBox();
     paintPlayer();
+    paintList();
+    el["btn-reset"].focus({ preventScroll: true });
+  });
+  /* TEMPORÁRIO (retirar depois dos testes): mostra a animação
+     de conclusão direto, na cor desta força, sem completar o
+     ciclo nem mexer no progresso. */
+  el["btn-testar-animacao"].addEventListener("click", function(){
+    if (currentCycle) mostrarVeuConclusao(currentCycle, true);
   });
 
   /* ============================================================
@@ -10460,6 +10519,9 @@
         segundo: dias([].concat(atual.segundo || [], antigo.segundo || []), 7),
         last: Math.max(parseInt(atual.last, 10) || 0, parseInt(antigo.last, 10) || 0) || null
       };
+      var reiniciado = Math.max(parseInt(atual.reiniciadoEm, 10) || 0,
+        parseInt(antigo.reiniciadoEm, 10) || 0);
+      if (reiniciado) junto.reiniciadoEm = reiniciado;
       if (atual.primeiroConcluido || antigo.primeiroConcluido
           || junto.done.length >= 21) {
         junto.primeiroConcluido = true;
@@ -10563,10 +10625,23 @@
         segundo: dias([].concat(a.segundo || [], b.segundo || []), 7),
         last: last || null
       };
+      /* Reinício dos 21 dias (perdeu um dia): o lado que
+         reiniciou por último manda nos dias do Primeiro
+         Comando — a mescla não traz os dias apagados de volta.
+         A conclusão, porém, continua valendo para sempre. */
+      var reinA = parseInt(a.reiniciadoEm, 10) || 0;
+      var reinB = parseInt(b.reiniciadoEm, 10) || 0;
+      if (reinA || reinB) junto.reiniciadoEm = Math.max(reinA, reinB);
+      var concluiu = a.primeiroConcluido || b.primeiroConcluido
+        || junto.done.length >= 21;
+      if (!concluiu && reinA !== reinB) {
+        var recente = reinA > reinB ? a : b;
+        junto.done = dias(recente.done || [], 21);
+        junto.last = parseInt(recente.last, 10) || null;
+      }
       /* A conclusão do Primeiro Comando é para sempre: se um
          lado concluiu (ou tem os 21 dias), o junto concluiu */
-      if (a.primeiroConcluido || b.primeiroConcluido
-          || junto.done.length >= 21) {
+      if (concluiu) {
         junto.primeiroConcluido = true;
         var data = dataConclusao(a.primeiroConcluidoEm,
           b.primeiroConcluidoEm);
