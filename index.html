@@ -177,8 +177,9 @@
                linear-gradient(145deg,var(--c2),color-mix(in srgb,var(--c2) 68%,#142c40));
     box-shadow:0 10px 24px var(--shadow),inset 0 1px 0 rgba(255,255,255,.6)}
   .tile-icon svg{width:32px;height:32px}
-  /* Glifo sempre branco sobre o fundo colorido profundo */
-  .dest-card .tile-icon,.dest-feature .tile-icon,.home-result .prayer-ico,.recent-card .prayer-ico{color:#fff}
+  /* Glifo sempre branco sobre o fundo colorido profundo
+     (os ícones dos cards de destino são vidro dourado, abaixo) */
+  .dest-feature .tile-icon,.home-result .prayer-ico,.recent-card .prayer-ico{color:#fff}
   .tile-icon svg,.prayer-ico svg{stroke-width:2}
   .tile-text{flex:1;min-width:0}
   .tile-text b{display:block;font-family:var(--serif);font-size:1.55rem;font-weight:600;line-height:1.15;color:#1d3d57}
@@ -434,9 +435,12 @@
   }
 
   /* Botões de destino claramente tocáveis (affordance de app):
-     elevação que separa do fundo, ícone em círculo colorido,
-     só o nome em destaque, forte e direto (sem explicação
-     embaixo) e chevron "›" indicando que leva a outra tela.
+     elevação que separa do fundo, ícone em círculo de vidro
+     dourado translúcido (o mesmo vidro fosco da barra inferior,
+     do sino e do botão de busca), igual nos quatro cards —
+     cruz, igreja, gota e asas com argola —, só o nome em
+     destaque, forte e direto (sem explicação embaixo) e
+     chevron "›" indicando que leva a outra tela.
      Alvos grandes, estado de toque visível. */
   .dest-grid{display:grid;grid-template-columns:1fr;gap:12px}
   @media(min-width:760px){.dest-grid{grid-template-columns:1fr 1fr}}
@@ -446,7 +450,15 @@
     transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
   .dest-card:active{transform:scale(.98);background:var(--sky-100);box-shadow:0 5px 16px rgba(34,78,110,.18)}
   @media(hover:hover){.dest-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-strong)}}
-  .dest-card .tile-icon{width:56px;height:56px;flex-basis:56px;border-radius:50%}
+  .dest-card .tile-icon{width:56px;height:56px;flex-basis:56px;border-radius:50%;
+    color:var(--gold-deep);
+    background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.75),transparent 55%),
+               linear-gradient(145deg,rgba(255,250,236,.88),rgba(253,240,205,.58) 55%,rgba(243,227,189,.78));
+    -webkit-backdrop-filter:blur(14px) saturate(1.4);
+            backdrop-filter:blur(14px) saturate(1.4);
+    border:1px solid rgba(255,255,255,.92);
+    box-shadow:0 10px 24px rgba(150,105,15,.22),inset 0 1px 0 rgba(255,255,255,.95),
+      inset 0 -8px 14px rgba(243,227,189,.45),0 0 0 1px rgba(150,105,15,.32)}
   .dest-card .tile-icon svg{width:28px;height:28px}
   .dest-text{flex:1;min-width:0}
   .dest-card b{display:block;font-family:var(--serif);font-size:1.62rem;font-weight:700;line-height:1.12;color:#1d3d57}
@@ -4821,23 +4833,23 @@
     <h2 class="home-label">Toque para abrir</h2>
     <nav aria-label="Seções do site">
       <div class="dest-grid">
-        <a class="dest-card" href="#/oracoes" style="--c1:#f3d98b;--c2:#855c12;--shadow:rgba(185,138,47,.45)">
+        <a class="dest-card" href="#/oracoes">
           <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M7 8h10"/></svg></span>
           <span class="dest-text"><b>Orações e Terços</b></span>
           <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></span>
         </a>
-        <a class="dest-card dest-comandos" href="#/comandos" style="--c1:#f8b8cc;--c2:#b84a73;--shadow:rgba(217,106,146,.4)">
+        <a class="dest-card dest-comandos" href="#/comandos">
           <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.6v3.6M10.2 4.4h3.6M8 21V9.8L12 6.2l4 3.6V21M8 13.5 3.8 16v5M16 13.5l4.2 2.5v5M2.8 21h18.4M10.2 21v-3a1.8 1.8 0 0 1 3.6 0v3"/></svg></span>
           <span class="dest-text"><b>Comandos</b></span>
           <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></span>
           <span class="cmd-dot" hidden aria-hidden="true"></span>
         </a>
-        <a class="dest-card" href="#/banhos" style="--c1:#8fd0c8;--c2:#2c6e68;--shadow:rgba(61,138,132,.42)">
+        <a class="dest-card" href="#/banhos">
           <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5c3 4 5.5 7.3 5.5 10.3a5.5 5.5 0 1 1-11 0C6.5 10.8 9 7.5 12 3.5z"/></svg></span>
           <span class="dest-text"><b>Banhos</b></span>
           <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></span>
         </a>
-        <a class="dest-card" href="#/arcanjos" style="--c1:#7db8dd;--c2:#2e6ea6;--shadow:rgba(46,110,166,.4)">
+        <a class="dest-card" href="#/arcanjos">
           <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="3.9" rx="3.6" ry="1.6" stroke="#e8930c"/><path d="M10.5 10.8C8 7.8 4.5 6 1 5.3c.6 2.6 2.1 4.3 4.3 5.1-1.1.1-2.1-.1-2.9-.4.5 2 1.9 3.3 3.9 3.9-1.1.1-2-.1-2.7-.4.6 1.8 2.1 2.7 4.2 3 1 .1 1.8.8 2.2 2.1.5-2.7.5-5.4.5-7.8z"/><path d="M13.5 10.8c2.5-3 6-4.8 9.5-5.5-.6 2.6-2.1 4.3-4.3 5.1 1.1.1 2.1-.1 2.9-.4-.5 2-1.9 3.3-3.9 3.9 1.1.1 2-.1 2.7-.4-.6 1.8-2.1 2.7-4.2 3-1 .1-1.8.8-2.2 2.1-.5-2.7-.5-5.4-.5-7.8z"/></svg></span>
           <span class="dest-text"><b>Conhecendo os Arcanjos</b></span>
           <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></span>
