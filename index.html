@@ -1786,7 +1786,7 @@
      reduzido, nada de véu nem halo: só um fade simples. */
   body.veu-aberto{overflow:hidden}
   .veu-conclusao{position:fixed;inset:0;z-index:90;overflow-y:auto;
-    display:grid;place-items:center;text-align:center;
+    display:flex;text-align:center;
     padding:28px 22px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:
       radial-gradient(90% 55% at 50% 30%,color-mix(in srgb,var(--c1,#f3d98b) 62%,#fff),transparent 72%),
@@ -1795,7 +1795,7 @@
     opacity:0;transition:opacity .45s ease}
   .veu-conclusao[hidden]{display:none}
   .veu-conclusao.aberto{opacity:1}
-  .veu-conclusao.saindo{opacity:0}
+  .veu-conclusao.saindo{opacity:0;pointer-events:none}
   /* As duas folhas do véu: claras, na cor da força, sobem e
      dissolvem em tempos levemente diferentes */
   .veu-cortina{position:absolute;inset:-6% -12%;pointer-events:none;
@@ -1827,7 +1827,7 @@
   @keyframes veuBrilho{0%{opacity:0;transform:translateY(6px) scale(.7)}
     45%{opacity:.85}
     100%{opacity:0;transform:translateY(-10px) scale(1.1)}}
-  .veu-conteudo{position:relative;z-index:1;max-width:34rem;margin:auto}
+  .veu-conteudo{position:relative;z-index:1;width:min(100%,34rem);margin:auto}
   .veu-medalha{position:relative;width:clamp(138px,38vw,178px);
     aspect-ratio:1;margin:0 auto}
   .veu-medalha .seal{width:100%;height:100%;margin:0;
@@ -1866,15 +1866,36 @@
     box-shadow:0 14px 32px var(--shadow,rgba(185,138,47,.4));
     transition:transform .2s ease}
   .veu-btn:active{transform:scale(.98)}
+  /* Fechar sempre visível, desde o primeiro instante: o véu
+     cobre a tela toda, então a saída nunca pode esperar a
+     cascata terminar nem ficar fora da área visível */
+  .veu-fechar-x{position:absolute;z-index:2;
+    top:calc(14px + env(safe-area-inset-top,0px));right:14px;
+    width:48px;height:48px;border-radius:50%;cursor:pointer;
+    display:grid;place-items:center;padding:0;
+    border:1.5px solid color-mix(in srgb,var(--c2,#855c12) 35%,#fff);
+    background:rgba(255,255,255,.82);color:var(--ink);
+    box-shadow:0 8px 22px var(--shadow,rgba(185,138,47,.3))}
+  .veu-fechar-x svg{width:20px;height:20px}
+  .veu-fechar-x:active{transform:scale(.96)}
   .veu-conclusao.aberto .veu-cascata{
-    animation:veuCascata 1.1s cubic-bezier(.22,.8,.3,1) both}
-  .veu-conclusao.aberto .veu-cascata--1{animation-delay:1.45s}
-  .veu-conclusao.aberto .veu-cascata--2{animation-delay:1.7s}
-  .veu-conclusao.aberto .veu-cascata--3{animation-delay:1.95s}
-  .veu-conclusao.aberto .veu-cascata--4{animation-delay:2.2s}
-  .veu-conclusao.aberto .veu-cascata--5{animation-delay:2.45s}
+    animation:veuCascata .9s cubic-bezier(.22,.8,.3,1) both}
+  .veu-conclusao.aberto .veu-cascata--1{animation-delay:.8s}
+  .veu-conclusao.aberto .veu-cascata--2{animation-delay:.95s}
+  .veu-conclusao.aberto .veu-cascata--3{animation-delay:1.1s}
+  .veu-conclusao.aberto .veu-cascata--4{animation-delay:1.25s}
+  .veu-conclusao.aberto .veu-cascata--5{animation-delay:1.4s}
   @keyframes veuCascata{from{opacity:0;transform:translateY(16px)}
     to{opacity:1;transform:none}}
+  @media(max-height:720px){
+    .veu-conclusao{padding-top:18px;padding-bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .veu-medalha{width:clamp(104px,26vw,132px)}
+    .veu-kicker{margin-top:18px}
+    .veu-titulo{font-size:clamp(2rem,8vw,2.6rem)}
+    .veu-frase{margin-top:10px}
+    .veu-mantra{margin-top:8px}
+    .veu-nota{margin-top:10px}
+    .veu-btn{margin-top:18px;min-height:54px}}
   @media(prefers-reduced-motion:reduce){
     .veu-conclusao{transition:opacity .3s ease}
     .veu-cortina,.veu-brilhos{display:none}
@@ -5993,6 +6014,9 @@
 <div class="veu-conclusao" id="veu-conclusao" role="dialog" aria-modal="true"
      aria-labelledby="veu-titulo" aria-describedby="veu-frase" tabindex="-1" hidden>
   <div class="veu-brilhos" id="veu-brilhos" aria-hidden="true"></div>
+  <button class="veu-fechar-x" id="veu-fechar-x" type="button" aria-label="Fechar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
   <div class="veu-conteudo">
     <div class="veu-medalha" id="veu-medalha" aria-hidden="true">
       <span class="veu-halo"></span>
@@ -8719,6 +8743,7 @@
   var veuFrase = document.getElementById("veu-frase");
   var veuBrilhos = document.getElementById("veu-brilhos");
   var veuFecharBtn = document.getElementById("veu-fechar");
+  var veuFecharX = document.getElementById("veu-fechar-x");
   var veuNota = document.getElementById("veu-nota");
   var veuNotaPadrao = veuNota ? veuNota.textContent : "";
   var veuAberto = false;
@@ -8736,6 +8761,8 @@
     veuTeste = !!teste;
     veuFecharBtn.textContent = veuTeste
       ? "Fechar o teste" : "Continuar para o Segundo Comando";
+    if (veuFecharX) veuFecharX.setAttribute("aria-label", veuTeste
+      ? "Fechar o teste" : "Continuar para o Segundo Comando");
     if (veuNota) veuNota.textContent = veuTeste
       ? "Isto é só um teste da animação — nenhum dia foi marcado e o seu progresso não muda."
       : veuNotaPadrao;
@@ -8771,6 +8798,7 @@
     }
     if (veuFechaTimer) { clearTimeout(veuFechaTimer); veuFechaTimer = null; }
     veu.hidden = false;
+    veu.scrollTop = 0;
     veu.classList.remove("aberto", "saindo");
     void veu.offsetWidth; /* reinicia as animações do véu */
     veu.classList.add("aberto");
@@ -8781,7 +8809,7 @@
     if (veuFocoTimer) clearTimeout(veuFocoTimer);
     veuFocoTimer = setTimeout(function(){
       if (veuAberto) veuFecharBtn.focus({ preventScroll: true });
-    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 60 : 2500);
+    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 60 : 1800);
   }
 
   function fecharVeuConclusao(irParaSegundo, imediato){
@@ -8830,6 +8858,14 @@
   if (veu) {
     veuFecharBtn.addEventListener("click", function(){
       fecharVeuConclusao(true);
+    });
+    if (veuFecharX) veuFecharX.addEventListener("click", function(){
+      fecharVeuConclusao(true);
+    });
+    /* Toque fora do conteúdo (no fundo do véu) também fecha:
+       ninguém fica preso atrás da animação */
+    veu.addEventListener("click", function(ev){
+      if (ev.target === veu) fecharVeuConclusao(true);
     });
     veu.addEventListener("keydown", function(ev){
       if (ev.key === "Escape") fecharVeuConclusao(true);
