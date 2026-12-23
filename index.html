@@ -438,83 +438,106 @@
     .dest-cta::after{animation:none}
   }
 
-  /* Botões de destino — direção "B · Vidro com profundidade"
-     (escolha do Jordy, 2026-12-23, depois de achar o visual
-     genérico): o card deixa o branco chapado e vira um pedaço
-     do céu — luz quente entrando pelo canto do ícone, azul
-     suave descendo para a base, brilho diagonal de vidro no
-     topo e um fio dourado de horizonte embaixo. O ícone é uma
-     esfera de vidro dourado de verdade: reflexo especular no
-     topo, luz interna, sombra quente embaixo e borda luminosa,
-     igual nos quatro — cruz, igreja, gota e asas com argola.
-     A seta de abrir é o mesmo vidro, em miniatura. Só o nome
-     em destaque, forte e direto; alvos grandes e toque visível. */
+  /* Botões de destino — direção "A · Vitral vivo"
+     (escolha do Jordy, 2026-12-23, depois de achar a versão
+     anterior amarela demais): cada ícone é um medalhão de
+     vitral de igreja — vidro colorido com facetas, filetes de
+     chumbo escuro dividindo os pedaços, aro de chumbo na borda
+     e luz atravessando o vidro (brilho no topo, cor viva no
+     meio, fundo profundo embaixo e halo colorido projetado no
+     card, como a luz do vitral no chão). Orações e Terços azul,
+     Comandos roxo, Banhos verde, Conhecendo os Arcanjos âmbar —
+     símbolos mantidos (cruz, igreja, gota, asas com argola),
+     em branco sobre o vidro. O card segue claro, céu suave com
+     só um respingo da cor do seu vitral no canto do ícone, sem
+     amarelo dominando; a seta de abrir é um vidrinho claro na
+     cor do card, com filete de chumbo fino. */
   .dest-grid{display:grid;grid-template-columns:1fr;gap:12px}
   @media(min-width:760px){.dest-grid{grid-template-columns:1fr 1fr}}
+  .dest-oracoes{--glass-hi:#8ecdf5;--glass-mid:#1d6fb8;--glass-deep:#0a3a68;
+    --glass-glow:rgba(29,111,184,.38);--glass-tint:rgba(29,111,184,.14)}
+  .dest-comandos{--glass-hi:#cfa6f2;--glass-mid:#7b34b5;--glass-deep:#3c1366;
+    --glass-glow:rgba(123,52,181,.36);--glass-tint:rgba(123,52,181,.13)}
+  .dest-banhos{--glass-hi:#86dcb4;--glass-mid:#0c8a5c;--glass-deep:#04402e;
+    --glass-glow:rgba(12,138,92,.36);--glass-tint:rgba(12,138,92,.13)}
+  .dest-arcanjos{--glass-hi:#ffd97a;--glass-mid:#dd8308;--glass-deep:#8a4d04;
+    --glass-glow:rgba(221,131,8,.38);--glass-tint:rgba(221,131,8,.14)}
   .dest-card{position:relative;isolation:isolate;display:flex;align-items:center;gap:16px;min-height:92px;padding:20px 22px;text-decoration:none;
     background:
-      radial-gradient(115% 95% at 14% -10%,rgba(255,232,178,.62),rgba(255,232,178,0) 52%),
-      radial-gradient(95% 85% at 108% 112%,rgba(126,183,224,.42),rgba(126,183,224,0) 58%),
-      linear-gradient(158deg,#ffffff 0%,#f4f9fd 40%,#e2eff8 78%,#eef6fb 100%);
-    border:1px solid rgba(95,143,180,.55);border-radius:var(--r-md);
-    box-shadow:0 16px 34px rgba(34,78,110,.16),0 3px 10px rgba(34,78,110,.10),
-      inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.65),
-      inset 0 -18px 30px rgba(95,143,180,.17);
+      radial-gradient(90% 80% at 12% -6%,var(--glass-tint),rgba(255,255,255,0) 55%),
+      radial-gradient(95% 85% at 108% 112%,rgba(126,183,224,.30),rgba(126,183,224,0) 58%),
+      linear-gradient(158deg,#ffffff 0%,#f5fafd 42%,#e6f1f9 80%,#f0f7fc 100%);
+    border:1px solid rgba(95,143,180,.5);border-radius:var(--r-md);
+    box-shadow:0 16px 34px rgba(34,78,110,.15),0 3px 10px rgba(34,78,110,.09),
+      inset 0 1px 0 #fff,inset 0 -18px 30px rgba(95,143,180,.14);
     transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,filter .18s ease}
   /* Brilho diagonal de vidro sobre o céu do card */
   .dest-card::before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
-    background:linear-gradient(118deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.16) 34%,rgba(255,255,255,0) 60%)}
-  /* Fio dourado de horizonte na base do card */
-  .dest-card::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:2px;z-index:0;pointer-events:none;
-    border-radius:2px 2px 0 0;opacity:.75;
-    background:linear-gradient(90deg,rgba(196,144,44,0),rgba(196,144,44,.65) 32%,rgba(226,178,84,.85) 50%,rgba(196,144,44,.65) 68%,rgba(196,144,44,0))}
+    background:linear-gradient(118deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.14) 34%,rgba(255,255,255,0) 60%)}
+  /* Filete de vidro colorido na base, na cor do vitral do card */
+  .dest-card::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:3px;z-index:0;pointer-events:none;
+    border-radius:3px 3px 0 0;opacity:.8;
+    background:linear-gradient(90deg,transparent,var(--glass-mid) 30%,var(--glass-hi) 50%,var(--glass-mid) 70%,transparent)}
   .dest-card>*{position:relative;z-index:1}
   .dest-card:active{transform:scale(.98);filter:brightness(.985);
-    box-shadow:0 6px 18px rgba(34,78,110,.20),inset 0 1px 0 #fff,inset 0 -14px 24px rgba(95,143,180,.22)}
+    box-shadow:0 6px 18px rgba(34,78,110,.20),inset 0 1px 0 #fff,inset 0 -14px 24px rgba(95,143,180,.2)}
   @media(hover:hover){
-    .dest-card:hover{transform:translateY(-3px);border-color:rgba(150,105,15,.55);
-      box-shadow:0 24px 48px rgba(34,78,110,.24),0 6px 16px rgba(150,105,15,.14),
-        inset 0 1px 0 #fff,inset 0 -18px 30px rgba(95,143,180,.15)}
-    .dest-card:hover .tile-icon{transform:translateY(-2px) scale(1.04)}
+    .dest-card:hover{transform:translateY(-3px);border-color:var(--glass-mid);
+      box-shadow:0 24px 48px rgba(34,78,110,.22),0 8px 20px var(--glass-glow),
+        inset 0 1px 0 #fff,inset 0 -18px 30px rgba(95,143,180,.13)}
+    .dest-card:hover .tile-icon{transform:translateY(-2px) scale(1.04);
+      box-shadow:0 18px 32px var(--glass-glow),0 5px 12px rgba(24,32,42,.28),
+        inset 0 0 0 2px rgba(24,32,42,.55),inset 0 0 0 5px rgba(255,255,255,.22),
+        inset 0 -12px 18px rgba(0,0,0,.30)}
     .dest-card:hover .tile-arrow{transform:translateX(2px)}
   }
-  .dest-card .tile-icon{position:relative;width:56px;height:56px;flex-basis:56px;border-radius:50%;
-    color:#5f3f08;
+  /* Medalhao de vitral: facetas de vidro (cônico alternando luz
+     e sombra), luz atravessando pelo topo e cor acesa embaixo */
+  .dest-card .tile-icon{position:relative;overflow:hidden;width:56px;height:56px;flex-basis:56px;border-radius:50%;
+    color:#fff;
     background:
-      radial-gradient(circle at 30% 16%,rgba(255,255,255,.98) 0 16%,rgba(255,255,255,.38) 34%,rgba(255,255,255,0) 58%),
-      radial-gradient(circle at 74% 90%,rgba(168,110,16,.42),rgba(168,110,16,0) 58%),
-      linear-gradient(150deg,#fffdf4 0%,#fbeecb 36%,#f0d79a 70%,#e2bd6d 100%);
-    -webkit-backdrop-filter:blur(14px) saturate(1.4);
-            backdrop-filter:blur(14px) saturate(1.4);
-    border:1px solid rgba(255,255,255,.95);
-    box-shadow:0 14px 26px rgba(150,105,15,.30),0 4px 10px rgba(110,74,14,.20),
-      inset 0 2px 3px rgba(255,255,255,1),inset 6px 9px 14px rgba(255,255,255,.55),
-      inset 0 -11px 16px rgba(166,111,18,.36),inset -6px -8px 14px rgba(150,105,15,.24),
-      0 0 0 1px rgba(150,105,15,.44);
+      radial-gradient(circle at 32% 18%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 26%,rgba(255,255,255,0) 52%),
+      radial-gradient(circle at 50% 118%,var(--glass-hi) 0%,rgba(255,255,255,0) 62%),
+      conic-gradient(from -24deg at 50% 46%,
+        rgba(255,255,255,.22) 0deg 42deg,rgba(0,0,0,.13) 42deg 80deg,
+        rgba(255,255,255,.10) 80deg 132deg,rgba(0,0,0,.18) 132deg 176deg,
+        rgba(255,255,255,.17) 176deg 228deg,rgba(0,0,0,.11) 228deg 288deg,
+        rgba(255,255,255,.08) 288deg 360deg),
+      linear-gradient(158deg,var(--glass-hi) 0%,var(--glass-mid) 54%,var(--glass-deep) 100%);
+    border:2.5px solid #232b34;
+    box-shadow:0 14px 28px var(--glass-glow),0 4px 10px rgba(24,32,42,.26),
+      inset 0 0 0 2px rgba(24,32,42,.55),inset 0 0 0 5px rgba(255,255,255,.20),
+      inset 0 -12px 18px rgba(0,0,0,.30),inset 0 8px 14px rgba(255,255,255,.28);
     transition:transform .18s ease,box-shadow .18s ease}
-  /* Reflexo especular: a mancha de luz no topo da esfera */
+  /* Filetes de chumbo dividindo os pedaços do vitral */
+  .dest-card .tile-icon::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+    background:conic-gradient(from 18deg at 50% 46%,
+      transparent 0deg 56deg,rgba(28,36,45,.6) 56deg 58.5deg,
+      transparent 58.5deg 116deg,rgba(28,36,45,.6) 116deg 118.5deg,
+      transparent 118.5deg 176deg,rgba(28,36,45,.6) 176deg 178.5deg,
+      transparent 178.5deg 236deg,rgba(28,36,45,.6) 236deg 238.5deg,
+      transparent 238.5deg 296deg,rgba(28,36,45,.6) 296deg 298.5deg,
+      transparent 298.5deg 360deg)}
+  /* Reflexo da luz no topo do vidro */
   .dest-card .tile-icon::after,.dest-card .tile-arrow::after{content:"";position:absolute;pointer-events:none;
     left:17%;top:7%;width:48%;height:27%;border-radius:50%;transform:rotate(-18deg);
-    background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 72%)}
-  .dest-card .tile-icon svg{position:relative;z-index:1;width:28px;height:28px;
-    filter:drop-shadow(0 1px 0 rgba(255,255,255,.65)) drop-shadow(0 2px 3px rgba(110,74,14,.28))}
+    background:radial-gradient(ellipse at center,rgba(255,255,255,.9),rgba(255,255,255,0) 72%)}
+  .dest-card .tile-icon svg{position:relative;z-index:1;width:28px;height:28px;stroke-width:2.1;
+    filter:drop-shadow(0 1px 2px rgba(10,18,28,.55)) drop-shadow(0 0 6px rgba(255,255,255,.35))}
   .dest-text{flex:1;min-width:0}
   .dest-card b{display:block;font-family:var(--serif);font-size:1.62rem;font-weight:700;line-height:1.12;color:#1d3d57;
     text-shadow:0 1px 0 rgba(255,255,255,.8)}
-  /* Seta de abrir: o mesmo vidro dourado do ícone, em miniatura,
-     com o chevron em azul-marinho para ler de relance */
-  .dest-card .tile-arrow{position:relative;width:40px;height:40px;color:var(--sky-800);
+  /* Seta de abrir: vidrinho claro na cor do card, filete de
+     chumbo fino e chevron na cor profunda do vitral */
+  .dest-card .tile-arrow{position:relative;overflow:hidden;width:40px;height:40px;color:var(--glass-deep);
     background:
-      radial-gradient(circle at 30% 16%,rgba(255,255,255,.98) 0 18%,rgba(255,255,255,.35) 38%,rgba(255,255,255,0) 60%),
-      radial-gradient(circle at 76% 92%,rgba(168,110,16,.34),rgba(168,110,16,0) 60%),
-      linear-gradient(150deg,#fffdf6 0%,#f8ecd0 42%,#ecd49e 78%,#e6c476 100%);
-    border:1px solid rgba(255,255,255,.95);
-    box-shadow:0 9px 18px rgba(150,105,15,.26),0 3px 8px rgba(110,74,14,.16),
-      inset 0 2px 2px rgba(255,255,255,1),inset 4px 6px 10px rgba(255,255,255,.5),
-      inset 0 -8px 12px rgba(166,111,18,.32),0 0 0 1px rgba(150,105,15,.40);
+      radial-gradient(circle at 32% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 55%),
+      linear-gradient(155deg,#ffffff 0%,color-mix(in srgb,var(--glass-hi) 38%,#fff) 58%,color-mix(in srgb,var(--glass-mid) 30%,#fff) 100%);
+    border:1.5px solid rgba(35,43,52,.65);
+    box-shadow:0 8px 16px var(--glass-glow),inset 0 0 0 2px rgba(255,255,255,.55),
+      inset 0 -7px 11px var(--glass-tint);
     transition:transform .18s ease,box-shadow .18s ease}
-  .dest-card .tile-arrow svg{position:relative;z-index:1;width:20px;height:20px;
-    filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
+  .dest-card .tile-arrow svg{position:relative;z-index:1;width:20px;height:20px}
   @media(prefers-reduced-motion:reduce){
     .dest-card,.dest-card .tile-icon,.dest-card .tile-arrow{transition:none}
     .dest-card:hover .tile-icon,.dest-card:hover .tile-arrow{transform:none}
@@ -522,6 +545,7 @@
   @media(prefers-reduced-transparency:reduce){
     .dest-card{background:linear-gradient(158deg,#ffffff 0%,#eef6fb 100%)}
     .dest-card::before{display:none}
+    .dest-card .tile-icon{background:linear-gradient(158deg,var(--glass-mid),var(--glass-deep))}
   }
 
   /* Parte de baixo da tela inicial (boas-vindas, cartão da Casa,
@@ -4892,7 +4916,7 @@
     <h2 class="home-label">Toque para abrir</h2>
     <nav aria-label="Seções do site">
       <div class="dest-grid">
-        <a class="dest-card" href="#/oracoes">
+        <a class="dest-card dest-oracoes" href="#/oracoes">
           <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M7 8h10"/></svg></span>
           <span class="dest-text"><b>Orações e Terços</b></span>
           <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></span>
@@ -4903,13 +4927,13 @@
           <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></span>
           <span class="cmd-dot" hidden aria-hidden="true"></span>
         </a>
-        <a class="dest-card" href="#/banhos">
+        <a class="dest-card dest-banhos" href="#/banhos">
           <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5c3 4 5.5 7.3 5.5 10.3a5.5 5.5 0 1 1-11 0C6.5 10.8 9 7.5 12 3.5z"/></svg></span>
           <span class="dest-text"><b>Banhos</b></span>
           <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></span>
         </a>
-        <a class="dest-card" href="#/arcanjos">
-          <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="3.9" rx="3.6" ry="1.6" stroke="#e8930c"/><path d="M10.5 10.8C8 7.8 4.5 6 1 5.3c.6 2.6 2.1 4.3 4.3 5.1-1.1.1-2.1-.1-2.9-.4.5 2 1.9 3.3 3.9 3.9-1.1.1-2-.1-2.7-.4.6 1.8 2.1 2.7 4.2 3 1 .1 1.8.8 2.2 2.1.5-2.7.5-5.4.5-7.8z"/><path d="M13.5 10.8c2.5-3 6-4.8 9.5-5.5-.6 2.6-2.1 4.3-4.3 5.1 1.1.1 2.1-.1 2.9-.4-.5 2-1.9 3.3-3.9 3.9 1.1.1 2-.1 2.7-.4-.6 1.8-2.1 2.7-4.2 3-1 .1-1.8.8-2.2 2.1-.5-2.7-.5-5.4-.5-7.8z"/></svg></span>
+        <a class="dest-card dest-arcanjos" href="#/arcanjos">
+          <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="3.9" rx="3.6" ry="1.6" stroke="#ffe9b8"/><path d="M10.5 10.8C8 7.8 4.5 6 1 5.3c.6 2.6 2.1 4.3 4.3 5.1-1.1.1-2.1-.1-2.9-.4.5 2 1.9 3.3 3.9 3.9-1.1.1-2-.1-2.7-.4.6 1.8 2.1 2.7 4.2 3 1 .1 1.8.8 2.2 2.1.5-2.7.5-5.4.5-7.8z"/><path d="M13.5 10.8c2.5-3 6-4.8 9.5-5.5-.6 2.6-2.1 4.3-4.3 5.1 1.1.1 2.1-.1 2.9-.4-.5 2-1.9 3.3-3.9 3.9 1.1.1 2-.1 2.7-.4-.6 1.8-2.1 2.7-4.2 3-1 .1-1.8.8-2.2 2.1-.5-2.7-.5-5.4-.5-7.8z"/></svg></span>
           <span class="dest-text"><b>Conhecendo os Arcanjos</b></span>
           <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></span>
         </a>
