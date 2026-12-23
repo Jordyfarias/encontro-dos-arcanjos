@@ -253,7 +253,7 @@
 
   /* Próximo encontro no início da tela inicial: uma linha
      fina dourada (a cor de destaque do site) logo abaixo da
-     marca, antes da busca — só "Próximo encontro: dia tal,
+     marca — só "Próximo encontro: dia tal,
      segunda-feira", numa linha só; toque abre os Avisos,
      onde ficam horários e local. O dourado escuro mantém o
      branco acima de AA. */
@@ -303,6 +303,26 @@
     .next-meeting{font-size:1.05rem;padding:9px 22px}
   }
 
+  /* Linha do próximo encontro + ícone de busca: o ícone e o
+     botão de fechar a busca só existem no celular (regras no
+     bloco de até 759px); no tablet e no computador a barra de
+     pesquisa continua visível como sempre, e no desktop largo
+     quem busca é o painel do topo. */
+  .next-meeting-row{display:block}
+  .home-search-toggle,.home-search-close{display:none}
+  /* Sem movimento: a caixa de busca do celular abre e fecha
+     direto, sem deslizar */
+  @media(max-width:759px) and (prefers-reduced-motion:reduce){
+    #page-inicio .home-search.open,
+    #page-inicio .home-search.open.closing{animation:none}
+    #page-inicio .home-search-toggle,
+    #page-inicio .home-search-close{transition:none}
+  }
+  /* Celular bem estreito: a linha do próximo encontro quebra
+     em duas linhas em vez de cortar a data ao lado do ícone */
+  @media(max-width:340px){
+    .next-meeting-row .next-meeting{white-space:normal;text-align:center}
+  }
   .home-search{position:relative;margin-top:14px}
   .home-search>svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--sky-600);pointer-events:none}
   .home-search input{width:100%;min-height:58px;border-radius:999px;border:1px solid var(--sky-200);
@@ -447,7 +467,8 @@
      como estava): respiros e alturas enxutos, sem apertar —
      alvos de toque confortáveis e nenhum texto abaixo de 14px.
      Numa tela média (~390×844) cabem na primeira tela, acima
-     da barra inferior, a marca, a busca, o Continuar (quando
+     da barra inferior, a marca, a linha do próximo encontro
+     com o ícone de busca, o Continuar (quando
      há progresso), o botão grande de Ciclos e a grade de
      botões principais (Orações e Terços, Comandos, Banhos e
      Conhecendo os Arcanjos, em duas colunas, só com
@@ -463,10 +484,63 @@
     .brand-hero{gap:9px}
     .brand-hero span{font-size:clamp(1.12rem,5.4vw,1.34rem)}
 
-    /* Busca em pílula um pouco mais baixa */
-    .home-search{margin-top:10px}
-    .home-search>svg{left:18px;width:20px;height:20px}
-    .home-search input{min-height:54px;padding:12px 20px 12px 52px}
+    /* Sem barra de pesquisa fixa no celular: do lado esquerdo
+       da linha dourada do próximo encontro fica só o ícone de busca, no
+       mesmo vidro fosco dourado do sino e do usuário. Tocar
+       nele abre a caixa de pesquisa presa no topo da tela
+       (.home-search.open, logo abaixo), com espaço confortável
+       para digitar e os mesmos resultados de sempre. */
+    .next-meeting-row{display:flex;align-items:center;gap:8px;margin-top:12px}
+    .next-meeting-row .next-meeting{flex:1 1 auto;min-width:0;margin-top:0;
+      padding:8px 10px;font-size:clamp(.66rem,3vw,.95rem)}
+    .home-search-toggle{flex:0 0 44px;width:44px;height:44px;border-radius:50%;
+      display:grid;place-items:center;color:var(--sky-800);cursor:pointer;font:inherit;
+      background:linear-gradient(145deg,rgba(255,250,236,.80),rgba(253,240,205,.50) 55%,rgba(243,227,189,.64));
+      -webkit-backdrop-filter:blur(14px) saturate(1.4);
+              backdrop-filter:blur(14px) saturate(1.4);
+      border:1px solid rgba(255,255,255,.92);
+      box-shadow:0 10px 24px rgba(110,74,14,.18),inset 0 1px 0 rgba(255,255,255,.95),
+        inset 0 -8px 14px rgba(243,227,189,.4),0 0 0 1px rgba(150,105,15,.30);
+      transition:transform .2s ease,box-shadow .2s ease}
+    .home-search-toggle:active{transform:scale(.94)}
+    .home-search-toggle svg{width:22px;height:22px;stroke-width:2.05}
+    /* Caixa de pesquisa aberta: faixa no topo da tela, acima
+       do conteúdo e da barra inferior, com abertura rápida
+       (desce e clareia em ~0,22s) e fechamento curto. O X à
+       direita fecha e volta; Esc e tocar fora também fecham
+       (script da busca). Os resultados descem logo abaixo da
+       faixa, rolando por dentro se forem muitos. */
+    .home-search{display:none}
+    .home-search.open{position:fixed;top:0;left:0;right:0;z-index:70;
+      display:flex;align-items:center;gap:10px;margin-top:0;
+      padding:calc(10px + env(safe-area-inset-top,0px)) 14px 12px;
+      background:linear-gradient(180deg,rgba(255,253,247,.97),rgba(244,249,253,.94));
+      -webkit-backdrop-filter:blur(16px) saturate(1.3);
+              backdrop-filter:blur(16px) saturate(1.3);
+      border-bottom:1px solid rgba(150,105,15,.28);
+      border-radius:0 0 24px 24px;
+      box-shadow:0 18px 40px rgba(34,78,110,.28);
+      animation:homeSearchIn .22s cubic-bezier(.22,.8,.3,1)}
+    .home-search.open.closing{animation:homeSearchOut .16s ease forwards}
+    @keyframes homeSearchIn{from{opacity:0;transform:translateY(-14px)}
+      to{opacity:1;transform:none}}
+    @keyframes homeSearchOut{to{opacity:0;transform:translateY(-10px)}}
+    .home-search>svg{left:32px;top:calc(env(safe-area-inset-top,0px) + 38px);
+      width:20px;height:20px}
+    .home-search input{flex:1 1 auto;min-width:0;min-height:56px;
+      padding:12px 18px 12px 50px}
+    .home-search-close{flex:0 0 44px;width:44px;height:44px;border-radius:50%;
+      display:grid;place-items:center;color:var(--sky-800);cursor:pointer;font:inherit;
+      background:linear-gradient(145deg,rgba(255,250,236,.80),rgba(253,240,205,.50) 55%,rgba(243,227,189,.64));
+      border:1px solid rgba(255,255,255,.92);
+      box-shadow:0 10px 24px rgba(110,74,14,.18),inset 0 1px 0 rgba(255,255,255,.95),
+        inset 0 -8px 14px rgba(243,227,189,.4),0 0 0 1px rgba(150,105,15,.30);
+      transition:transform .2s ease}
+    .home-search-close:active{transform:scale(.94)}
+    .home-search-close svg{width:20px;height:20px;stroke-width:2.1}
+    .home-search .home-results{left:14px;right:14px;top:calc(100% + 8px);
+      max-height:min(62dvh,520px);overflow-y:auto;overscroll-behavior:contain;
+      border-radius:var(--r-md)}
     .home-result{min-height:56px;padding:8px 16px}
 
     /* Rótulos de seção: respiro menor, letra no mínimo de 14px */
@@ -4639,7 +4713,9 @@
 <!-- ============================================================
      PÁGINA: TELA INICIAL moderna (Material Design 3)
      Ordem: marca da Casa dos Arcanjos, linha fina dourada do
-     próximo encontro, busca discreta, cards dos ciclos em
+     próximo encontro (no celular, com o ícone de busca do lado
+     esquerdo abrindo a caixa no topo; nos demais tamanhos, a
+     barra de busca em pílula), cards dos ciclos em
      andamento sem título (sem ciclo em andamento, não
      aparecem), botão grande de Ciclos e os
      demais botões em "Toque para abrir" (sem repetir Ciclos).
@@ -4666,7 +4742,13 @@
          anunciar um encontro novo, atualize o texto e o
          datetime aqui, no rodapé (.visit-next) e no cartão de
          Avisos (#aviso-proximo-encontro). -->
-    <a class="next-meeting" href="#/avisos" aria-label="Próximo encontro: segunda-feira, 1º de março, abertura às 18h, início às 19h15, na Casa dos Arcanjos. Toque para ver os avisos."><span>Próximo encontro: <time datetime="2027-03-01">segunda-feira, 1º de março</time></span></a>
+    <div class="next-meeting-row">
+      <!-- Ícone de busca só no celular, do lado esquerdo da
+           linha do próximo encontro: abre a caixa de pesquisa
+           no topo da tela (a barra fixa some no celular) -->
+      <button class="home-search-toggle" id="home-search-toggle" type="button" aria-label="Buscar oração ou arcanjo" aria-expanded="false" aria-controls="home-search-form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg></button>
+      <a class="next-meeting" href="#/avisos" aria-label="Próximo encontro: segunda-feira, 1º de março, abertura às 18h, início às 19h15, na Casa dos Arcanjos. Toque para ver os avisos."><span>Próximo encontro: <time datetime="2027-03-01">segunda-feira, 1º de março</time></span></a>
+    </div>
     <script>
     /* Expiração do aviso do próximo encontro, ainda durante a
        leitura da página (antes de ela ser desenhada): se hoje,
@@ -4704,9 +4786,14 @@
     })();
     </script>
 
+    <!-- Busca da tela inicial: no tablet e no computador é a
+         barra em pílula de sempre; no celular ela só aparece
+         aberta no topo da tela, pelo ícone ao lado da linha do
+         próximo encontro, com o X para fechar e voltar -->
     <form class="home-search" id="home-search-form" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg>
       <input id="home-search" type="search" placeholder="Buscar oração ou arcanjo…" aria-label="Buscar oração ou arcanjo" autocomplete="off" enterkeyhint="search" />
+      <button class="home-search-close" id="home-search-close" type="button" aria-label="Fechar busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="home-results" id="home-results" hidden></div>
     </form>
 
@@ -4718,7 +4805,7 @@
 
     <!-- Card compacto de Ciclos (céu com sol dourado), logo após
          os cards dos ciclos em andamento (sem ciclo em
-         andamento, vem logo após a busca) -->
+         andamento, vem logo após a linha do próximo encontro) -->
     <nav aria-label="Ciclos Divinos">
       <a class="dest-feature" href="#/ciclos">
         <img data-img="708d8a6e47" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="1800" height="600" decoding="async" />
@@ -9802,6 +9889,81 @@
   var homeResults = document.getElementById("home-results");
   var homeForm = document.getElementById("home-search-form");
   if (homeSearch && homeResults && homeForm) {
+    /* Celular: sem barra fixa — o ícone de busca do lado
+       esquerdo da linha do próximo encontro abre esta mesma
+       caixa presa no topo da tela (animação rápida no CSS) e
+       o X, o Esc ou tocar fora fecham e voltam. A busca e os
+       resultados são os mesmos da barra; no tablet e no
+       computador nada muda (ícone e X nem aparecem). */
+    var searchToggle = document.getElementById("home-search-toggle");
+    var searchClose = document.getElementById("home-search-close");
+    var searchTimer = null;
+    function searchIsMobile(){
+      return window.matchMedia("(max-width: 759px)").matches;
+    }
+    function openHomeSearch(){
+      if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; }
+      homeForm.classList.remove("closing");
+      homeForm.classList.add("open");
+      if (searchToggle) searchToggle.setAttribute("aria-expanded", "true");
+      /* Reabrir com texto guardado mostra os resultados de novo */
+      if (homeSearch.value.trim().length >= 2) {
+        homeSearch.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      try { homeSearch.focus({ preventScroll: true }); }
+      catch (e) { homeSearch.focus(); }
+    }
+    function closeHomeSearch(returnFocus){
+      if (!homeForm.classList.contains("open")) return;
+      homeResults.hidden = true;
+      if (searchToggle) searchToggle.setAttribute("aria-expanded", "false");
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced || !searchIsMobile()) {
+        if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; }
+        homeForm.classList.remove("open", "closing");
+      } else if (!homeForm.classList.contains("closing")) {
+        homeForm.classList.add("closing");
+        searchTimer = setTimeout(function(){
+          searchTimer = null;
+          homeForm.classList.remove("open", "closing");
+        }, 170);
+      }
+      if (returnFocus && searchToggle) {
+        try { searchToggle.focus({ preventScroll: true }); }
+        catch (e) { searchToggle.focus(); }
+      }
+    }
+    if (searchToggle) {
+      searchToggle.addEventListener("click", function(){
+        if (homeForm.classList.contains("open")
+            && !homeForm.classList.contains("closing")) {
+          closeHomeSearch(true);
+        } else {
+          openHomeSearch();
+        }
+      });
+    }
+    if (searchClose) {
+      searchClose.addEventListener("click", function(){
+        closeHomeSearch(true);
+      });
+    }
+    document.addEventListener("keydown", function(ev){
+      if ((ev.key === "Escape" || ev.key === "Esc")
+          && homeForm.classList.contains("open")) {
+        closeHomeSearch(true);
+      }
+    });
+    /* Trocar de tela ou alargar a janela fecha a caixa do
+       celular (a barra volta a ser a de sempre fora dele) */
+    window.addEventListener("hashchange", function(){
+      closeHomeSearch(false);
+    });
+    window.addEventListener("resize", function(){
+      if (!searchIsMobile() && homeForm.classList.contains("open")) {
+        closeHomeSearch(false);
+      }
+    });
     homeSearch.addEventListener("input", function(){
       var q = normHome(homeSearch.value.trim());
       if (q.length < 2) { homeResults.hidden = true; homeResults.innerHTML = ""; return; }
@@ -9834,11 +9996,15 @@
     homeResults.addEventListener("click", function(){
       homeResults.hidden = true;
       homeSearch.value = "";
+      homeSearch.blur();
+      closeHomeSearch(false);
     });
     homeForm.addEventListener("submit", function(ev){
       ev.preventDefault();
       var q = homeSearch.value.trim();
       homeResults.hidden = true;
+      homeSearch.blur();
+      closeHomeSearch(false);
       window.location.hash = "#/oracoes";
       if (prayerSearch) {
         prayerSearch.value = q;
@@ -9846,7 +10012,11 @@
       }
     });
     document.addEventListener("click", function(ev){
-      if (!homeForm.contains(ev.target)) homeResults.hidden = true;
+      if (homeForm.contains(ev.target)) return;
+      if (searchToggle && searchToggle.contains(ev.target)) return;
+      homeResults.hidden = true;
+      /* No celular, tocar fora da caixa do topo fecha a busca */
+      if (searchIsMobile()) closeHomeSearch(false);
     });
   }
 
