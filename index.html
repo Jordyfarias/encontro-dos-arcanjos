@@ -1195,24 +1195,24 @@
   #page-ciclos .sec-head{margin:16px auto 16px}
   #page-ciclos h2{font-size:clamp(2rem,8vw,2.7rem)}
   #page-ciclos .sec-head p{margin-top:6px}
-  .como-fazer-btn{display:flex;align-items:center;gap:14px;width:100%;max-width:540px;
-    min-height:66px;margin:0 auto;padding:12px 20px;border-radius:999px;cursor:pointer;text-align:left;
+  .como-fazer-btn{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;
+    min-height:40px;margin:0 auto;padding:5px 14px 5px 6px;border-radius:999px;cursor:pointer;text-align:left;
     font-family:var(--sans);color:var(--sky-800);
     background:linear-gradient(160deg,rgba(255,255,255,.97),#fdf6e3);
     border:1.5px solid var(--gold-bright);
     box-shadow:var(--shadow-soft);transition:transform .2s ease,box-shadow .2s ease}
   .como-fazer-btn:active{transform:scale(.985)}
   @media(hover:hover){.como-fazer-btn:hover{box-shadow:var(--shadow-strong)}}
-  .como-fazer-btn .cf-icon{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  .como-fazer-btn .cf-icon{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;
     background:radial-gradient(circle at 35% 30%,var(--gold-cta),var(--gold) 55%,var(--gold-deep));
-    box-shadow:0 8px 18px rgba(185,138,47,.4)}
-  .como-fazer-btn .cf-icon svg{width:21px;height:21px}
-  .como-fazer-btn .cf-text{flex:1;min-width:0}
-  .como-fazer-btn .cf-text b{display:block;font-family:var(--serif);font-size:1.45rem;font-weight:600;line-height:1.15;color:#1d3d57}
-  .como-fazer-btn .cf-text span{display:block;font-size:.97rem;line-height:1.35;color:var(--ink-soft)}
-  .como-fazer-btn .cf-chev{flex:0 0 22px;width:22px;height:22px;color:var(--gold);transition:transform .3s ease}
+    box-shadow:0 4px 10px rgba(185,138,47,.35)}
+  .como-fazer-btn .cf-icon svg{width:15px;height:15px}
+  .como-fazer-btn .cf-text{display:flex;align-items:baseline;gap:7px;min-width:0;white-space:nowrap}
+  .como-fazer-btn .cf-text b{font-family:var(--serif);font-size:1.08rem;font-weight:600;line-height:1.15;color:#1d3d57}
+  .como-fazer-btn .cf-text span{font-size:.85rem;line-height:1.2;color:var(--ink-soft)}
+  .como-fazer-btn .cf-chev{flex:0 0 16px;width:16px;height:16px;color:var(--gold);transition:transform .3s ease}
   .como-fazer-btn[aria-expanded="true"] .cf-chev{transform:rotate(180deg)}
-  .como-fazer-detalhes{margin-top:20px}
+  .como-fazer-detalhes{margin-top:12px}
   .como-fazer-detalhes[hidden]{display:none}
   .como-fazer-detalhes .yt-intro{margin-bottom:20px}
   /* Ciclos — "Como fazer": uma única bolha amarela grande,
@@ -1591,7 +1591,7 @@
      progresso logo abaixo e respiros enxutos — fácil de ver e
      tocar, sem ocupar tanto espaço. Nenhum texto abaixo de 14px
      e o botão de continuar segue com alvo confortável (50px). */
-  .continue-box{margin-top:16px;display:grid;gap:10px}
+  .continue-box{margin-top:14px;display:grid;gap:10px}
   .continue-box[hidden]{display:none}
   .continue-card{position:relative;
     background:color-mix(in srgb,var(--c1,#f3d98b) 16%,#fff);
@@ -1739,19 +1739,17 @@
   .segundo-actions .yt-btn{border:0;cursor:pointer;font-family:var(--sans);width:100%}
   .segundo-actions .yt-btn[hidden]{display:none}
   .segundo-actions .yt-btn:disabled{opacity:.65;cursor:default}
-  /* Fim da tela do ciclo: reiniciar os 21 dias em botão de
-     verdade (perdeu um dia, recomeça do dia 1) e, temporário,
-     o botão de testar a animação de conclusão — tracejado
-     para se saber que é de teste e sai depois. */
-  .reset-zone{margin-top:20px;display:grid;gap:12px;justify-items:center;text-align:center}
-  .reset-hint{max-width:26rem;font-size:.98rem;line-height:1.45;color:var(--ink-soft)}
-  .reset-zone .yt-btn{width:100%;max-width:28rem;font-family:var(--sans);cursor:pointer}
-  /* Botão temporário de teste DENTRO do card do Segundo
-     Comando, largura do card, tracejado para se saber que é
-     de teste e sai depois */
-  #segundo-card .reset-test-btn{order:5;width:100%;margin-top:14px;
-    border:1.5px dashed var(--c2,#855c12);cursor:pointer;
-    font-family:var(--sans)}
+  /* Fim da tela do ciclo: reiniciar os 21 dias (perdeu um dia,
+     recomeça do dia 1) em botão bem compacto, amarelo bem
+     clarinho só para aparecer mais fácil. */
+  .reset-zone{margin-top:16px;display:grid;gap:8px;justify-items:center;text-align:center}
+  .reset-hint{max-width:26rem;font-size:.92rem;line-height:1.4;color:var(--ink-soft)}
+  .reset-zone #btn-reset{width:auto;min-height:38px;padding:7px 16px;gap:7px;
+    font-family:var(--sans);font-size:.9rem;font-weight:600;cursor:pointer;
+    color:#6b5410;background:linear-gradient(160deg,#fffbe8,#fff3b8);
+    border:1px solid #e8c95a;box-shadow:0 4px 12px rgba(185,138,47,.18)}
+  .reset-zone #btn-reset svg{flex:0 0 16px;width:16px;height:16px}
+  @media(hover:hover){.reset-zone #btn-reset:hover{background:linear-gradient(160deg,#fff8d6,#ffeda3)}}
   .reset-zone .confirm-box{width:100%;max-width:28rem;margin-top:0}
   .confirm-box{margin-top:12px;background:#fff8e6;border:1px solid var(--gold-soft);border-radius:var(--r-sm);
     padding:20px;text-align:center}
@@ -1773,20 +1771,21 @@
   /* O cabeçalho já anuncia o Segundo Comando: a faixa da seção
      não repete o mesmo título */
   .player-shell.primeiro-concluido>.segundo-head{display:none}
-  /* Concluído, a zona do reiniciar comum fica vazia (o botão de
-     teste mora no card): some de vez, sem ocupar linha na grade.
-     Para voltar atrás depois da conclusão, fica só o botão bem
-     discreto no fim do card do Segundo Comando. */
+  /* Concluído, a zona do reiniciar comum fica vazia: some de
+     vez, sem ocupar linha na grade. Para voltar atrás depois
+     da conclusão, fica só o botão compacto no fim do card do
+     Segundo Comando. */
   .player-shell.primeiro-concluido>.reset-zone{display:none}
   /* order:6 — no celular o card é flexível com ordens 1–5, e
      sem ordem o botão cairia no topo do card */
-  .reset-concluido-zone{order:6;margin-top:16px;text-align:center}
+  .reset-concluido-zone{order:6;margin-top:12px;text-align:center}
   .reset-concluido-zone[hidden]{display:none}
-  .btn-reset-concluido{min-height:40px;padding:8px 12px;border:0;
-    background:none;cursor:pointer;font-family:var(--sans);
-    font-size:.85rem;font-weight:500;color:var(--ink-soft);
-    opacity:.72;text-decoration:underline;text-underline-offset:3px}
-  .btn-reset-concluido:hover,.btn-reset-concluido:focus-visible{opacity:1}
+  .btn-reset-concluido{min-height:36px;padding:6px 14px;cursor:pointer;
+    font-family:var(--sans);font-size:.85rem;font-weight:600;color:#6b5410;
+    background:linear-gradient(160deg,#fffbe8,#fff3b8);
+    border:1px solid #e8c95a;border-radius:999px;
+    box-shadow:0 4px 12px rgba(185,138,47,.18)}
+  @media(hover:hover){.btn-reset-concluido:hover{background:linear-gradient(160deg,#fff8d6,#ffeda3)}}
   .reset-concluido-zone .confirm-box{margin-top:10px;text-align:center}
   @media(max-width:759px){
     /* Todas as áreas visíveis declaradas: área nomeada fora do
@@ -2911,7 +2910,6 @@
     /* Arcanjos e Ciclos: grades mais largas, mesmos cards */
     .card{padding:28px 26px 26px}
     .cycle-card{padding:26px}
-    .como-fazer-btn{max-width:620px}
     .panel{max-width:880px;margin-inline:auto}
     .yt-intro{max-width:880px;margin-inline:auto}
     #page-oracoes .yt-intro{max-width:none}
@@ -3097,7 +3095,6 @@
     .cycle-top .seal-small{width:76px;height:76px;flex-basis:76px}
     .continue-box{grid-template-columns:1fr 1fr;gap:14px}
     .continue-box .continue-card{height:100%}
-    .como-fazer-btn{min-height:72px}
     .panel,.yt-intro{max-width:920px}
     .rules{gap:16px}
 
@@ -3281,7 +3278,6 @@
     .cycle-top .seal-small{width:64px;height:64px;flex-basis:64px}
     .cycle-top h4{font-size:1.5rem}
     .cycle-card>p{margin-top:11px}
-    .como-fazer-btn{min-height:64px;padding:12px 18px}
     .continue-box{gap:12px}
     .panel{padding:26px 30px}
     .yt-intro{padding:24px 28px}
@@ -3391,14 +3387,14 @@
     .player-shell>.player-card .day-order-hint{grid-area:hint}
     #segundo-card{display:grid;align-items:start;
       grid-template-columns:minmax(0,1fr) 384px;
-      grid-template-areas:"actions days" "status days" "progress days" "hint hint" "test test";
+      grid-template-areas:"actions days" "status days" "progress days" "hint hint" "reset reset";
       column-gap:22px}
     #segundo-card .segundo-actions{grid-area:actions}
     #segundo-card .segundo-grid{grid-area:days;margin-top:0;margin-inline:0}
     #segundo-card .segundo-status{grid-area:status;text-align:left}
     #segundo-card #segundo-progressbar{grid-area:progress}
     #segundo-card .day-order-hint{grid-area:hint}
-    #segundo-card .reset-test-btn{grid-area:test}
+    #segundo-card .reset-concluido-zone{grid-area:reset}
   }
   @media(min-width:1280px){
     .dest-card{min-height:132px}
@@ -4100,8 +4096,8 @@
       color:var(--ink-soft)}
     /* O "Como fazer" dos Ciclos continua acessível, enxuto,
        logo abaixo da mensagem */
-    #page-ciclos .como-fazer-btn{max-width:520px;margin:18px auto 0}
-    #page-ciclos .como-fazer-detalhes{max-width:520px;margin:12px auto 0}
+    #page-ciclos .como-fazer-btn{margin:14px auto 0}
+    #page-ciclos .como-fazer-detalhes{max-width:520px;margin:10px auto 0}
 
     /* Arcanjos compacto: começo curto (pergunta e filtros
        bem menores) e cards menores, para caberem vários na
@@ -5817,7 +5813,6 @@
       <div class="sec-head">
         <h2 tabindex="-1">Ciclos Divinos</h2>
       </div>
-      <div class="continue-box" id="continue-box" hidden></div>
     <!-- Desktop: centro vazio pedindo a seleção na coluna
          esquerda (no celular, esta mensagem não aparece e a
          grade de ciclos segue como sempre) -->
@@ -5826,7 +5821,6 @@
         <h3>Selecione um ciclo na coluna à esquerda</h3>
         <p>Os ciclos que você já começou ficam no topo da coluna, em “Continuar”. Escolha uma força e o vídeo abre aqui no centro.</p>
       </div>
-
       <button class="como-fazer-btn" id="como-fazer-btn" type="button" aria-expanded="false" aria-controls="como-fazer-detalhes">
         <span class="cf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></span>
         <span class="cf-text"><b>Como fazer</b><span>21 dias e 7 dias</span></span>
@@ -5840,6 +5834,8 @@
           <p>Fazer por <strong>7 dias os 21 vídeos</strong>: assistir aos <strong>21 vídeos seguidos, uma vez por dia, durante 7 dias</strong>. Os 7 dias também liberam <strong>em ordem</strong>, um de cada vez.</p>
         </div>
       </div>
+      <div class="continue-box" id="continue-box" hidden></div>
+
     </div>
 
     <section aria-label="Escolha a força do seu ciclo">
@@ -6088,13 +6084,7 @@
         <div class="progress-track" role="progressbar" id="segundo-progressbar" aria-label="Progresso do Segundo Comando" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
           <div class="progress-fill" id="segundo-progress-fill"></div>
         </div>
-        <!-- Temporário: testar a animação de conclusão direto,
-             dentro do card — retirar depois dos testes. -->
-        <button class="yt-btn ghost reset-test-btn" id="btn-testar-animacao" type="button">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>
-          Testar a animação de conclusão (só para teste)
-        </button>
-        <!-- Bem discreto, só depois da conclusão: voltar atrás e
+        <!-- Compacto, só depois da conclusão: voltar atrás e
              reiniciar os 21 dias do dia 1, com confirmação. -->
         <div class="reset-concluido-zone" id="reset-concluido-zone" hidden>
           <button class="btn-reset-concluido" id="btn-reset-concluido" type="button">Reiniciar os 21 dias</button>
@@ -6109,8 +6099,7 @@
       </div>
 
       <!-- Fim da tela do ciclo: reiniciar os 21 dias (quem perde
-           um dia recomeça do dia 1). O botão temporário de testar
-           a animação fica dentro do card do Segundo Comando. -->
+           um dia recomeça do dia 1), botão compacto amarelo claro. -->
       <div class="reset-zone" id="reset-zone">
         <p class="reset-hint" id="reset-hint">Perdeu um dia? O ciclo de 21 dias recomeça do dia 1.</p>
         <button class="yt-btn ghost" id="btn-reset" type="button">
@@ -8585,7 +8574,7 @@
    "btn-back-ciclo","segundo-card","segundo-grid","segundo-status",
    "segundo-progressbar","segundo-progress-fill","btn-segundo-start","btn-segundo-label",
    "btn-segundo-restart","btn-segundo-restart-label","btn-segundo-youtube",
-   "primeiro-card","reset-zone","reset-hint","btn-testar-animacao",
+   "primeiro-card","reset-zone","reset-hint",
    "btn-reset","reset-confirm",
    "reset-confirm-text","btn-reset-yes","btn-reset-no",
    "reset-concluido-zone","btn-reset-concluido",
@@ -8905,25 +8894,17 @@
   var veuNota = document.getElementById("veu-nota");
   var veuNotaPadrao = veuNota ? veuNota.textContent : "";
   var veuAberto = false;
-  var veuTeste = false; /* botão temporário: só mostra a animação */
   var veuCycle = null;
   var veuFocoTimer = null;
   var veuFechaTimer = null;
 
-  /* teste=true: botão temporário no fim da tela do ciclo, para
-     ver a animação direto — não marca dia nenhum, não conclui
-     o ciclo e fechar volta para a mesma tela. */
-  function mostrarVeuConclusao(cycle, teste){
+  function mostrarVeuConclusao(cycle){
     if (!veu || !cycle) return;
     veuCycle = cycle;
-    veuTeste = !!teste;
-    veuFecharBtn.textContent = veuTeste
-      ? "Fechar o teste" : "Continuar para o Segundo Comando";
-    if (veuFecharX) veuFecharX.setAttribute("aria-label", veuTeste
-      ? "Fechar o teste" : "Continuar para o Segundo Comando");
-    if (veuNota) veuNota.textContent = veuTeste
-      ? "Isto é só um teste da animação — nenhum dia foi marcado e o seu progresso não muda."
-      : veuNotaPadrao;
+    veuFecharBtn.textContent = "Continuar para o Segundo Comando";
+    if (veuFecharX) veuFecharX.setAttribute("aria-label",
+      "Continuar para o Segundo Comando");
+    if (veuNota) veuNota.textContent = veuNotaPadrao;
     /* Cor da força: as mesmas variáveis do card dela */
     ["--c1","--c2","--glow","--shadow"].forEach(function(v){
       var value = cycle.card.style.getPropertyValue(v);
@@ -8996,14 +8977,6 @@
     paintPlayer();
     paintList();
     if (window.__edaRail) window.__edaRail();
-    if (veuTeste) {
-      /* Teste da animação: nada mudou — volta o foco para o
-         botão de teste, na mesma tela do ciclo */
-      veuTeste = false;
-      var btnTeste = document.getElementById("btn-testar-animacao");
-      if (btnTeste && !btnTeste.hidden) btnTeste.focus({ preventScroll: true });
-      return;
-    }
     if (irParaSegundo && currentCycle === veuCycle
         && document.getElementById("page-ciclo").classList.contains("active")) {
       var destino = el["segundo-card"];
@@ -9420,10 +9393,9 @@
     }
     /* Primeiro Comando concluído: some status, progresso, botão
        de continuar, grade dos 21 dias e o reiniciar comum; o
-       palco passa a ser o do Segundo Comando. O botão temporário
-       de testar a animação e o reiniciar bem discreto (para
-       voltar atrás depois da conclusão) ficam dentro do card
-       do Segundo Comando. */
+       palco passa a ser o do Segundo Comando. O reiniciar
+       compacto (para voltar atrás depois da conclusão) fica
+       dentro do card do Segundo Comando. */
     el["player-shell"].classList.toggle("primeiro-concluido", concluido);
     el["player-status"].hidden = concluido;
     el["player-progressbar"].hidden = concluido;
@@ -9764,13 +9736,6 @@
     paintList();
     el["btn-reset"].focus({ preventScroll: true });
   });
-  /* TEMPORÁRIO (retirar depois dos testes): mostra a animação
-     de conclusão direto, na cor desta força, sem completar o
-     ciclo nem mexer no progresso. */
-  el["btn-testar-animacao"].addEventListener("click", function(){
-    if (currentCycle) mostrarVeuConclusao(currentCycle, true);
-  });
-
   /* ============================================================
      TELA INICIAL moderna
      - "Continuar": só os ciclos em andamento, direto do
