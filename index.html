@@ -2602,15 +2602,11 @@
      ver a busca, os filtros, os recentes e o começo da lista
      sem rolar. */
   #page-oracoes .page-head{padding-top:10px;padding-bottom:2px}
-  #page-oracoes .page-head-top{display:grid;grid-template-columns:1fr auto 1fr;
-    align-items:center;gap:8px}
-  #page-oracoes .page-head-top .back{justify-self:start}
-  #page-oracoes .page-head-top .bell-btn{justify-self:end}
-  #page-oracoes .oracoes-title{margin:0;text-align:center;white-space:nowrap;
-    font-size:clamp(1.28rem,5.6vw,1.85rem);line-height:1.1}
-  @media(max-width:759px){
-    #page-oracoes .page-head-top{grid-template-columns:auto minmax(0,1fr) auto}
-  }
+  /* Sem título no topo (opção A, 2026-12-24): a aba Orações/
+     Terços e a barra inferior já dizem onde a pessoa está;
+     voltar fica à esquerda e sino/perfil à direita, com respiro */
+  #page-oracoes .page-head-top{display:flex;align-items:center;
+    justify-content:space-between;gap:12px}
   #page-oracoes section{max-width:760px;margin:0 auto}
 
   /* ---------- Orações e Terços: abas no topo ----------
@@ -2776,15 +2772,9 @@
   .pchip[aria-pressed="true"] svg{fill:#fff}
   .pchip .chip-count{font-size:.875rem;font-weight:600;background:var(--sky-100);color:var(--sky-800);
     border-radius:999px;padding:1px 8px;line-height:1.5}
-  /* Chip de uma força: fundo claro e letra forte na cor da vela dela;
-     selecionado, preenche com a cor forte (chips gerais seguem dourados) */
-  .pchip[data-arch]{border-color:color-mix(in srgb,var(--c2) 45%,#fff);
-    background:color-mix(in srgb,var(--c1) 48%,#fff);
-    color:color-mix(in srgb,var(--c2) 82%,#142c40)}
   .pchip[aria-pressed="true"]{background:linear-gradient(135deg,var(--c2,var(--gold-cta)),color-mix(in srgb,var(--c2,var(--gold-deep)) 72%,#142c40));
     border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(110,74,14,.4),inset 0 0 0 1.5px rgba(255,255,255,.35)}
   .pchip[aria-pressed="true"] .chip-count{background:rgba(255,255,255,.28);color:#fff}
-  .chip-sep{flex:0 0 auto;width:1px;align-self:stretch;margin:6px 2px;background:var(--sky-300);opacity:.7}
 
   /* Recentes (tela Orações e Terços): fileira horizontal de
      cards baixos e enxutos — ícone à esquerda e título +
@@ -2812,7 +2802,6 @@
   .recent-card .pb-sub{font-size:.875rem;line-height:1.3;color:var(--ink-soft);
     display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 
-  .prayer-count{margin:10px 2px 0;font-size:.97rem;font-weight:600;color:var(--ink-soft)}
   .lib-head{margin:12px 2px 8px}
   .lib-head h3{font-family:var(--serif);font-size:1.45rem;font-weight:600;color:#1d3d57;line-height:1.15}
   .prayer-group[hidden]{display:none}
@@ -3357,11 +3346,10 @@
     /* Orações e Comandos: biblioteca larga, abas centradas,
        chips centrados sem fileiras tortas e hover nas linhas */
     #page-oracoes section{max-width:100%}
-    #page-oracoes .oracoes-title{font-size:2rem}
     .ot-tabs{max-width:660px;margin:16px auto 0}
     .prayer-toolbar{top:92px;padding:12px 4px 10px}
     .chip-scroll{justify-content:center;gap:8px;padding-top:10px}
-    .prayer-count,.lib-head{text-align:left}
+    .lib-head{text-align:left}
     .prayer-list{gap:14px}
     .prayer-row{transition:transform .18s ease,box-shadow .18s ease,
       border-color .18s ease}
@@ -3543,7 +3531,6 @@
     /* Orações e Terços / Comandos: abas e chips compactos,
        linhas mais baixas, barra de busca colada sob o painel
        fino (top acompanha a nova altura da barra superior) */
-    #page-oracoes .oracoes-title{font-size:1.85rem}
     .ot-tabs{max-width:600px;margin-top:12px}
     .ot-tab{min-height:48px;font-size:1rem}
     .ot-tab svg{width:20px;height:20px}
@@ -4563,12 +4550,11 @@
     /* O sino dentro do par volta ao fluxo (a regra antiga o
        prendia sozinho no canto, por cima do usuário) */
     .appbar .top-actions .bell-btn{position:relative;right:auto;top:auto}
-    /* Páginas internas com título na faixa (Orações e Avisos):
-       o par encosta à direita e o título encolhe um pouco
-       para caber inteiro entre voltar e os dois ícones */
-    #page-oracoes .page-head-top .top-actions,
+    /* Avisos: o par sino + usuário encosta à direita e o
+       título encolhe um pouco para caber inteiro entre
+       voltar e os dois ícones (Orações não tem mais título
+       no topo: voltar e o par ficam nas pontas) */
     #page-avisos .page-head-top .top-actions{justify-self:end}
-    #page-oracoes .oracoes-title{font-size:clamp(1.05rem,4.8vw,1.45rem)}
     #page-avisos .avisos-title{font-size:clamp(1rem,4.6vw,1.35rem)}
   }
   @media(max-width:759px){
@@ -5518,6 +5504,51 @@
      dentro do chip (e continua sumindo quando é zero) */
   .pchip .chip-count,.pchip[aria-pressed="true"] .chip-count{
     background:none;border-radius:0;padding:0;color:inherit;opacity:.72}
+
+  /* ---------- Orações calmas no celular (opção A, 2026-12-24) ----------
+     Pacote aprovado para tirar o excesso de elementos da tela:
+     título do topo retirado (voltar/sino/perfil com respiro),
+     filtros só Todas/Favoritas, sem a linha de contagem
+     ("31 orações"/"6 terços") nem o cabeçalho repetido dos
+     Terços, abas mais baixas e linhas mais calmas. Só abaixo
+     de 960px: o desktop fica exatamente como estava. */
+  @media(max-width:959px){
+    /* Abas Orações/Terços mais baixas, toque ainda de 48px */
+    #page-oracoes .ot-tabs{margin-top:8px;padding:4px}
+    #page-oracoes .ot-tab{min-height:48px;padding:7px 10px;gap:7px;
+      font-size:1.18rem}
+    #page-oracoes .ot-tab svg{width:20px;height:20px}
+    /* Só Todas/Favoritas: a fileira não rola nem esmaece na borda */
+    #page-oracoes .chip-scroll{overflow:visible;padding-top:8px;
+      -webkit-mask-image:none;mask-image:none}
+    /* Sem a linha de contagem, o cabeçalho da seção respira direto */
+    #page-oracoes .lib-head{margin:14px 2px 8px}
+    #ot-tercos .prayer-list{margin-top:14px}
+    /* Subtítulo inteiro, sem reticências: quebra para a linha
+       de baixo em vez de cortar */
+    #page-oracoes .prayer-btn .pb-sub{white-space:normal;
+      overflow:visible;text-overflow:clip}
+    #page-oracoes .recent-card .pb-sub{display:block;overflow:visible}
+    /* Ícone num padrão só: emblema oficial quando a força tem
+       medalha; nas demais, cruz (ou terço) dourada suave, sem
+       o círculo colorido de cada linha. A cor da vela fica só
+       nas orações por arcanjo, como anel ao redor do emblema */
+    #page-oracoes .prayer-ico:has(>svg){color:var(--gold);
+      background:linear-gradient(145deg,#fdf3d7,#f3dfae);
+      box-shadow:inset 0 0 0 1px rgba(190,148,52,.38),
+        0 3px 8px rgba(138,90,20,.12)}
+    #page-oracoes .prayer-ico:has(>img){background:#fff;
+      box-shadow:0 3px 8px rgba(61,124,168,.14),
+        inset 0 0 0 1px rgba(169,207,233,.55)}
+    #page-oracoes .prayer-group[data-group="arcanjos"] .prayer-ico:has(>img){
+      box-shadow:0 3px 8px rgba(61,124,168,.14),
+        0 0 0 2px color-mix(in srgb,var(--c2) 55%,#fff)}
+    /* Estrela discreta enquanto não é favorita (a área de toque
+       continua a mesma); favoritada, dourada cheia como sempre */
+    #page-oracoes .fav-btn{color:#a8bccb}
+    #page-oracoes .fav-btn svg{width:21px;height:21px}
+    #page-oracoes .fav-btn[aria-pressed="true"]{color:var(--gold)}
+  }
 </style>
 </head>
 <body>
@@ -5942,13 +5973,12 @@
 <div class="page" id="page-oracoes">
   <main class="wrap">
     <div class="page-head">
-      <!-- Topo compacto: sem a marca da Casa dos Arcanjos e sem
-           explicações nesta tela — voltar à esquerda, título
-           enxuto no centro e sino de Avisos à direita, na mesma
-           faixa, para a busca e a lista aparecerem logo. -->
+      <!-- Topo compacto e sem título (opção A): voltar à
+           esquerda e sino/perfil à direita, com respiro — a aba
+           Orações/Terços logo abaixo e a barra inferior já
+           dizem onde a pessoa está. -->
       <div class="page-head-top">
         <a class="back" href="#/inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg> Início</a>
-        <h2 class="oracoes-title" tabindex="-1">Orações e Terços</h2>
         <span class="top-actions"><a class="bell-btn" href="#/avisos" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" hidden aria-hidden="true"></span></a><a class="user-btn" href="#/conta" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></a></span>
       </div>
     </div>
@@ -5963,7 +5993,7 @@
     </div>
 
     <section>
-      <!-- Abas grandes logo abaixo do título: Orações | Terços,
+      <!-- Abas logo abaixo do topo: Orações | Terços,
            trocando a lista na mesma tela. -->
       <div class="ot-tabs" id="ot-tabs" role="tablist" aria-label="Orações ou Terços">
         <button type="button" class="ot-tab" id="ot-tab-oracoes" role="tab" aria-selected="true" aria-controls="ot-oracoes">
@@ -5974,11 +6004,13 @@
         </button>
       </div>
 
-      <!-- Cabeçalho fixo e compacto: busca sempre visível e uma só
-           fileira rolável de chips. Recentes logo abaixo, em fileira
-           horizontal; a lista vem em seguida, sem empurrões. A busca
-           é compartilhada: na seção de Terços, ela filtra os terços
-           e os chips de oração saem de cena. -->
+      <!-- Cabeçalho fixo e compacto: busca sempre visível e só
+           dois filtros, Todas e Favoritas (as seções Principais
+           e Por Arcanjo continuam na lista, com seus cabeçalhos).
+           Recentes logo abaixo, em fileira horizontal; a lista
+           vem em seguida, sem empurrões. A busca é compartilhada:
+           na seção de Terços, ela filtra os terços e os chips de
+           oração saem de cena. -->
       <div class="prayer-toolbar">
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg>
@@ -5990,24 +6022,6 @@
         <div class="chip-scroll" id="prayer-chips" role="group" aria-label="Filtrar as orações">
           <button type="button" class="pchip" data-filter="todas" aria-pressed="true">Todas</button>
           <button type="button" class="pchip" data-filter="favoritas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.7-4.2 4 1.1 5.6L12 16.4l-5.1 2.7L8 13.5 3.8 9.5l5.7-.7z"/></svg> Favoritas <span class="chip-count" id="fav-count" aria-hidden="true" hidden>0</span></button>
-          <button type="button" class="pchip" data-filter="principais" aria-pressed="false">Principais</button>
-          <button type="button" class="pchip" data-filter="arcanjos" aria-pressed="false">Por Arcanjo</button>
-          <span class="chip-sep" aria-hidden="true"></span>
-          <button type="button" class="pchip" data-arch="miguel" style="--c1:#a9c8ec;--c2:#20539e" aria-pressed="false">Miguel</button>
-          <button type="button" class="pchip" data-arch="rafael" style="--c1:#a8dfc2;--c2:#1e7a4c" aria-pressed="false">Rafael</button>
-          <button type="button" class="pchip" data-arch="gabriel" style="--c1:#d8c8f0;--c2:#7a5fa8" aria-pressed="false">Gabriel</button>
-          <button type="button" class="pchip" data-arch="saquiel" style="--c1:#cde8b0;--c2:#4a7018" aria-pressed="false">Saquiel</button>
-          <button type="button" class="pchip" data-arch="samuel" style="--c1:#f5b8b0;--c2:#b3271e" aria-pressed="false">Samuel</button>
-          <button type="button" class="pchip" data-arch="uriel" style="--c1:#f8c890;--c2:#a34a14" aria-pressed="false">Uriel</button>
-          <button type="button" class="pchip" data-arch="jofiel" style="--c1:#f3d98b;--c2:#855c12" aria-pressed="false">Jofiel</button>
-          <button type="button" class="pchip" data-arch="anael" style="--c1:#f8c8d8;--c2:#ad3a62" aria-pressed="false">Anael</button>
-          <button type="button" class="pchip" data-arch="cassiel" style="--c1:#b9dfc9;--c2:#276749" aria-pressed="false">Cassiel</button>
-          <button type="button" class="pchip" data-arch="tsadkiel" style="--c1:#8fb9e8;--c2:#2d6cbb" aria-pressed="false">Tsadkiel</button>
-          <button type="button" class="pchip" data-arch="metatron" style="--c1:#f0d48a;--c2:#7d5a16" aria-pressed="false">Metatron</button>
-          <button type="button" class="pchip" data-arch="salatiel" style="--c1:#f3d98b;--c2:#855c12" aria-pressed="false">Salatiel</button>
-          <button type="button" class="pchip" data-arch="ezequiel" style="--c1:#c8a8e8;--c2:#6d3fa0" aria-pressed="false">Ezequiel</button>
-          <button type="button" class="pchip" data-arch="anjo-da-terra" style="--c1:#c4e3b8;--c2:#356b3a" aria-pressed="false">Anjo da Terra</button>
-          <button type="button" class="pchip" data-arch="legionarias-de-maria" style="--c1:#f6bfd2;--c2:#a62b52" aria-pressed="false">Legionárias</button>
         </div>
       </div>
 
@@ -6016,8 +6030,6 @@
         <p class="tool-label">Recentes</p>
         <div class="recent-scroll" id="recent-list"></div>
       </div>
-
-      <p class="prayer-count" id="prayer-count" aria-live="polite"></p>
 
       <div class="prayer-empty" id="prayer-empty" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7M8.5 11h5"/></svg>
@@ -6261,8 +6273,6 @@
            Os seis terços enviados pela instituição, com o passo
            a passo completo na leitura. -->
       <div id="ot-tercos" role="tabpanel" aria-labelledby="ot-tab-tercos" hidden>
-        <p class="prayer-count" id="terco-count" aria-live="polite"></p>
-
         <div class="prayer-empty" id="terco-empty" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7M8.5 11h5"/></svg>
           <b>Nenhum terço encontrado</b>
@@ -6270,7 +6280,6 @@
           <button type="button" class="empty-clear" id="terco-empty-clear">Limpar busca</button>
         </div>
 
-        <div class="lib-head"><h3>Terços</h3></div>
         <div class="prayer-list" id="terco-list">
           <div class="prayer-row terco-row" data-terco="terco-santa-terezinha">
             <a class="prayer-btn" href="#/terco/terco-santa-terezinha" data-search="terço de santa terezinha do menino jesus santa terezinha rosas graça pedido meu jesus eu vos amo carregar nossas cruzes" style="--c1:#f6cfda;--c2:#a63d5c">
@@ -8113,7 +8122,7 @@
      aparelho; o chip "Favoritas" mostra só as guardadas. */
   var FAV_KEY = "encontro-arcanjos-oracoes-favoritas-v1";
   var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.7-4.2 4 1.1 5.6L12 16.4l-5.1 2.7L8 13.5 3.8 9.5l5.7-.7z"/></svg>';
-  var libState = { mode: "todas", arch: null, q: "" };
+  var libState = { mode: "todas", q: "" };
   var refreshPrayerList = null;
   function loadFavs(){
     try {
@@ -8143,9 +8152,10 @@
     if (refreshPrayerList) refreshPrayerList();
   }
 
-  /* Recentes: as últimas orações abertas (até 5, sem duplicar),
-     guardadas neste aparelho e mostradas na tela Orações e
-     Terços. */
+  /* Recentes: as últimas orações abertas (até 5 guardadas,
+     sem duplicar, para a sincronização e a coluna do desktop;
+     no celular a fileira mostra no máximo 3, para não empurrar
+     a lista). */
   var RECENT_KEY = "encontro-arcanjos-oracoes-recentes-v1";
   function loadRecents(){
     try {
@@ -8166,11 +8176,11 @@
     var list = document.getElementById("recent-list");
     if (!box || !list) return;
     var recents = loadRecents();
-    box.hidden = recents.length === 0 || !!libState.q || libState.mode !== "todas" || !!libState.arch;
-    list.innerHTML = recents.map(function(slug){
+    box.hidden = recents.length === 0 || !!libState.q || libState.mode !== "todas";
+    list.innerHTML = recents.slice(0, 3).map(function(slug){
       var pr = PRAYERS[slug];
       return '<a class="recent-card" href="#/oracao/' + slug + '" style="--c1:' + pr.c1 + ';--c2:' + pr.c2 + '">'
-        + '<span class="prayer-ico" aria-hidden="true">' + (emblemImg(slug) || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>') + '</span>'
+        + '<span class="prayer-ico" aria-hidden="true">' + (emblemImg(slug) || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M7 8h10"/></svg>') + '</span>'
         + '<b>' + esc(pr.title) + '</b><span class="pb-sub">' + esc(pr.sub || "") + '</span>'
         + '</a>';
     }).join("");
@@ -8474,9 +8484,9 @@
   };
 
   /* Busca instantânea e chips de filtro, combinados:
-     texto (sem acento) + Todas / Favoritas / Principais /
-     Por Arcanjo ou uma força específica da mesma fileira.
-     Tocar de novo no filtro ativo remove o filtro. */
+     texto (sem acento) + Todas / Favoritas. As seções
+     Principais e Por Arcanjo seguem na lista, com seus
+     cabeçalhos. Tocar de novo em Favoritas volta a Todas. */
   var prayerSearch = document.getElementById("prayer-search");
   if (prayerSearch) {
     var prayerGroups = document.querySelectorAll(".prayer-group");
@@ -8484,36 +8494,28 @@
     var emptyTitle = document.getElementById("empty-title");
     var emptyText = document.getElementById("empty-text");
     var emptyClear = document.getElementById("empty-clear");
-    var prayerCount = document.getElementById("prayer-count");
     var searchClear = document.getElementById("search-clear");
     var recentsBox = document.getElementById("prayer-recents");
     var filterBtns = document.querySelectorAll("#prayer-chips button[data-filter]");
-    var archBtns = document.querySelectorAll("#prayer-chips button[data-arch]");
     var chipScroll = document.getElementById("prayer-chips");
 
     function normText(t){
       return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
     function constrained(){
-      return !!libState.q || libState.mode !== "todas" || !!libState.arch;
+      return !!libState.q || libState.mode !== "todas";
     }
     function applyPrayerFilter(){
       libState.q = normText(prayerSearch.value.trim());
       var favs = loadFavs();
       var visibleTotal = 0;
       prayerGroups.forEach(function(g){
-        var group = g.getAttribute("data-group");
         var visible = 0;
         g.querySelectorAll(".prayer-row").forEach(function(row){
           var slug = row.getAttribute("data-slug");
           var link = row.querySelector(".prayer-btn");
           var show = true;
-          /* Orações extras de uma força levam data-arch com o slug dela
-             (ex.: o Apelo ao Arcanjo Rafael aparece no chip Rafael). */
-          if (libState.arch) show = slug === libState.arch
-            || row.getAttribute("data-arch") === libState.arch;
-          else if (libState.mode === "favoritas") show = favs.indexOf(slug) !== -1;
-          else if (libState.mode !== "todas") show = group === libState.mode;
+          if (libState.mode === "favoritas") show = favs.indexOf(slug) !== -1;
           if (show && libState.q) {
             show = normText(link.getAttribute("data-search")).indexOf(libState.q) !== -1;
           }
@@ -8526,12 +8528,6 @@
       if (searchClear) searchClear.hidden = !prayerSearch.value;
       if (recentsBox && constrained()) recentsBox.hidden = true;
       else if (paintRecents) paintRecents();
-      if (prayerCount) {
-        prayerCount.textContent = visibleTotal === 0 ? ""
-          : !constrained() ? visibleTotal + " orações"
-          : visibleTotal === 1 ? "1 oração encontrada"
-          : visibleTotal + " orações encontradas";
-      }
       if (prayerEmpty) {
         prayerEmpty.hidden = visibleTotal !== 0;
         if (visibleTotal === 0) {
@@ -8548,12 +8544,7 @@
     function paintChips(scrollToActive){
       var active = null;
       filterBtns.forEach(function(b){
-        var on = !libState.arch && b.getAttribute("data-filter") === libState.mode;
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-        if (on) active = b;
-      });
-      archBtns.forEach(function(b){
-        var on = b.getAttribute("data-arch") === libState.arch;
+        var on = b.getAttribute("data-filter") === libState.mode;
         b.setAttribute("aria-pressed", on ? "true" : "false");
         if (on) active = b;
       });
@@ -8569,14 +8560,14 @@
        logo abaixo dele, mesmo se a pessoa estava no fim da lista. */
     function scrollToResults(){
       var tb = document.querySelector(".prayer-toolbar");
-      if (!tb || !prayerCount) return;
-      var y = prayerCount.getBoundingClientRect().top + window.scrollY - tb.offsetHeight - 6;
+      var panel = document.getElementById("ot-oracoes");
+      if (!tb || !panel) return;
+      var y = panel.getBoundingClientRect().top + window.scrollY - tb.offsetHeight - 6;
       window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     }
     function clearAll(focusSearch){
       prayerSearch.value = "";
       libState.mode = "todas";
-      libState.arch = null;
       paintChips(true);
       applyPrayerFilter();
       if (focusSearch) prayerSearch.focus();
@@ -8592,19 +8583,7 @@
       b.addEventListener("click", function(){
         var mode = b.getAttribute("data-filter");
         /* Tocar de novo no filtro ativo volta para "Todas" */
-        libState.mode = (libState.mode === mode && !libState.arch && mode !== "todas") ? "todas" : mode;
-        libState.arch = null;
-        paintChips(true);
-        applyPrayerFilter();
-        scrollToResults();
-      });
-    });
-    archBtns.forEach(function(b){
-      b.addEventListener("click", function(){
-        var slug = b.getAttribute("data-arch");
-        /* Tocar de novo na mesma força remove o filtro dela */
-        libState.arch = libState.arch === slug ? null : slug;
-        libState.mode = "arcanjos";
+        libState.mode = (libState.mode === mode && mode !== "todas") ? "todas" : mode;
         paintChips(true);
         applyPrayerFilter();
         scrollToResults();
@@ -8944,7 +8923,6 @@
   var otOracoes = document.getElementById("ot-oracoes");
   var otTercos = document.getElementById("ot-tercos");
   var otChips = document.getElementById("prayer-chips");
-  var tercoCount = document.getElementById("terco-count");
   var tercoEmpty = document.getElementById("terco-empty");
   var tercoList = document.getElementById("terco-list");
 
@@ -8962,15 +8940,8 @@
       row.hidden = !show;
       if (show) visible++;
     });
-    if (tercoCount) {
-      tercoCount.textContent = visible === 0 ? ""
-        : !q ? visible + (visible === 1 ? " terço" : " terços")
-        : visible === 1 ? "1 terço encontrado" : visible + " terços encontrados";
-    }
     if (tercoEmpty) tercoEmpty.hidden = visible !== 0;
     tercoList.hidden = visible === 0;
-    var libHead = otTercos ? otTercos.querySelector(".lib-head") : null;
-    if (libHead) libHead.hidden = visible === 0;
     var clear = document.getElementById("search-clear");
     if (clear && otView === "tercos") clear.hidden = !(prayerSearch && prayerSearch.value);
   }
