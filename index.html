@@ -2630,7 +2630,6 @@
   /* Painéis das duas seções e a busca compartilhada */
   #ot-oracoes[hidden],#ot-tercos[hidden]{display:none}
   .prayer-list[hidden],.lib-head[hidden]{display:none}
-  .chip-scroll[hidden]{display:none}
   .prayer-row.terco-row .pb-sub{white-space:normal;overflow:visible;text-overflow:clip}
   /* Leitura do terço e do comando: texto inteiro e contínuo,
      sem ícones nem botões dentro do texto — é comum reler cada seção várias
@@ -6007,9 +6006,12 @@
            seções Principais e Por Arcanjo continuam na lista,
            com seus cabeçalhos). As recentes (últimas usadas,
            até 4, orações e terços misturados) abrem a lista em
-           linhas, antes das principais. A busca é compartilhada:
-           na seção de Terços, ela filtra os terços e os chips de
-           oração saem de cena. -->
+           linhas, antes das principais. A busca e os chips são
+           compartilhados: na seção de Terços, eles filtram os
+           terços (Todas / Favoritas pelas estrelas dos terços) e
+           continuam visíveis no mesmo lugar — assim as abas
+           Orações/Terços ficam exatamente na mesma posição nas
+           duas telas, sem pulo ao trocar de aba. -->
       <div class="prayer-toolbar">
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg>
@@ -6019,8 +6021,8 @@
           </button>
         </div>
         <div class="chip-scroll" id="prayer-chips" role="group" aria-label="Filtrar as orações">
-          <button type="button" class="pchip" data-filter="todas" aria-pressed="true">Todas</button>
-          <button type="button" class="pchip" data-filter="favoritas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.7-4.2 4 1.1 5.6L12 16.4l-5.1 2.7L8 13.5 3.8 9.5l5.7-.7z"/></svg> Favoritas <span class="chip-count" id="fav-count" aria-hidden="true" hidden>0</span></button>
+          <button type="button" class="pchip" data-filter="todas" aria-pressed="true"><span id="chip-todas-label">Todas</span></button>
+          <button type="button" class="pchip" data-filter="favoritas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.7-4.2 4 1.1 5.6L12 16.4l-5.1 2.7L8 13.5 3.8 9.5l5.7-.7z"/></svg> <span id="chip-favoritas-label">Favoritas</span> <span class="chip-count" id="fav-count" aria-hidden="true" hidden>0</span></button>
         </div>
         <!-- Abas Orações | Terços abaixo de Todas/Favoritas, na
              mesma seção e sobre o mesmo fundo do cabeçalho -->
@@ -6289,8 +6291,8 @@
       <div id="ot-tercos" role="tabpanel" aria-labelledby="ot-tab-tercos" hidden>
         <div class="prayer-empty" id="terco-empty" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7M8.5 11h5"/></svg>
-          <b>Nenhum terço encontrado</b>
-          <p>Tente outra palavra ou limpe a busca para ver todos os terços.</p>
+          <b id="terco-empty-title">Nenhum terço encontrado</b>
+          <p id="terco-empty-text">Tente outra palavra ou limpe a busca para ver todos os terços.</p>
           <button type="button" class="empty-clear" id="terco-empty-clear">Limpar busca</button>
         </div>
 
@@ -8138,12 +8140,28 @@
   var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.7-4.2 4 1.1 5.6L12 16.4l-5.1 2.7L8 13.5 3.8 9.5l5.7-.7z"/></svg>';
   var libState = { mode: "todas", q: "" };
   var refreshPrayerList = null;
+  /* Os chips Todas/Favoritas valem para as duas abas: a lista
+     de terços registra aqui o seu filtro quando é montada, e
+     paintFilterChips repinta os chips de fora do bloco da busca */
+  var refreshTercoList = null;
+  var paintFilterChips = null;
   function loadFavs(){
     try {
       var a = JSON.parse(window.localStorage.getItem(FAV_KEY));
       if (Array.isArray(a)) return a.filter(function(x){ return !!PRAYERS[x]; });
     } catch (e) {}
     return [];
+  }
+  /* A contagem dentro do chip Favoritas é a da aba aberta:
+     orações favoritas na aba Orações, terços favoritos na
+     aba Terços (otView é montado mais abaixo, neste script) */
+  function paintFavCount(){
+    var badge = document.getElementById("fav-count");
+    if (!badge) return;
+    var n = (typeof otView !== "undefined" && otView === "tercos")
+      ? loadTercoFavs().length : loadFavs().length;
+    badge.textContent = String(n);
+    badge.hidden = n === 0;
   }
   function paintFavs(){
     var favs = loadFavs();
@@ -8154,8 +8172,7 @@
       b.setAttribute("aria-label", (on ? "Remover dos favoritos: " : "Favoritar: ")
         + (PRAYERS[slug] ? PRAYERS[slug].title : "esta oração"));
     });
-    var badge = document.getElementById("fav-count");
-    if (badge) { badge.textContent = String(favs.length); badge.hidden = favs.length === 0; }
+    paintFavCount();
   }
   function toggleFav(slug){
     var favs = loadFavs();
@@ -8612,9 +8629,12 @@
     /* Ao tocar num chip, rola até o início dos resultados:
        o cabeçalho fixo fica no topo e a lista filtrada aparece
        logo abaixo dele, mesmo se a pessoa estava no fim da lista. */
+    paintFilterChips = paintChips;
     function scrollToResults(){
       var tb = document.querySelector(".prayer-toolbar");
-      var panel = document.getElementById("ot-oracoes");
+      var tercosPanel = document.getElementById("ot-tercos");
+      var panel = (tercosPanel && !tercosPanel.hidden)
+        ? tercosPanel : document.getElementById("ot-oracoes");
       if (!tb || !panel) return;
       var y = panel.getBoundingClientRect().top + window.scrollY - tb.offsetHeight - 6;
       window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
@@ -8624,6 +8644,7 @@
       libState.mode = "todas";
       paintChips(true);
       applyPrayerFilter();
+      if (refreshTercoList) refreshTercoList();
       if (focusSearch) prayerSearch.focus();
     }
     prayerSearch.addEventListener("input", applyPrayerFilter);
@@ -8640,6 +8661,9 @@
         libState.mode = (libState.mode === mode && mode !== "todas") ? "todas" : mode;
         paintChips(true);
         applyPrayerFilter();
+        /* O mesmo chip filtra a lista da aba aberta: nos
+           Terços, Favoritas mostra os terços favoritados */
+        if (refreshTercoList) refreshTercoList();
         scrollToResults();
       });
     });
@@ -8848,6 +8872,7 @@
       b.setAttribute("aria-label", (on ? "Remover dos favoritos: " : "Favoritar: ")
         + (TERCOS[slug] ? TERCOS[slug].title : "este terço"));
     });
+    paintFavCount();
   }
   function toggleTercoFav(slug){
     var favs = loadTercoFavs();
@@ -8855,6 +8880,9 @@
     if (i === -1) favs.unshift(slug); else favs.splice(i, 1);
     try { window.localStorage.setItem(TFAV_KEY, JSON.stringify(favs)); } catch (e) {}
     paintTercoFavs();
+    /* Desfavoritar com o filtro Favoritas aberto tira a linha
+       da lista, como já acontece nas orações */
+    if (refreshTercoList) refreshTercoList();
   }
   document.querySelectorAll(".terco-row .fav-btn[data-tfav]").forEach(function(b){
     b.addEventListener("click", function(){ toggleTercoFav(b.getAttribute("data-tfav")); });
@@ -8987,22 +9015,45 @@
   function otNorm(t){
     return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
-  /* Na seção de Terços, a mesma busca filtra os terços */
+  /* Na seção de Terços, a mesma busca e os mesmos chips
+     Todas/Favoritas filtram os terços — os chips ficam
+     visíveis no mesmo lugar nas duas abas, então o controle
+     Orações/Terços não muda de posição ao trocar de aba */
   function applyTercoFilter(){
     if (!tercoList) return;
     var q = prayerSearch ? otNorm(prayerSearch.value.trim()) : "";
+    var favs = loadTercoFavs();
     var visible = 0;
     tercoList.querySelectorAll(".terco-row").forEach(function(row){
       var link = row.querySelector(".prayer-btn");
-      var show = !q || otNorm(link.getAttribute("data-search")).indexOf(q) !== -1;
+      var show = true;
+      if (libState.mode === "favoritas") {
+        show = favs.indexOf(row.getAttribute("data-terco")) !== -1;
+      }
+      if (show && q) {
+        show = otNorm(link.getAttribute("data-search")).indexOf(q) !== -1;
+      }
       row.hidden = !show;
       if (show) visible++;
     });
-    if (tercoEmpty) tercoEmpty.hidden = visible !== 0;
+    if (tercoEmpty) {
+      tercoEmpty.hidden = visible !== 0;
+      if (visible === 0) {
+        var noFavs = libState.mode === "favoritas" && favs.length === 0 && !q;
+        var emptyTitle = document.getElementById("terco-empty-title");
+        var emptyText = document.getElementById("terco-empty-text");
+        if (emptyTitle) emptyTitle.textContent = noFavs ? "Nenhum terço favorito ainda" : "Nenhum terço encontrado";
+        if (emptyText) emptyText.textContent = noFavs
+          ? "Toque na estrela ao lado de um terço para guardá-lo aqui e encontrá-lo num toque, todos os dias."
+          : "Tente outra palavra ou limpe a busca para ver todos os terços.";
+        if (tercoEmptyClear) tercoEmptyClear.textContent = noFavs ? "Ver todos os terços" : "Limpar busca";
+      }
+    }
     tercoList.hidden = visible === 0;
     var clear = document.getElementById("search-clear");
     if (clear && otView === "tercos") clear.hidden = !(prayerSearch && prayerSearch.value);
   }
+  refreshTercoList = applyTercoFilter;
   function otClearSearch(){
     if (prayerSearch && prayerSearch.value) {
       prayerSearch.value = "";
@@ -9011,7 +9062,18 @@
     }
   }
   function otRender(){
-    if (otChips) otChips.hidden = otView === "tercos";
+    /* Os chips Todas/Favoritas nunca somem: são eles que
+       mantêm o controle Orações/Terços na mesma posição nas
+       duas abas (antes sumiam nos Terços e as abas subiam) */
+    if (otChips) otChips.setAttribute("aria-label",
+      otView === "tercos" ? "Filtrar os terços" : "Filtrar as orações");
+    /* O rótulo acompanha a aba (Todas as orações / Todos os
+       terços), como já faz o texto da busca */
+    var todasLabel = document.getElementById("chip-todas-label");
+    var favoritasLabel = document.getElementById("chip-favoritas-label");
+    if (todasLabel) todasLabel.textContent = otView === "tercos" ? "Todos" : "Todas";
+    if (favoritasLabel) favoritasLabel.textContent = otView === "tercos" ? "Favoritos" : "Favoritas";
+    paintFavCount();
     if (otOracoes) otOracoes.hidden = otView !== "oracoes";
     if (otTercos) otTercos.hidden = otView !== "tercos";
     if (otTabOracoes) otTabOracoes.setAttribute("aria-selected", otView === "oracoes" ? "true" : "false");
@@ -9041,8 +9103,15 @@
   });
   var tercoEmptyClear = document.getElementById("terco-empty-clear");
   if (tercoEmptyClear) tercoEmptyClear.addEventListener("click", function(){
-    otClearSearch();
-    if (prayerSearch) prayerSearch.focus();
+    /* "Limpar busca" e "Ver todos os terços" (sem favoritos):
+       os dois voltam à lista inteira, como nas orações */
+    var hadSearch = !!(prayerSearch && prayerSearch.value);
+    if (prayerSearch) prayerSearch.value = "";
+    libState.mode = "todas";
+    if (paintFilterChips) paintFilterChips(false);
+    if (refreshPrayerList) refreshPrayerList();
+    applyTercoFilter();
+    if (hadSearch && prayerSearch) prayerSearch.focus();
   });
   paintTercoFavs();
   otRender();
