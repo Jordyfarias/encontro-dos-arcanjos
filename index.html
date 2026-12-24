@@ -5513,14 +5513,34 @@
      Terços, abas mais baixas e linhas mais calmas. Só abaixo
      de 960px: o desktop fica exatamente como estava. */
   @media(max-width:959px){
-    /* Abas Orações/Terços mais baixas, toque ainda de 48px */
-    #page-oracoes .ot-tabs{margin-top:8px;padding:4px}
-    #page-oracoes .ot-tab{min-height:48px;padding:7px 10px;gap:7px;
-      font-size:1.18rem}
-    #page-oracoes .ot-tab svg{width:20px;height:20px}
-    /* Só Todas/Favoritas: a fileira não rola nem esmaece na borda */
-    #page-oracoes .chip-scroll{overflow:visible;padding-top:8px;
+    /* Abas Orações/Terços e busca mais finas (2026-12-24):
+       a largura na tela continua a mesma, só a altura cai —
+       toque de 42px nas abas e campo de 40px, ainda
+       confortáveis; a fonte da busca segue em 1rem para o
+       celular não dar zoom ao tocar no campo */
+    #page-oracoes .ot-tabs{margin-top:6px;padding:3px;gap:4px}
+    #page-oracoes .ot-tab{min-height:42px;padding:5px 10px;gap:6px;
+      font-size:1.08rem}
+    #page-oracoes .ot-tab svg{width:18px;height:18px}
+    #page-oracoes .ot-tab[aria-selected="true"]{
+      box-shadow:0 5px 14px rgba(110,74,14,.38),inset 0 0 0 1.5px rgba(255,255,255,.35)}
+    #page-oracoes .prayer-toolbar{padding-top:6px;padding-bottom:4px}
+    #page-oracoes .search-box>svg{left:13px;width:17px;height:17px}
+    #page-oracoes .prayer-search{min-height:40px;
+      padding:6px 46px 6px 40px}
+    #page-oracoes .search-clear{right:2px;width:36px;height:36px}
+    #page-oracoes .search-clear svg{width:16px;height:16px}
+    /* Só Todas/Favoritas: a fileira não rola nem esmaece na borda.
+       Chips mais finos também (2026-12-24), no mesmo espírito
+       das abas e da busca: altura de 44px para 36px, largura e
+       respiro lateral iguais, fonte e estrela um pouco menores */
+    #page-oracoes .chip-scroll{overflow:visible;padding-top:6px;
       -webkit-mask-image:none;mask-image:none}
+    #page-oracoes .pchip{min-height:36px;padding:4px 15px;gap:6px;
+      font-size:.92rem}
+    #page-oracoes .pchip svg{width:15px;height:15px}
+    #page-oracoes .pchip[aria-pressed="true"]{
+      box-shadow:0 5px 14px rgba(110,74,14,.38),inset 0 0 0 1.5px rgba(255,255,255,.35)}
     /* Sem a linha de contagem, o cabeçalho da seção respira direto */
     #page-oracoes .lib-head{margin:14px 2px 8px}
     #ot-tercos .prayer-list{margin-top:14px}
