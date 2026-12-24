@@ -473,6 +473,9 @@
      um brilho acompanha o dedo/mouse (--mx/--my, pelo script
      no fim da página) e uma faixa de luz varre o painel, como
      o sol passando pelo vitral. Sem movimento, nada varre. */
+  /* Sem o rótulo acima dos 4 cards: só o respiro entre o card
+     de Ciclos e a grade, na mesma medida do vão da grade */
+  #page-inicio nav[aria-label="Seções do site"]{margin-top:14px}
   .dest-grid{display:grid;grid-template-columns:1fr;gap:12px}
   @media(min-width:760px){.dest-grid{grid-template-columns:1fr 1fr}}
   .dest-oracoes{--pane-1:rgba(219,238,255,.92);--pane-2:rgba(140,195,242,.90);
@@ -5656,7 +5659,6 @@
       </a>
     </nav>
 
-    <h2 class="home-label">Toque para abrir</h2>
     <nav aria-label="Seções do site">
       <div class="dest-grid">
         <a class="dest-card dest-oracoes" href="#/oracoes">
