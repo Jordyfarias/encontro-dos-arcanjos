@@ -6676,7 +6676,7 @@
             <div class="banho-explica"><ul class="tags"><li>Vela branca ou verde-clara</li><li>Medalha comandada</li><li>Sequência Divina diária</li><li>Spray “Luz do Arcanjo Saquiel”</li></ul></div>
             <p class="banho-forces-title">Arcanjo vinculado e sua força</p>
             <div class="force-list"><a class="force-row" href="#/arcanjos/saquiel" aria-label="Conhecer Saquiel — Prosperidade Divina" style="--c1:#cde8b0;--c2:#4a7018;--shadow:rgba(74,112,24,.4)"><span class="fr-seal" style="--c1:#cde8b0;--c2:#4a7018;--shadow:rgba(74,112,24,.4)" title="Saquiel"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="i6" alt="" width="219" height="219" loading="lazy" decoding="async"></span><span class="fr-text"><b>Saquiel</b><span>Prosperidade Divina</span></span><span class="fr-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a></div>
-            <div class="cycle-btns banho-acoes"><a class="yt-btn" href="#/ciclo/arcanjo-saquiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg> Abrir o ciclo de Saquiel aqui no site</a><a class="yt-btn ghost" href="#/oracao/saquiel">Ver a oração de Saquiel</a></div>
+            <div class="cycle-btns banho-acoes"><a class="yt-btn" href="#/ciclo/arcanjo-saquiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg> Abrir o ciclo do Saquiel</a><a class="yt-btn ghost" href="#/oracao/saquiel">Ver a oração de Saquiel</a></div>
           </div>
         </article>
         </div>
@@ -6921,7 +6921,7 @@
       <div class="notice reveal">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>
         <b>Siga a numeração dos títulos</b>
-        <p>Em cada playlist, confira o número do dia no título do vídeo e avance dia a dia, do 1º ao 21º. Aqui no site, o próximo dia só libera depois de concluir o anterior.</p>
+        <p>Em cada playlist, confira o número do dia no título do vídeo e avance dia a dia, do 1º ao 21º. O próximo dia só libera depois de concluir o anterior.</p>
       </div>
 
       <div class="channel-link">
@@ -9325,11 +9325,11 @@
     CYCLES[slug] = cycle;
     cycleOrder.push(slug);
 
-    /* Botão do card passa a abrir a tela do ciclo aqui no site */
+    /* Botão do card passa a abrir a tela do ciclo */
     link.setAttribute("href", "#/ciclo/" + slug);
     link.removeAttribute("target");
     link.removeAttribute("rel");
-    link.innerHTML = PLAY_ICON + ' <span class="cycle-btn-label">Assistir aqui no site</span>';
+    link.innerHTML = PLAY_ICON + ' <span class="cycle-btn-label">Começar ciclo</span>';
     cycle.btnLabel = link.querySelector(".cycle-btn-label");
 
     /* Botão discreto que expande a descrição da força dentro do
@@ -9410,7 +9410,7 @@
     }
     if (!done && !seg && !p.last && !concluido) {
       cycle.progressEl.hidden = true;
-      cycle.btnLabel.textContent = "Assistir aqui no site";
+      cycle.btnLabel.textContent = "Começar ciclo";
       return;
     }
     var parts = [];
@@ -9428,7 +9428,7 @@
       ? (seg >= 7 ? "Rever o Segundo Comando"
          : seg ? "Continuar o Segundo Comando — dia " + nextSegundoDay(p)
          : "Segundo Comando — 7 dias")
-      : (done || p.last ? "Continuar aqui no site — dia " + next : "Assistir aqui no site");
+      : (done || p.last ? "Continuar — dia " + next : "Começar ciclo");
   }
 
   /* --- Destaque "Continuar" no topo da página Ciclos --- */
@@ -9455,7 +9455,7 @@
         + '<div class="progress-track"><div class="progress-fill" style="width:'
         + (concluido ? seg / 7 * 100 : done / 21 * 100) + '%"></div></div>'
         + '<a class="yt-btn" href="#/ciclo/' + slug + '">' + PLAY_ICON
-        + ' Continuar de onde parei' + (!concluido ? " — dia " + next : "") + '</a></div>';
+        + ' Continuar</a></div>';
     });
     continueBox.innerHTML = html;
     continueBox.hidden = !html;
