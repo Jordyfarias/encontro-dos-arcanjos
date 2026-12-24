@@ -2602,17 +2602,20 @@
      ver a busca, os filtros, os recentes e o começo da lista
      sem rolar. */
   #page-oracoes .page-head{padding-top:10px;padding-bottom:2px}
-  /* Sem título no topo (opção A, 2026-12-24): a aba Orações/
-     Terços e a barra inferior já dizem onde a pessoa está;
+  /* Sem título no topo (opção A, 2026-12-24): as abas Orações/
+     Terços no cabeçalho e a barra inferior já dizem onde a
+     pessoa está;
      voltar fica à esquerda e sino/perfil à direita, com respiro */
   #page-oracoes .page-head-top{display:flex;align-items:center;
     justify-content:space-between;gap:12px}
   #page-oracoes section{max-width:760px;margin:0 auto}
 
-  /* ---------- Orações e Terços: abas no topo ----------
-     Abas grandes segmentadas logo abaixo do título, ativa em
-     fundo cheio, trocando a lista na mesma tela. */
-  .ot-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:12px;
+  /* ---------- Orações e Terços: abas no cabeçalho ----------
+     Abas segmentadas dentro do mesmo bloco da busca e dos
+     filtros Todas/Favoritas (mesmo fundo contínuo, sem faixa
+     separada), logo abaixo deles; ativa em fundo cheio,
+     trocando a lista na mesma tela. */
+  .ot-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px;
     padding:5px;border-radius:999px;background:rgba(255,255,255,.92);
     border:1px solid var(--sky-200);box-shadow:var(--shadow-soft)}
   .ot-tab{display:flex;align-items:center;justify-content:center;gap:9px;
@@ -2776,7 +2779,8 @@
     border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(110,74,14,.4),inset 0 0 0 1.5px rgba(255,255,255,.35)}
   .pchip[aria-pressed="true"] .chip-count{background:rgba(255,255,255,.28);color:#fff}
 
-  /* Recentes (tela Orações): as últimas orações usadas em
+  /* Recentes (tela Orações): as últimas usadas (orações e
+     terços misturados, na ordem de uso) em
      primeiro lugar, antes das Orações principais, no mesmo
      formato de linha das demais (.prayer-list/.prayer-row) —
      sem faixa nem cartões lado a lado. Só uma observação
@@ -3331,7 +3335,7 @@
     /* Orações e Comandos: biblioteca larga, abas centradas,
        chips centrados sem fileiras tortas e hover nas linhas */
     #page-oracoes section{max-width:100%}
-    .ot-tabs{max-width:660px;margin:16px auto 0}
+    .ot-tabs{max-width:660px;margin:10px auto 0}
     .prayer-toolbar{top:92px;padding:12px 4px 10px}
     .chip-scroll{justify-content:center;gap:8px;padding-top:10px}
     .lib-head{text-align:left}
@@ -3515,7 +3519,7 @@
     /* Orações e Terços / Comandos: abas e chips compactos,
        linhas mais baixas, barra de busca colada sob o painel
        fino (top acompanha a nova altura da barra superior) */
-    .ot-tabs{max-width:600px;margin-top:12px}
+    .ot-tabs{max-width:600px;margin-top:10px}
     .ot-tab{min-height:48px;font-size:1rem}
     .ot-tab svg{width:20px;height:20px}
     .prayer-toolbar{top:66px;padding:9px 4px 8px}
@@ -5996,21 +6000,13 @@
     </div>
 
     <section>
-      <!-- Abas logo abaixo do topo: Orações | Terços,
-           trocando a lista na mesma tela. -->
-      <div class="ot-tabs" id="ot-tabs" role="tablist" aria-label="Orações ou Terços">
-        <button type="button" class="ot-tab" id="ot-tab-oracoes" role="tab" aria-selected="true" aria-controls="ot-oracoes">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M7 8h10"/></svg>Orações
-        </button>
-        <button type="button" class="ot-tab" id="ot-tab-tercos" role="tab" aria-selected="false" aria-controls="ot-tercos">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="9" r="5.6" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 3.35"/><path d="M12 14.8V21M9.4 17.6h5.2"/></svg>Terços
-        </button>
-      </div>
-
-      <!-- Cabeçalho fixo e compacto: busca sempre visível e só
-           dois filtros, Todas e Favoritas (as seções Principais
-           e Por Arcanjo continuam na lista, com seus cabeçalhos).
-           As recentes (últimas usadas, até 4) abrem a lista em
+      <!-- Cabeçalho fixo e compacto, um bloco só com o mesmo
+           fundo contínuo: busca sempre visível, os dois filtros
+           Todas e Favoritas e, logo abaixo deles, as abas
+           Orações | Terços trocando a lista na mesma tela (as
+           seções Principais e Por Arcanjo continuam na lista,
+           com seus cabeçalhos). As recentes (últimas usadas,
+           até 4, orações e terços misturados) abrem a lista em
            linhas, antes das principais. A busca é compartilhada:
            na seção de Terços, ela filtra os terços e os chips de
            oração saem de cena. -->
@@ -6026,15 +6022,26 @@
           <button type="button" class="pchip" data-filter="todas" aria-pressed="true">Todas</button>
           <button type="button" class="pchip" data-filter="favoritas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.7-4.2 4 1.1 5.6L12 16.4l-5.1 2.7L8 13.5 3.8 9.5l5.7-.7z"/></svg> Favoritas <span class="chip-count" id="fav-count" aria-hidden="true" hidden>0</span></button>
         </div>
+        <!-- Abas Orações | Terços abaixo de Todas/Favoritas, na
+             mesma seção e sobre o mesmo fundo do cabeçalho -->
+        <div class="ot-tabs" id="ot-tabs" role="tablist" aria-label="Orações ou Terços">
+          <button type="button" class="ot-tab" id="ot-tab-oracoes" role="tab" aria-selected="true" aria-controls="ot-oracoes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M7 8h10"/></svg>Orações
+          </button>
+          <button type="button" class="ot-tab" id="ot-tab-tercos" role="tab" aria-selected="false" aria-controls="ot-tercos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="9" r="5.6" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 3.35"/><path d="M12 14.8V21M9.4 17.6h5.2"/></svg>Terços
+          </button>
+        </div>
       </div>
 
       <div id="ot-oracoes" role="tabpanel" aria-labelledby="ot-tab-oracoes">
-      <!-- Recentes: as últimas 4 orações usadas, em linhas iguais
-           às demais, antes das Orações principais. A observação
+      <!-- Recentes: as últimas 4 usadas (orações e terços
+           misturados, na ordem de uso), em linhas iguais às
+           demais, antes das Orações principais. A observação
            discreta acima das linhas é o único sinal; sem recentes
            (ou buscando/filtrando), o bloco não aparece. -->
       <div class="prayer-recents" id="prayer-recents" hidden>
-        <p class="recents-note"><b>Recentes</b> · últimas orações usadas</p>
+        <p class="recents-note"><b>Recentes</b> · últimas orações e terços usados</p>
         <div class="prayer-list" id="recent-list"></div>
       </div>
 
@@ -7316,7 +7323,7 @@
   var openTerco = null;    /* idem: leitura de um terço */
   var openComando = null;  /* idem: leitura de um comando */
   var openBanho = null;    /* definido no módulo dos banhos, mais abaixo */
-  var paintRecents = null; /* idem: pinta as orações recentes */
+  var paintRecents = null; /* idem: pinta as recentes (orações e terços) */
   var paintHome = null;    /* idem: pinta o "Continuar" da tela inicial */
   var stopPlayer = null;   /* idem: para o vídeo ao sair da tela do ciclo */
   var updateBell = null;   /* definido no módulo do sino de Avisos, mais abaixo */
@@ -8159,16 +8166,25 @@
     if (refreshPrayerList) refreshPrayerList();
   }
 
-  /* Recentes: as últimas orações abertas (até 5 guardadas,
-     sem duplicar, para a sincronização e a coluna do desktop;
-     na lista mostram-se no máximo 4, em primeiro lugar, antes
-     das Orações principais, em linhas iguais às demais). */
+  /* Recentes: as últimas usadas, orações e terços misturados
+     na ordem de uso (até 5 guardadas, sem duplicar, para a
+     sincronização e a coluna do desktop; na lista mostram-se
+     no máximo 4, em primeiro lugar, antes das Orações
+     principais, em linhas iguais às demais). A mesma chave de
+     sempre guarda os slugs dos dois tipos — os de terço são
+     os "terco-…" —, então a sincronização com a conta segue
+     sem mudança de formato. */
   var RECENT_KEY = "encontro-arcanjos-oracoes-recentes-v1";
   function loadRecents(){
     try {
       var a = JSON.parse(window.localStorage.getItem(RECENT_KEY));
       if (Array.isArray(a)) {
-        return a.filter(function(s){ return !!PRAYERS[s]; }).slice(0, 5);
+        return a.filter(function(s){
+          /* TERCOS é montado mais abaixo neste mesmo script:
+             antes disso, só as orações entram na pintura */
+          return !!PRAYERS[s]
+            || (typeof TERCOS !== "undefined" && TERCOS && !!TERCOS[s]);
+        }).slice(0, 5);
       }
     } catch (e) {}
     return [];
@@ -8185,6 +8201,20 @@
     var recents = loadRecents();
     box.hidden = recents.length === 0 || !!libState.q || libState.mode !== "todas";
     list.innerHTML = recents.slice(0, 4).map(function(slug){
+      var tc = (typeof TERCOS !== "undefined" && TERCOS) ? TERCOS[slug] : null;
+      if (tc) {
+        /* Terço recente: mesma linha das demais, com o ícone de
+           terço, abrindo a leitura do terço ao tocar e com a
+           estrela das favoritas dos terços */
+        return '<div class="prayer-row terco-row" data-terco="' + slug + '">'
+          + '<a class="prayer-btn" href="#/terco/' + slug + '" style="--c1:' + tc.c1 + ';--c2:' + tc.c2 + '">'
+          + '<span class="prayer-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="5.6" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 3.35"/><path d="M12 14.8V21M9.4 17.6h5.2"/></svg></span>'
+          + '<span class="pb-text"><b>' + esc(tc.title) + '</b>'
+          + '<span class="pb-sub">' + esc(tc.sub || "") + '</span></span>'
+          + '</a>'
+          + '<button type="button" class="fav-btn" data-tfav="' + slug + '" aria-pressed="false" aria-label="Favoritar este terço">' + STAR_SVG + '</button>'
+          + '</div>';
+      }
       var pr = PRAYERS[slug];
       return '<div class="prayer-row' + (pr.group === "arcanjos" ? " is-arcanjo" : "")
         + '" data-slug="' + slug + '">'
@@ -8198,10 +8228,15 @@
     }).join("");
     /* As linhas são refeitas a cada pintura: a estrela nasce
        pintada pelo estado das favoritas e com o toque ligado
-       (favoritar aqui vale o mesmo que na lista de baixo) */
+       (favoritar aqui vale o mesmo que na lista de baixo, para
+       orações e para terços) */
     paintFavs();
+    if (typeof TERCOS !== "undefined" && TERCOS) paintTercoFavs();
     list.querySelectorAll(".fav-btn[data-fav]").forEach(function(b){
       b.addEventListener("click", function(){ toggleFav(b.getAttribute("data-fav")); });
+    });
+    list.querySelectorAll(".fav-btn[data-tfav]").forEach(function(b){
+      b.addEventListener("click", function(){ toggleTercoFav(b.getAttribute("data-tfav")); });
     });
   };
 
@@ -8618,7 +8653,8 @@
   paintRecents();
 
   /* ============================================================
-     Orações e Terços — abas no topo (Orações | Terços), trocando
+     Orações e Terços — abas no cabeçalho, abaixo de
+     Todas/Favoritas (Orações | Terços), trocando
      a lista na mesma tela.
      Os seis terços enviados pela instituição entram com o passo
      a passo completo, transcrito das imagens: sections é a lista
@@ -8914,6 +8950,9 @@
     var tc = TERCOS[slug];
     if (!tc) { window.location.hash = "#/oracoes"; return; }
     if (!tercoReadingEl) return;
+    /* O terço usado entra nas Recentes, misturado às orações
+       na ordem de uso, como uma oração aberta */
+    recordRecent(slug);
     tercoReadingEl.style.setProperty("--c1", tc.c1);
     tercoReadingEl.style.setProperty("--c2", tc.c2);
     tercoReadingEl.innerHTML =
@@ -11200,12 +11239,22 @@
      recentes primeiro e depois o restante das listas */
   function railOracoes(route){
     var recents = readJSON("encontro-arcanjos-oracoes-recentes-v1");
-    var recentHtml = "", exclude = {};
+    var recentHtml = "", exclude = {}, excludeTerco = {};
     if (Array.isArray(recents)) {
       recents.slice(0, 5).forEach(function(slug){
+        /* Recentes misturam orações e terços, na ordem de uso */
         var btn = document.querySelector(
           '#ot-oracoes .prayer-btn[href="#/oracao/' + slug + '"]');
-        if (!btn || exclude[btn.getAttribute("href")]) return;
+        var excl = exclude;
+        if (!btn) {
+          btn = document.querySelector(
+            '#ot-tercos .prayer-btn[href="#/terco/' + slug + '"]');
+          excl = excludeTerco;
+        }
+        if (!btn || excl[btn.getAttribute("href")]) return;
+        excl[btn.getAttribute("href")] = true;
+        /* A linha do terço recente vive dentro de #ot-oracoes:
+           fora também do grupo Orações da coluna */
         exclude[btn.getAttribute("href")] = true;
         var ico = btn.querySelector(".prayer-ico");
         recentHtml += item(btn.getAttribute("href"), ico ? ico.innerHTML : "",
@@ -11223,7 +11272,7 @@
       + group("Orações", "rail-grupo-oracoes")
       + prayerItems("#ot-oracoes", route, exclude)
       + group("Terços", "rail-grupo-tercos")
-      + prayerItems("#ot-tercos", route);
+      + prayerItems("#ot-tercos", route, excludeTerco);
   }
   function railComandos(route){
     return head("Comandos", "Escolha um comando para ler no centro")
