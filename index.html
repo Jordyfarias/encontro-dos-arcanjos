@@ -1971,8 +1971,6 @@
   .day-btn.locked .check{display:none}
   .day-btn.locked:hover{border-color:var(--sky-300);box-shadow:none}
   .day-btn.locked:active{transform:none}
-  .day-order-hint{margin:10px 4px 0;text-align:center;color:var(--ink-soft);
-    font-size:.95rem;line-height:1.4}
   .segundo-status{margin-top:0;text-align:center;color:var(--ink-soft);font-size:.97rem;line-height:1.4}
   .segundo-grid{grid-template-columns:repeat(7,1fr);margin-top:14px}
   /* Indicador do modo playlist, dentro do palco do vídeo:
@@ -2048,7 +2046,7 @@
      da conclusão, fica só o botão compacto no fim do card do
      Segundo Comando. */
   .player-shell.primeiro-concluido>.reset-zone{display:none}
-  /* order:6 — no celular o card é flexível com ordens 1–5, e
+  /* order:6 — no celular o card é flexível com ordens 1–4, e
      sem ordem o botão cairia no topo do card */
   .reset-concluido-zone{order:6;margin-top:12px;text-align:center}
   .reset-concluido-zone[hidden]{display:none}
@@ -2062,7 +2060,11 @@
   @media(max-width:759px){
     /* Todas as áreas visíveis declaradas: área nomeada fora do
        template cria coluna implícita e espreme o conteúdo numa
-       faixa estreita à esquerda (foi o que quebrou a tela) */
+       faixa estreita à esquerda (foi o que quebrou a tela).
+       Antes da conclusão, o Segundo Comando não entra na tela:
+       sem as linhas dele, sem vão vazio no lugar. */
+    .player-shell:not(.primeiro-concluido){grid-template-areas:
+      "stage" "status" "progress" "actions" "card" "reset"}
     .player-shell.primeiro-concluido{grid-template-areas:
       "stage" "segcard" "reset"}}
   @media(min-width:960px){
@@ -2550,7 +2552,6 @@
     .player-shell>.player-card{display:flex;flex-direction:column;
       margin-top:2px;padding:12px 8px;border-radius:24px}
     .player-card .day-grid{order:1;gap:4px}
-    .player-card .day-order-hint{order:2;margin-top:8px;font-size:.92rem}
     .player-card .mark-day-btn{order:2;margin-top:9px;min-height:48px;
       padding:10px 14px;font-size:.97rem}
     .day-btn{min-height:44px;font-size:1rem}
@@ -2564,7 +2565,6 @@
       font-size:.94rem;line-height:1.25;gap:7px}
     #segundo-card .segundo-actions .yt-btn svg{flex-basis:18px;width:18px;height:18px}
     #segundo-card .day-grid{order:4;margin-top:12px}
-    #segundo-card .day-order-hint{order:5;margin-top:8px;font-size:.92rem;padding:0 6px}
     .reset-zone{margin-top:4px}
     .confirm-box{padding:16px 14px}
   }
@@ -3605,20 +3605,18 @@
   @media(min-width:1180px){
     .player-shell>.player-card{display:grid;align-items:start;
       grid-template-columns:384px minmax(0,1fr);
-      grid-template-areas:"days mark" "days hint";
+      grid-template-areas:"days mark";
       column-gap:18px}
     .player-shell>.player-card .day-grid{grid-area:days;margin-inline:0}
     .player-shell>.player-card .mark-day-btn{grid-area:mark;margin-top:0}
-    .player-shell>.player-card .day-order-hint{grid-area:hint}
     #segundo-card{display:grid;align-items:start;
       grid-template-columns:minmax(0,1fr) 384px;
-      grid-template-areas:"status days" "progress days" "actions days" "hint hint" "reset reset";
+      grid-template-areas:"status days" "progress days" "actions days" "reset reset";
       column-gap:22px}
     #segundo-card .segundo-actions{grid-area:actions}
     #segundo-card .segundo-grid{grid-area:days;margin-top:0;margin-inline:0}
     #segundo-card .segundo-status{grid-area:status;text-align:left}
     #segundo-card #segundo-progressbar{grid-area:progress}
-    #segundo-card .day-order-hint{grid-area:hint}
     #segundo-card .reset-concluido-zone{grid-area:reset}
   }
   @media(min-width:1280px){
@@ -7003,17 +7001,18 @@
 
       <div class="player-card" id="primeiro-card">
         <div class="day-grid" id="day-grid" role="group" aria-label="Dias do ciclo, de 1 a 21, liberados em ordem"></div>
-        <p class="day-order-hint" id="day-order-hint" aria-live="polite"></p>
         <button class="yt-btn ghost mark-day-btn" id="btn-mark" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4.5 12.5l5 5L19.5 7"/></svg>
           <span id="btn-mark-label">Marcar como feito</span>
         </button>
       </div>
 
-      <div class="segundo-head">
+      <!-- Segundo Comando: só entra na tela depois de concluir
+           os 21 dias (paintPlayer tira o hidden na conclusão) -->
+      <div class="segundo-head" id="segundo-head" hidden>
         <p class="sec-kicker">Segundo Comando · 7 dias</p>
       </div>
-      <div class="player-card" id="segundo-card">
+      <div class="player-card" id="segundo-card" hidden>
         <p class="segundo-status" id="segundo-status" aria-live="polite">Comece pelo dia 1</p>
         <div class="progress-track" role="progressbar" id="segundo-progressbar" aria-label="Progresso do Segundo Comando, 7 dias" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-valuetext="0 de 7 dias feitos, 0 por cento">
           <div class="progress-fill" id="segundo-progress-fill"></div>
@@ -7029,7 +7028,6 @@
           </button>
         </div>
         <div class="day-grid segundo-grid" id="segundo-grid" role="group" aria-label="Dias do Segundo Comando, de 1 a 7, liberados em ordem"></div>
-        <p class="day-order-hint" id="segundo-order-hint" aria-live="polite"></p>
         <!-- Compacto, só depois da conclusão: voltar atrás e
              reiniciar os 21 dias do dia 1, com confirmação. -->
         <div class="reset-concluido-zone" id="reset-concluido-zone" hidden>
@@ -9519,7 +9517,7 @@
       if (done) parts.push(done + " de 21 dias feitos");
       else if (p.last) parts.push("Você assistiu ao dia " + p.last);
     }
-    if (seg) parts.push("Segundo Comando: " + seg + " de 7 dias");
+    if (seg && concluido) parts.push("Segundo Comando: " + seg + " de 7 dias");
     cycle.progressEl.querySelector("p").textContent = parts.join(" · ");
     cycle.progressEl.querySelector(".progress-fill").style.width =
       (concluido ? seg / 7 * 100 : done / 21 * 100) + "%";
@@ -9541,14 +9539,13 @@
       var concluido = primeiroConcluido(p);
       var inProgress = concluido
         ? (seg > 0 && seg < 7)
-        : ((done > 0 && done < 21) || (seg > 0 && seg < 7) || (!done && !!p.last));
+        : ((done > 0 && done < 21) || (!done && !!p.last));
       if (!inProgress) return;
       var line = !concluido
         ? (done ? done + " de 21 dias feitos"
                 : p.last ? "Você parou no dia " + p.last
                 : "Dia 1 de 21")
         : "Segundo Comando: " + seg + " de 7 dias";
-      if (seg && !concluido) line += " · Segundo Comando: " + seg + " de 7";
       html += '<div class="continue-card" style="' + cycle.card.getAttribute("style") + '">'
         + '<div class="continue-top"><span class="continue-seal" data-slug="' + slug + '"></span>'
         + '<div><h3>Continuar: ' + cycle.name + '</h3><p>' + line + '</p></div></div>'
@@ -9590,9 +9587,9 @@
   var el = {};
   ["player-head","player-seal","player-name","player-tema","player-kicker","player-shell","player-video","player-status",
    "player-progressbar","player-progress-fill","btn-continue","btn-continue-label",
-   "btn-mark","btn-mark-label","day-grid","day-order-hint","segundo-order-hint",
+   "btn-mark","btn-mark-label","day-grid",
    "mode-bar","mode-indicator",
-   "btn-back-ciclo","segundo-card","segundo-grid","segundo-status",
+   "btn-back-ciclo","segundo-head","segundo-card","segundo-grid","segundo-status",
    "segundo-progressbar","segundo-progress-fill","btn-segundo-start","btn-segundo-label",
    "btn-segundo-restart","btn-segundo-restart-label",
    "primeiro-card","reset-zone",
@@ -10237,6 +10234,7 @@
      o fim, sem parar entre eles. */
   function activateSegundo(){
     if (!currentCycle) return;
+    if (!primeiroConcluido(progOf(currentCycle.slug))) return;
     var segDay = nextSegundoDay(progOf(currentCycle.slug));
     if (!segDay) {
       el["segundo-card"].scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
@@ -10420,6 +10418,11 @@
     el["player-status"].hidden = concluido;
     el["player-progressbar"].hidden = concluido;
     el["primeiro-card"].hidden = concluido;
+    /* O ciclo de 7 dias só aparece depois de concluir os 21:
+       antes disso, nem a faixa nem o card do Segundo Comando
+       ficam na tela (o progresso salvo dele, se houver, espera) */
+    el["segundo-head"].hidden = !concluido;
+    el["segundo-card"].hidden = !concluido;
     el["btn-reset"].hidden = concluido;
     if (concluido) el["reset-confirm"].hidden = true;
     el["reset-concluido-zone"].hidden = !concluido;
@@ -10482,13 +10485,6 @@
         : "Dia " + day + (isDone ? ", feito" : "")
           + (day === next ? ", liberado agora" : "") + " — assistir");
     });
-    el["day-order-hint"].textContent = next === null
-      ? "Ciclo concluído — todos os dias estão liberados para rever."
-      : next >= 21
-        ? "Último dia liberado: conclua o dia 21 para concluir o ciclo."
-        : "Um dia de cada vez: conclua o dia " + next
-          + " para liberar o dia " + (next + 1) + ". Os dias à frente ficam bloqueados.";
-
     var seg = p.segundo.length;
     var nextSeg = nextSegundoDay(p);
     /* Playlist tocando um dia que voltou a ficar bloqueado
@@ -10517,12 +10513,6 @@
           + (day === nextSeg ? ", liberado agora" : "")
           + " — tocar para " + (isDone ? "desmarcar" : "marcar como feito"));
     });
-    el["segundo-order-hint"].textContent = nextSeg === null
-      ? "Segundo Comando concluído — os 7 dias estão liberados."
-      : nextSeg >= 7
-        ? "Último dia liberado: conclua o dia 7 para concluir o Segundo Comando."
-        : "Um dia de cada vez: conclua o dia " + nextSeg
-          + " para liberar o dia " + (nextSeg + 1) + ". Os dias à frente ficam bloqueados.";
     el["segundo-status"].textContent = seg >= 7
       ? "Segundo Comando concluído — 7 de 7 dias. Amém Jesus, Vitórias!"
       : !seg ? "Comece pelo dia 1"
@@ -10613,7 +10603,7 @@
     btn.addEventListener("click", function(){
       var p = progOf(currentCycle.slug);
       var day = Number(btn.dataset.day);
-      if (isSegundoLocked(p, day)) return;
+      if (!primeiroConcluido(p) || isSegundoLocked(p, day)) return;
       var i = p.segundo.indexOf(day);
       if (i === -1) p.segundo.push(day); else p.segundo.splice(i, 1);
       p.segundo.sort(function(a, b){ return a - b; });
@@ -10784,14 +10774,13 @@
       var concluido = primeiroConcluido(p);
       var inProgress = concluido
         ? (seg > 0 && seg < 7)
-        : ((done > 0 && done < 21) || (seg > 0 && seg < 7) || (!done && !!p.last));
+        : ((done > 0 && done < 21) || (!done && !!p.last));
       if (!inProgress) return;
       var line = !concluido
         ? (done ? done + " de 21 dias feitos"
                 : p.last ? "Você parou no dia " + p.last
                 : "Dia 1 de 21")
         : "Segundo Comando: " + seg + " de 7 dias";
-      if (seg && !concluido) line += " · Segundo Comando: " + seg + " de 7";
       html += '<a class="continue-card" href="#/ciclo/' + slug + '" style="' + cycle.card.getAttribute("style") + '">'
         + '<span class="continue-top"><span class="continue-seal" data-slug="' + slug + '"></span>'
         + '<span><h3>Continuar: ' + esc(cycle.name) + '</h3><p>' + line + '</p></span></span>'
@@ -11255,8 +11244,7 @@
       var concluido = p.primeiroConcluido === true || done >= 21;
       var inProgress = concluido
         ? (seg > 0 && seg < 7)
-        : ((done > 0 && done < 21) || (seg > 0 && seg < 7)
-          || (!done && !!p.last));
+        : ((done > 0 && done < 21) || (!done && !!p.last));
       var ico = imgIco(card.querySelector(".seal img"));
       if (!inProgress) {
         restantes += item(href, ico, txt(card, "h4"),
@@ -11273,7 +11261,6 @@
                 : p.last ? "Você parou no dia " + p.last + " · próximo: dia " + next
                 : "Dia 1 de 21 · 0 dias feitos")
         : "Segundo Comando: " + seg + " de 7 dias";
-      if (seg && !concluido) line += " · Segundo Comando: " + seg + " de 7";
       continuar += item(href, ico, txt(card, "h4"), line, route);
     });
     var html = head("Ciclos Divinos", "Escolha uma força para assistir no centro");
