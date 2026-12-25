@@ -5818,6 +5818,131 @@
     .dest-card:hover::after{opacity:.22}
     .dest-feature:active .lg-lens{opacity:0}
   }
+
+  /* ============================================================
+     BARRA INFERIOR SEM PISCAR NO TOQUE (pedido do Jordy,
+     2026-12-25: "quando eu clico nos botões do painel
+     inferior ele pisca")
+     Causas encontradas, todas na troca do item selecionado:
+     1) O anel de brilho e o halo só existiam no item .active:
+        ao tocar em outro item, eles nasciam já em opacidade
+        cheia num único quadro (o halo ainda começava o pulso
+        em 0,5) e sumiam de repente no item anterior — o
+        "pisca" principal.
+     2) O toque pintava fundo branco forte (0,55) e, ao soltar,
+        o fundo voltava a transparente ao mesmo tempo em que o
+        anel dourado nascia: flash branco seguido de flash
+        dourado.
+     3) O nome engrossava de repente (font-weight 600 -> 700),
+        alargando num quadro só.
+     4) O clarão especular do painel saltava para o ponto do
+        dedo (--mx/--my sem transição), clareando o painel
+        inteiro de uma vez.
+     5) O aperto (0,96/0,94 com mola) fazia ícone e nome
+        pequenos tremerem.
+     Correção, nos tokens padronizados acima e sem mudar o
+     visual em repouso (DESIGN.md: vidro fosco claro, anel de
+     brilho no selecionado): anel e halo moram em todos os
+     itens, invisíveis, e acendem/apagam em --t-base; o pulso
+     do halo passa a ser na sombra, não na opacidade (que
+     agora é só do acender/apagar); toque sem fundo no
+     celular; peso do nome igual nos dois estados; clarão sem
+     salto no toque e deslizando atrás do mouse; aperto leve,
+     igual ao do botão voltar. */
+  /* Luz do vidro desliza em vez de saltar (mouse); onde o
+     navegador não conhece @property, fica como era */
+  @property --mx{syntax:"<percentage>";initial-value:50%;inherits:true}
+  @property --my{syntax:"<percentage>";initial-value:16%;inherits:true}
+  .bottom-nav{transition:--mx var(--t-base) ease,--my var(--t-base) ease}
+  @media(max-width:1099px) and (hover:none){
+    /* No toque não há "seguir o dedo": fica só a faixa de luz
+       do topo do painel, sem clarão saltando para o ponto
+       tocado */
+    .bottom-nav::before{
+      background:linear-gradient(180deg,rgba(255,255,255,.4),
+        rgba(255,255,255,0) 52%)}
+  }
+  /* Ícone e nome sempre acima do brilho (antes só no ativo:
+     a troca de camada também repintava num quadro) */
+  .bottom-nav a:not(.nav-bell) .nav-ico,
+  .bottom-nav a:not(.nav-bell) .nav-label{position:relative;z-index:1}
+  /* Anel e halo em todos os itens, invisíveis: acendem no
+     item tocado e apagam no anterior, no mesmo ritmo */
+  .bottom-nav a:not(.nav-bell)::before,
+  .bottom-nav a:not(.nav-bell)::after{
+    content:"";position:absolute;inset:1px;border-radius:inherit;
+    pointer-events:none;opacity:0;
+    transition:opacity var(--t-base) ease}
+  .bottom-nav a:not(.nav-bell)::before{
+    box-shadow:inset 0 0 0 1px rgba(255,205,105,.45),
+      inset 0 0 10px 1px rgba(255,205,105,.35),
+      inset 0 0 20px rgba(255,228,170,.18);
+    animation:navHaloPulse 3.6s ease-in-out infinite;
+    animation-play-state:paused}
+  .bottom-nav a:not(.nav-bell)::after{
+    padding:2px;
+    background:conic-gradient(from var(--nav-glow-angle),
+      rgba(150,105,15,.45) 0deg,var(--gold-bright) 55deg,#e8b64c 95deg,
+      rgba(47,107,150,.8) 160deg,rgba(150,105,15,.45) 235deg,
+      #d9a441 315deg,rgba(150,105,15,.45) 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+            mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+            mask-composite:exclude;
+    animation:navGlowRing 9s linear infinite;
+    animation-play-state:paused}
+  .bottom-nav a.active:not(.nav-bell)::before{
+    opacity:.85;animation:navHaloPulse 3.6s ease-in-out infinite}
+  .bottom-nav a.active:not(.nav-bell)::after{
+    opacity:1;animation-play-state:running}
+  /* O halo respira na sombra; a opacidade é só do
+     acender/apagar, sem salto no meio do pulso */
+  @keyframes navHaloPulse{
+    0%,100%{box-shadow:inset 0 0 0 1px rgba(255,205,105,.28),
+      inset 0 0 7px 1px rgba(255,205,105,.22),
+      inset 0 0 14px rgba(255,228,170,.10)}
+    50%{box-shadow:inset 0 0 0 1px rgba(255,205,105,.5),
+      inset 0 0 12px 1px rgba(255,205,105,.42),
+      inset 0 0 24px rgba(255,228,170,.22)}}
+  /* Cor e fundo no ritmo padrão; nome com o mesmo peso nos
+     dois estados (o selecionado se marca pelo dourado e
+     pelo anel, como no DESIGN.md) */
+  .bottom-nav a{transition:background-color var(--t-base) ease,
+    color var(--t-base) ease,transform .38s var(--ease-press)}
+  .bottom-nav a.active{font-weight:600}
+  /* Aperto leve, igual ao do voltar; no toque, sem fundo
+     branco — o retorno é só o aperto e o anel acendendo */
+  .bottom-nav a:active{transform:scale(.97,.955);
+    transition-duration:var(--t-press);transition-timing-function:ease-out}
+  @media(hover:none){
+    .bottom-nav a:active,.bottom-nav a.active:active{background:transparent}
+  }
+  /* Desktop largo: a barrinha dourada também já mora em
+     todos os itens e só acende/apaga (sem nascer nem virar
+     anel ao apagar); halo não existe nesse painel */
+  @media(min-width:1100px){
+    .bottom-nav a:not(.nav-bell)::before{display:none}
+    .bottom-nav a:not(.nav-bell)::after,
+    .bottom-nav a.nav-bell::after{
+      content:"";position:absolute;left:12px;right:12px;top:auto;
+      bottom:-5px;height:3px;border-radius:3px 3px 0 0;padding:0;
+      background:linear-gradient(90deg,var(--gold-bright),#d9a441);
+      -webkit-mask:none;mask:none;animation:none;opacity:0;
+      transition:opacity var(--t-base) ease}
+    .bottom-nav a.active::after{opacity:1}
+  }
+  /* Sem movimento: anel parado e visível no selecionado,
+     sem acender/apagar nem apertar, como já era */
+  @media(prefers-reduced-motion:reduce){
+    .bottom-nav{transition:none}
+    .bottom-nav a:not(.nav-bell)::before,
+    .bottom-nav a:not(.nav-bell)::after,
+    .bottom-nav a.active:not(.nav-bell)::before,
+    .bottom-nav a.active:not(.nav-bell)::after{
+      transition:none;animation:none}
+    .bottom-nav a.active:not(.nav-bell)::before{opacity:.7}
+    .bottom-nav a:active{transform:none}
+  }
 </style>
 </head>
 <body>
