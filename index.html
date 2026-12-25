@@ -5621,6 +5621,203 @@
     #page-oracoes .fav-btn svg{width:21px;height:21px}
     #page-oracoes .fav-btn[aria-pressed="true"]{color:var(--gold)}
   }
+
+  /* ============================================================
+     TRANSIÇÕES PADRONIZADAS + TOQUE SEM MUDAR O CARD
+     (auditoria pedida pelo Jordy, 2026-12-25)
+     Antes: cada componente tinha sua duração e curva
+     (.13s–.8s, molas com exagero 1.75–1.9, página subindo
+     14px em .45s) e, ao tocar, o card inteiro mudava de cor:
+     1) sem -webkit-tap-highlight-color, o Chrome do Android
+        pintava o destaque padrão (cinza-azulado) sobre o
+        elemento tocado — nos cards-link (os 4 da tela
+        inicial, o banner de Ciclos, o Continuar), o card
+        inteiro;
+     2) :active com filter saturate/brightness no card todo
+        (.dest-card, .dest-feature) e a faixa de luz do
+        vitral em opacidade .62 sobre tudo;
+     3) a lente de refração do banner acendendo por inteiro
+        no toque, saturando o banner todo;
+     4) botões clareando forte (brightness 1.07 +
+        saturate 1.12) com gelatina exagerada.
+     Agora: um padrão único e discreto (tokens abaixo),
+     feedback só no elemento tocado e sutil — aperta de
+     leve, sombra encurta, brilho do vidro discreto — sem
+     mudar a cor do card. Véu de conclusão e brilhos
+     ambientes (raios, aurora, Lucent) ficam como estão:
+     são cerimônia/ambiente, não transição de interface.
+     View Transitions avaliado e não adotado: a troca de
+     tela também rola para a posição certa, foca o título,
+     para o player e repinta listas; fotografar a tela
+     inteira (barra inferior inclusa) atrasaria isso e
+     pesaria no celular. O pageIn padronizado dá a mesma
+     sensação, leve. Sem movimento: tudo direto, como já
+     era (regras no fim deste bloco). */
+  :root{
+    --ease:cubic-bezier(.22,.8,.3,1);        /* curva única de entrada/saída */
+    --ease-press:cubic-bezier(.34,1.35,.42,1); /* volta do toque, mola discreta */
+    --t-press:.12s;  /* apertar */
+    --t-fast:.16s;   /* fechar, abas, chips */
+    --t-base:.22s;   /* padrão: sombra, cor, painéis */
+    --t-page:.34s;   /* troca de tela, janelas, barra */
+    --t-slow:.45s;   /* progresso e player (mudança grande) */
+  }
+  /* Sem o destaque padrão do navegador sobre o toque:
+     o feedback é o nosso, só no elemento tocado */
+  html{-webkit-tap-highlight-color:transparent}
+
+  /* Troca de tela: sobe pouco e rápido, sempre igual */
+  .page.active{animation:pageIn var(--t-page) var(--ease)}
+  @keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  body{transition:padding-bottom var(--t-page) var(--ease)}
+  /* Entrada ao rolar: mesmo ritmo da troca de tela */
+  .reveal{transform:translateY(10px);transition:transform var(--t-slow) var(--ease)}
+  .reveal.in{transform:none}
+  /* Cards: sombra/cor no ritmo padrão (o filtro de forças
+     de Conhecendo os Arcanjos usa a mesma transição) */
+  .card{transition:opacity var(--t-base) ease,transform var(--t-base) var(--ease),
+    box-shadow var(--t-base) ease}
+  #page-arcanjos .card{transition:box-shadow var(--t-base) ease}
+  .progress-fill{transition:width var(--t-slow) var(--ease)}
+
+  /* Botões de vidro: aperta rápido, volta com mola discreta;
+     o clareio do toque é leve e só no botão */
+  .yt-btn,.r-go-btn,.r-mark-btn,.conta-btn,.install-yes,.install-no,
+  .veu-btn,.dest-cta,.como-fazer-btn,.cycle-desc-btn,.chip,.pchip,
+  .back,.bell-btn,.user-btn,.home-search-toggle,.home-search-close,
+  .home-suggest a,.btn-reset-concluido,.r-ref-21{
+    transition:transform .38s var(--ease-press),
+      box-shadow var(--t-base) ease,filter var(--t-base) ease,
+      background-color var(--t-base) ease}
+  .yt-btn:active,.r-go-btn:active,.r-mark-btn:not(:disabled):active,
+  .conta-btn:not([disabled]):active,.install-yes:active,.install-no:active,
+  .veu-btn:active,.como-fazer-btn:active,.cycle-desc-btn:active,
+  .home-suggest a:active,.btn-reset-concluido:active,.r-ref-21:active{
+    transform:scale(.975,.96);transition-duration:var(--t-press);
+    transition-timing-function:ease-out;filter:brightness(1.03) saturate(1.04)}
+  .back:active{transform:scale(.97,.955);transition-duration:var(--t-press);
+    transition-timing-function:ease-out}
+  .bell-btn:active,.user-btn:active,.home-search-toggle:active,
+  .home-search-close:active{
+    transform:scale(.95,.935);transition-duration:var(--t-press);
+    transition-timing-function:ease-out;filter:brightness(1.03)}
+  .chip:active,.pchip:active{transform:scale(.965,.95);
+    transition-duration:var(--t-press);transition-timing-function:ease-out}
+  /* Brilho do vidro no toque/foco: presente, sem lavar a cor */
+  .yt-btn:active::before,.r-go-btn:active::before,.r-mark-btn:active::before,
+  .conta-btn:active::before,.install-yes:active::before,.install-no:active::before,
+  .veu-btn:active::before,.como-fazer-btn:active::before,
+  .cycle-desc-btn:active::before,.chip:active::before,.pchip:active::before,
+  .back:active::before,.bell-btn:active::before,.user-btn:active::before,
+  .home-search-toggle:active::before,.home-search-close:active::before,
+  .home-suggest a:active::before,.btn-reset-concluido:active::before,
+  .r-ref-21:active::before{opacity:.72}
+
+  /* Os 4 cards e o banner de Ciclos: apertam de leve e a
+     sombra encurta — a cor do vidro não muda no toque */
+  .dest-card,.dest-feature{
+    transition:transform .42s var(--ease-press),
+      box-shadow var(--t-base) ease,filter var(--t-base) ease}
+  .dest-card.lg-tracking,.dest-feature.lg-tracking{
+    transition:transform var(--t-fast) ease-out,
+      box-shadow var(--t-base) ease,filter var(--t-base) ease}
+  .dest-card:active{--pressx:.985;--pressy:.97;filter:none;
+    transition-duration:var(--t-press);transition-timing-function:ease-out}
+  .dest-feature:active{--pressx:.99;--pressy:.98;filter:none;
+    transition-duration:var(--t-press);transition-timing-function:ease-out}
+  /* A luz que atravessa o vidro: discreta no toque e no foco
+     pelo teclado; no mouse, um pouco mais presente */
+  .dest-card:active::after,.dest-card:focus-visible::after{opacity:.3}
+  @media(hover:hover){
+    .dest-card:hover{filter:saturate(1.05) brightness(1.012)}
+    .dest-card:hover::after{opacity:.45}
+    .yt-btn:hover,.r-go-btn:hover,.r-mark-btn:not(:disabled):hover,
+    .conta-btn:not([disabled]):hover,.install-yes:hover,.veu-btn:hover,
+    .chip:hover,.pchip:hover,.home-suggest a:hover{
+      filter:brightness(1.03) saturate(1.03)}
+  }
+  .dest-card:active .tile-icon{filter:brightness(1.03)}
+  /* Banner: a lente de refração não satura o banner todo no
+     toque; o botão de dentro aperta junto, de leve */
+  .dest-feature:active .lg-lens{opacity:.45}
+  .dest-feature:active .dest-cta{transform:scale(.98,.965);
+    transition-duration:var(--t-press);transition-timing-function:ease-out;
+    filter:brightness(1.04) saturate(1.03)}
+
+  /* Dias do ciclo e itens da barra: mesmo toque dos botões */
+  .day-btn{transition:transform .38s var(--ease-press),
+    box-shadow var(--t-base) ease,background-color var(--t-fast) ease,
+    border-color var(--t-fast) ease}
+  .day-btn:active:not(.locked):not(:disabled){
+    transform:scale(.955,.935);transition-duration:var(--t-press);
+    transition-timing-function:ease-out;filter:brightness(1.03)}
+  .bottom-nav a{transition:background-color var(--t-fast) ease,
+    color var(--t-fast) ease,transform .38s var(--ease-press)}
+  .bottom-nav a:active{transform:scale(.96,.94);
+    transition-duration:var(--t-press);transition-timing-function:ease-out}
+  @media(max-width:1099px){
+    /* Clarão da barra mais discreto: tocar num item não
+       clareia o painel inteiro */
+    .bottom-nav::before{opacity:.5}
+  }
+  /* Barra e convite de instalar entram no ritmo da página */
+  @media(max-width:959px){
+    body.has-nav .bottom-nav{animation:navIn var(--t-page) var(--ease)}
+  }
+  @media(min-width:960px){
+    body.has-nav .bottom-nav{animation:navInTop var(--t-page) var(--ease)}
+  }
+  @keyframes navIn{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+  .install-card{animation:installIn var(--t-page) var(--ease)}
+  @keyframes installIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* Janelas, painéis e abas: abrir no ritmo padrão,
+     fechar um pouco mais rápido */
+  .ja-conclui-overlay{transition:opacity var(--t-base) ease}
+  .ja-conclui-card{transition:transform var(--t-base) var(--ease)}
+  .cycle-desc-panel{animation:cycleDescIn var(--t-fast) var(--ease)}
+  .banho-pronto-in{animation:banhoProntoIn var(--t-page) var(--ease)}
+  .ot-tab{transition:background var(--t-fast) ease,color var(--t-fast) ease}
+  @media(max-width:759px){
+    .home-search.open{animation:homeSearchIn var(--t-base) var(--ease)}
+    .home-search.open.closing{animation:homeSearchOut var(--t-fast) ease forwards}
+  }
+  /* Player: a mudança grande (retrato tocando) no ritmo lento */
+  .player-stage{transition:padding var(--t-slow) var(--ease),
+    width var(--t-slow) var(--ease)}
+  .player-stage::before{transition:filter var(--t-slow) var(--ease)}
+  .video-portrait{transition:width var(--t-slow) var(--ease)}
+  .player-shell{transition:grid-template-columns var(--t-slow) var(--ease)}
+
+  /* Sem movimento: nenhuma transição nova; toque sem
+     apertar nem clarear, como já era */
+  @media(prefers-reduced-motion:reduce){
+    .page.active,body.has-nav .bottom-nav,.install-card,
+    .cycle-desc-panel,.banho-pronto-in,
+    .home-search.open,.home-search.open.closing{animation:none}
+    .reveal{transform:none;transition:none}
+    .card,#page-arcanjos .card,.progress-fill,.ot-tab,
+    .ja-conclui-overlay,.ja-conclui-card,
+    .player-stage,.player-stage::before,.video-portrait,.player-shell,
+    .dest-card,.dest-feature,.day-btn,.bottom-nav a,
+    .yt-btn,.r-go-btn,.r-mark-btn,.conta-btn,.install-yes,.install-no,
+    .veu-btn,.dest-cta,.como-fazer-btn,.cycle-desc-btn,.chip,.pchip,
+    .back,.bell-btn,.user-btn,.home-search-toggle,.home-search-close,
+    .home-suggest a,.btn-reset-concluido,.r-ref-21{transition:none}
+    .dest-card:active,.dest-feature:active,.day-btn:active,
+    .bottom-nav a:active,.dest-feature:active .dest-cta,
+    .yt-btn:active,.r-go-btn:active,.r-mark-btn:active,.conta-btn:active,
+    .install-yes:active,.install-no:active,.veu-btn:active,
+    .como-fazer-btn:active,.cycle-desc-btn:active,.chip:active,
+    .pchip:active,.back:active,.bell-btn:active,.user-btn:active,
+    .home-search-toggle:active,.home-search-close:active,
+    .home-suggest a:active,.btn-reset-concluido:active,.r-ref-21:active{
+      transform:none;filter:none}
+    .dest-card:hover,.dest-feature:hover{transform:none;filter:none}
+    .dest-card:active::after,.dest-card:focus-visible::after,
+    .dest-card:hover::after{opacity:.22}
+    .dest-feature:active .lg-lens{opacity:0}
+  }
 </style>
 </head>
 <body>
