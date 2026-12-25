@@ -2010,6 +2010,22 @@
   .segundo-actions .yt-btn{border:0;cursor:pointer;font-family:var(--sans);width:100%}
   .segundo-actions .yt-btn[hidden]{display:none}
   .segundo-actions .yt-btn:disabled{opacity:.65;cursor:default}
+  /* Bolha discreta no fim da tela do ciclo, enquanto os 21 dias
+     não foram concluídos: só avisa que o Segundo Comando existe
+     e será liberado ao concluir. Meio apagada de propósito —
+     vidro bem translúcido, borda tracejada e leve transparência,
+     sem cara de botão nem de card — mas com o texto ainda bem
+     legível sobre o céu claro. Ao concluir os 21 dias ela some
+     (paintPlayer) e entra o bloco do Segundo Comando. */
+  .segundo-aviso{max-width:760px;margin:18px auto 0;padding:11px 22px;
+    text-align:center;font-size:.95rem;line-height:1.45;text-wrap:balance;
+    color:var(--ink-soft);opacity:.88;
+    background:rgba(255,255,255,.42);
+    -webkit-backdrop-filter:blur(8px) saturate(1.15);
+            backdrop-filter:blur(8px) saturate(1.15);
+    border:1px dashed rgba(95,143,180,.5);border-radius:999px}
+  .segundo-aviso[hidden]{display:none}
+  @media(min-width:960px){.segundo-aviso{max-width:1080px}}
   /* Fim da tela do ciclo: reiniciar os 21 dias (perdeu um dia,
      recomeça do dia 1) em botão bem compacto, amarelo bem
      clarinho só para aparecer mais fácil. */
@@ -7058,6 +7074,12 @@
         </div>
       </div>
     </section>
+
+    <!-- Bolha discreta no fim da tela: enquanto os 21 dias não
+         forem concluídos, avisa que o Segundo Comando de 7 dias
+         será liberado ao concluir. Na conclusão, paintPlayer
+         esconde a bolha e o bloco do Segundo Comando entra. -->
+    <p class="segundo-aviso" id="segundo-aviso" hidden>Ao concluir os 21 dias, o Segundo Comando de 7 dias será liberado</p>
   </main>
 </div>
 
@@ -9589,7 +9611,7 @@
    "player-progressbar","player-progress-fill","btn-continue","btn-continue-label",
    "btn-mark","btn-mark-label","day-grid",
    "mode-bar","mode-indicator",
-   "btn-back-ciclo","segundo-head","segundo-card","segundo-grid","segundo-status",
+   "btn-back-ciclo","segundo-head","segundo-card","segundo-grid","segundo-status","segundo-aviso",
    "segundo-progressbar","segundo-progress-fill","btn-segundo-start","btn-segundo-label",
    "btn-segundo-restart","btn-segundo-restart-label",
    "primeiro-card","reset-zone",
@@ -10423,6 +10445,10 @@
        ficam na tela (o progresso salvo dele, se houver, espera) */
     el["segundo-head"].hidden = !concluido;
     el["segundo-card"].hidden = !concluido;
+    /* A bolha do fim da tela só avisa enquanto os 21 dias não
+       foram concluídos; na conclusão ela some e fica o bloco
+       do Segundo Comando */
+    el["segundo-aviso"].hidden = concluido;
     el["btn-reset"].hidden = concluido;
     if (concluido) el["reset-confirm"].hidden = true;
     el["reset-concluido-zone"].hidden = !concluido;
