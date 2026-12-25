@@ -2011,21 +2011,69 @@
   .segundo-actions .yt-btn[hidden]{display:none}
   .segundo-actions .yt-btn:disabled{opacity:.65;cursor:default}
   /* Bolha discreta no fim da tela do ciclo, enquanto os 21 dias
-     não foram concluídos: só avisa que o Segundo Comando existe
-     e será liberado ao concluir. Meio apagada de propósito —
+     não foram concluídos: avisa que o Segundo Comando existe e
+     será liberado ao concluir. Meio apagada de propósito —
      vidro bem translúcido, borda tracejada e leve transparência,
      sem cara de botão nem de card — mas com o texto ainda bem
-     legível sobre o céu claro. Ao concluir os 21 dias ela some
-     (paintPlayer) e entra o bloco do Segundo Comando. */
-  .segundo-aviso{max-width:760px;margin:18px auto 0;padding:11px 22px;
+     legível sobre o céu claro. Quem já fez os 21 dias fora do
+     site toca na bolha ("· Já concluí", o único acréscimo, em
+     dourado sublinhado bem discreto) e confirma na janela: os
+     21 dias saem da tela e o Segundo Comando entra. Ao concluir
+     ela some (paintPlayer) e fica o bloco do Segundo Comando. */
+  .segundo-aviso{display:block;width:100%;max-width:760px;margin:18px auto 0;
+    padding:11px 22px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    font-family:var(--sans);font-weight:500;
     text-align:center;font-size:.95rem;line-height:1.45;text-wrap:balance;
     color:var(--ink-soft);opacity:.88;
     background:rgba(255,255,255,.42);
     -webkit-backdrop-filter:blur(8px) saturate(1.15);
             backdrop-filter:blur(8px) saturate(1.15);
-    border:1px dashed rgba(95,143,180,.5);border-radius:999px}
+    border:1px dashed rgba(95,143,180,.5);border-radius:999px;
+    transition:transform .15s ease,background .15s ease}
+  .segundo-aviso:active{transform:scale(.99);background:rgba(255,255,255,.62)}
+  .segundo-aviso:focus-visible{outline:2px solid var(--sky-600);outline-offset:3px}
+  .segundo-aviso-ja{font-weight:600;color:var(--gold-deep);
+    text-decoration:underline;text-underline-offset:3px;
+    text-decoration-color:rgba(133,92,18,.45);white-space:nowrap}
   .segundo-aviso[hidden]{display:none}
   @media(min-width:960px){.segundo-aviso{max-width:1080px}}
+  @media(hover:hover){.segundo-aviso:hover{background:rgba(255,255,255,.6)}}
+  /* Janela de confirmação do "Já concluí": véu azul-marinho
+     translúcido sobre a tela e cartão de vidro claro no centro,
+     no mesmo Céu de Luz do resto do site. */
+  body.ja-conclui-aberto{overflow:hidden}
+  .ja-conclui-overlay{position:fixed;inset:0;z-index:80;
+    display:flex;align-items:center;justify-content:center;
+    padding:22px 18px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(20,44,64,.42);
+    -webkit-backdrop-filter:blur(6px) saturate(1.1);
+            backdrop-filter:blur(6px) saturate(1.1);
+    opacity:0;transition:opacity .25s ease}
+  .ja-conclui-overlay[hidden]{display:none}
+  .ja-conclui-overlay.aberto{opacity:1}
+  .ja-conclui-card{width:min(100%,26rem);text-align:center;
+    padding:26px 22px 22px;border-radius:var(--r-lg);
+    background:linear-gradient(180deg,rgba(255,253,247,.97),rgba(255,248,230,.95));
+    border:1px solid var(--gold-soft);box-shadow:var(--shadow-strong);
+    transform:translateY(10px) scale(.98);
+    transition:transform .25s cubic-bezier(.22,.8,.3,1)}
+  .ja-conclui-overlay.aberto .ja-conclui-card{transform:none}
+  .ja-conclui-card h3{font-family:var(--serif);font-size:1.65rem;font-weight:600;
+    line-height:1.2;color:#1d3d57;text-wrap:balance}
+  .ja-conclui-card p{margin-top:10px;color:var(--ink-soft);
+    font-size:1rem;line-height:1.55;text-wrap:pretty}
+  .ja-conclui-actions{display:grid;gap:10px;margin-top:20px}
+  .ja-conclui-actions button{min-height:54px;border-radius:999px;cursor:pointer;
+    font-family:var(--sans);font-size:1rem;font-weight:600;padding:12px 18px;
+    -webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+  .ja-conclui-actions button:active{transform:scale(.98)}
+  .ja-conclui-yes{border:0;color:#fff;
+    background:linear-gradient(135deg,var(--gold-cta),var(--gold-deep));
+    box-shadow:0 10px 22px rgba(133,92,18,.32)}
+  .ja-conclui-no{border:1.5px solid var(--sky-300);background:#fff;color:var(--sky-800)}
+  @media(prefers-reduced-motion:reduce){
+    .ja-conclui-overlay,.ja-conclui-card,.segundo-aviso{transition:none}
+    .ja-conclui-card{transform:none}}
   /* Fim da tela do ciclo: reiniciar os 21 dias (perdeu um dia,
      recomeça do dia 1) em botão bem compacto, amarelo bem
      clarinho só para aparecer mais fácil. */
@@ -7077,10 +7125,29 @@
 
     <!-- Bolha discreta no fim da tela: enquanto os 21 dias não
          forem concluídos, avisa que o Segundo Comando de 7 dias
-         será liberado ao concluir. Na conclusão, paintPlayer
-         esconde a bolha e o bloco do Segundo Comando entra. -->
-    <p class="segundo-aviso" id="segundo-aviso" hidden>Ao concluir os 21 dias, o Segundo Comando de 7 dias será liberado</p>
+         será liberado ao concluir. Quem já fez os 21 dias fora
+         do site toca nela ("· Já concluí") e confirma na janela
+         de confirmação. Na conclusão, paintPlayer esconde a bolha e o
+         bloco do Segundo Comando entra. -->
+    <button class="segundo-aviso" id="segundo-aviso" type="button" hidden
+      aria-haspopup="dialog" aria-controls="ja-conclui-confirm">Ao concluir os 21 dias, o Segundo Comando de 7 dias será liberado <span class="segundo-aviso-ja">· Já concluí</span></button>
   </main>
+</div>
+
+<!-- Janela do "Já concluí": explica e pede confirmação antes de
+     marcar os 21 dias desta força como concluídos. Fora da
+     página do ciclo, como o véu, para cobrir também a barra
+     inferior enquanto está aberta. -->
+<div class="ja-conclui-overlay" id="ja-conclui-confirm" hidden>
+  <div class="ja-conclui-card" role="dialog" aria-modal="true"
+       aria-labelledby="ja-conclui-titulo" aria-describedby="ja-conclui-texto">
+    <h3 id="ja-conclui-titulo">Você já concluiu os 21 dias?</h3>
+    <p id="ja-conclui-texto">Você já fez o ciclo de 21 dias desta força? Ao confirmar, os 21 dias saem desta tela e o Segundo Comando de 7 dias é liberado. Se precisar, dá para reiniciar os 21 dias depois.</p>
+    <div class="ja-conclui-actions">
+      <button class="ja-conclui-yes" id="btn-ja-conclui-yes" type="button">Sim, já concluí</button>
+      <button class="ja-conclui-no" id="btn-ja-conclui-no" type="button">Cancelar</button>
+    </div>
+  </div>
 </div>
 
 <!-- Véu de luz: celebração ao completar os 21 dias do Primeiro
@@ -9283,7 +9350,10 @@
        confirmação. A conclusão fica guardada no progresso
        (primeiroConcluido) e sincroniza com a conta; quem já
        tinha 21 de 21 antes desta mudança também fica só com o
-       Segundo Comando, sem animação retroativa.
+       Segundo Comando, sem animação retroativa. Quem fez os 21
+       dias fora do site toca na bolha do fim da tela ("· Já
+       concluí") e confirma na janela: marca a conclusão daquela
+       força no mesmo progresso e libera o Segundo Comando.
      - Cada dia toca SOMENTE o vídeo daquele dia (ID individual,
        via API do YouTube com loadVideoById, sem playlist): o
        player não avança sozinho para o dia seguinte. Quando o
@@ -9619,7 +9689,9 @@
    "reset-confirm-text","btn-reset-yes","btn-reset-no",
    "reset-concluido-zone","btn-reset-concluido",
    "reset-concluido-confirm","reset-concluido-confirm-text",
-   "btn-reset-concluido-yes","btn-reset-concluido-no"].forEach(function(id){
+   "btn-reset-concluido-yes","btn-reset-concluido-no",
+   "ja-conclui-confirm","ja-conclui-texto",
+   "btn-ja-conclui-yes","btn-ja-conclui-no"].forEach(function(id){
     el[id] = document.getElementById(id);
   });
   var LOCK_ICON = '<span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>';
@@ -10446,9 +10518,11 @@
     el["segundo-head"].hidden = !concluido;
     el["segundo-card"].hidden = !concluido;
     /* A bolha do fim da tela só avisa enquanto os 21 dias não
-       foram concluídos; na conclusão ela some e fica o bloco
-       do Segundo Comando */
+       foram concluídos; na conclusão ela some (e a janela do
+       "Já concluí", se aberta, fecha) e fica o bloco do
+       Segundo Comando */
     el["segundo-aviso"].hidden = concluido;
+    if (concluido) fecharJaConclui(false, true);
     el["btn-reset"].hidden = concluido;
     if (concluido) el["reset-confirm"].hidden = true;
     el["reset-concluido-zone"].hidden = !concluido;
@@ -10611,6 +10685,7 @@
       + cycle.name + " · Encontro dos Arcanjos";
     el["reset-confirm"].hidden = true;
     el["reset-concluido-confirm"].hidden = true;
+    fecharJaConclui(false, true);
     resetPlayerBox(concluido ? "segundo" : null);
     paintPlayer();
     return true;
@@ -10775,6 +10850,111 @@
     paintPlayer();
     paintList();
     el["btn-reset"].focus({ preventScroll: true });
+  });
+  /* Já concluiu os 21 dias fora do site (muita gente do Encontro
+     fez o ciclo antes de usar o app): tocar na bolha discreta do
+     fim da tela abre a janela de confirmação. Confirmar marca os
+     21 dias desta força como concluídos no mesmo progresso de
+     sempre — salvo neste aparelho e sincronizado com a conta,
+     força por força —, o bloco dos 21 dias sai da tela e o
+     Segundo Comando de 7 dias entra, sem véu (a conclusão foi
+     antes, fora daqui). O "Reiniciar os 21 dias" compacto no
+     fim do card do Segundo Comando continua desfazendo. A data
+     da conclusão não é registrada (foi fora do site, não se sabe
+     quando); o carimbo primeiroConcluidoTs é o da confirmação,
+     para a mescla da conta respeitar a ordem com um reinício. */
+  var jaConcluiFechaTimer = null;
+  function fecharJaConclui(devolverFoco, imediato){
+    var overlay = el["ja-conclui-confirm"];
+    if (!overlay || overlay.hidden) return;
+    if (jaConcluiFechaTimer) {
+      clearTimeout(jaConcluiFechaTimer);
+      jaConcluiFechaTimer = null;
+    }
+    overlay.classList.remove("aberto");
+    document.body.classList.remove("ja-conclui-aberto");
+    if (imediato || reduced) {
+      overlay.hidden = true;
+    } else {
+      jaConcluiFechaTimer = setTimeout(function(){
+        overlay.hidden = true;
+        jaConcluiFechaTimer = null;
+      }, 260);
+    }
+    if (devolverFoco && !el["segundo-aviso"].hidden)
+      el["segundo-aviso"].focus({ preventScroll: true });
+  }
+  function abrirJaConclui(){
+    if (!currentCycle
+        || primeiroConcluido(progOf(currentCycle.slug))) return;
+    el["ja-conclui-texto"].textContent =
+      "Você já fez o ciclo de 21 dias de " + currentCycle.name + "? "
+      + "Ao confirmar, os 21 dias saem desta tela e o Segundo "
+      + "Comando de 7 dias é liberado. Se precisar, dá para "
+      + "reiniciar os 21 dias depois pelo botão “Reiniciar os 21 dias”.";
+    if (jaConcluiFechaTimer) {
+      clearTimeout(jaConcluiFechaTimer);
+      jaConcluiFechaTimer = null;
+    }
+    var overlay = el["ja-conclui-confirm"];
+    overlay.hidden = false;
+    void overlay.offsetWidth; /* entrada suave do véu e do cartão */
+    overlay.classList.add("aberto");
+    document.body.classList.add("ja-conclui-aberto");
+    /* Foco no Cancelar: ninguém confirma sem querer no Enter */
+    el["btn-ja-conclui-no"].focus({ preventScroll: true });
+  }
+  el["segundo-aviso"].addEventListener("click", abrirJaConclui);
+  el["btn-ja-conclui-no"].addEventListener("click", function(){
+    fecharJaConclui(true);
+  });
+  /* Toque fora do cartão (no véu) também fecha, sem marcar nada */
+  el["ja-conclui-confirm"].addEventListener("click", function(ev){
+    if (ev.target === el["ja-conclui-confirm"]) fecharJaConclui(true);
+  });
+  el["ja-conclui-confirm"].addEventListener("keydown", function(ev){
+    if (ev.key === "Escape") fecharJaConclui(true);
+    else if (ev.key === "Tab") {
+      /* O foco circula só entre os dois botões da janela */
+      ev.preventDefault();
+      var alvo = document.activeElement === el["btn-ja-conclui-yes"]
+        ? el["btn-ja-conclui-no"] : el["btn-ja-conclui-yes"];
+      alvo.focus({ preventScroll: true });
+    }
+  });
+  /* Voltar do aparelho / trocar de tela fecha a janela na hora */
+  window.addEventListener("hashchange", function(){
+    fecharJaConclui(false, true);
+  });
+  el["btn-ja-conclui-yes"].addEventListener("click", function(){
+    if (!currentCycle) { fecharJaConclui(false, true); return; }
+    var p = progOf(currentCycle.slug);
+    if (primeiroConcluido(p)) {
+      fecharJaConclui(false, true);
+      paintPlayer();
+      return;
+    }
+    p.done = [];
+    for (var d = 1; d <= 21; d++) p.done.push(d);
+    p.primeiroConcluido = true;
+    p.primeiroConcluidoTs = Date.now();
+    delete p.primeiroConcluidoEm;
+    saveStore();
+    fecharJaConclui(false, true);
+    document.title = "Segundo Comando de " + currentCycle.name
+      + " · Encontro dos Arcanjos";
+    if (playerActive) resetPlayerBox("segundo");
+    paintPlayer();
+    paintList();
+    if (window.__edaRail) window.__edaRail();
+    /* A tela já está só com o Segundo Comando: leva até ele */
+    el["segundo-card"].scrollIntoView({
+      behavior: reduced ? "auto" : "smooth", block: "center"
+    });
+    var foco = !el["btn-segundo-start"].hidden
+      ? el["btn-segundo-start"] : el["segundo-status"];
+    if (foco === el["segundo-status"]) foco.setAttribute("tabindex", "-1");
+    foco.focus({ preventScroll: true });
   });
   /* ============================================================
      TELA INICIAL moderna
